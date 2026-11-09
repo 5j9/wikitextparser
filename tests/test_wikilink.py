@@ -206,3 +206,55 @@ def test_multichar_text():
     w = WikiLink('[[ab|cd]]')
     assert w.title == 'ab'
     assert w.text == 'cd'
+
+
+def test_magic_pipe_separator():
+    # {{!}} is evaluated to | by MediaWiki before link parsing
+    w = WikiLink('[[Main Page{{!}}Something else]]')
+    assert w.title == 'Main Page'
+    assert w.text == 'Something else'
+    assert w.target == 'Main Page'
+
+
+def test_magic_pipe_with_fragment():
+    w = WikiLink('[[Page#frag{{!}}Text]]')
+    assert w.title == 'Page'
+    assert w.fragment == 'frag'
+    assert w.text == 'Text'
+
+
+def test_magic_pipe_precedes_real_pipe():
+    # the first of (|, {{!}}) separates; the rest stays in the text
+    w = WikiLink('[[a{{!}}b|c]]')
+    assert w.title == 'a'
+    assert w.text == 'b|c'
+    w = WikiLink('[[a|b{{!}}c]]')
+    assert w.title == 'a'
+    assert w.text == 'b{{!}}c'
+    w = WikiLink('[[a{{!}}b{{!}}c]]')
+    assert w.title == 'a'
+    assert w.text == 'b{{!}}c'
+
+
+def test_magic_pipe_not_inside_inner_template():
+    # {{!}} nested in another template belongs to that template
+    w = WikiLink('[[{{t{{!}}a}}|b]]')
+    assert w.target == '{{t{{!}}a}}'
+    assert w.text == 'b'
+    w = WikiLink('[[{{t|a}}{{!}}b]]')
+    assert w.target == '{{t|a}}'
+    assert w.text == 'b'
+
+
+def test_magic_pipe_setters_deleters():
+    w = WikiLink('[[Main Page{{!}}Something else]]')
+    w.text = 'New'
+    assert w.string == '[[Main Page{{!}}New]]'
+    del w.text
+    assert w.string == '[[Main Page]]'
+    w = WikiLink('[[Main Page{{!}}Something else]]')
+    del w.target
+    assert w.string == '[[Something else]]'
+    w = WikiLink('[[Page{{!}}Text]]')
+    w.fragment = 'sec'
+    assert w.string == '[[Page#sec{{!}}Text]]'

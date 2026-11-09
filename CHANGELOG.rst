@@ -1,5 +1,10 @@
 Unreleased
 ----------
+* Fixed ``WikiLink`` not treating the ``{{!}}`` magic word as an
+  equivalent of the pipe (``|``) separator. The first of ``|`` and
+  ``{{!}}`` now separates the target from the text, like MediaWiki does
+  after expanding the magic word; ``{{!}}`` nested inside another template
+  or parameter is left alone. (#166)
 * 
 
 v3.0.0 (2026-10-08)
