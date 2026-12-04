@@ -8,7 +8,7 @@ from operator import attrgetter
 from typing import (
     TYPE_CHECKING,
     Literal,
-    Never,
+    NoReturn,
     overload,
 )
 
@@ -163,7 +163,7 @@ class DeadIndex(int):
 
     __slots__ = ()
 
-    def __add__(self, o: object) -> Never:
+    def __add__(self, o: object) -> NoReturn:
         raise DeadIndexError(
             'this usually means that the object has died '
             '(overwritten or deleted) and cannot be mutated'
