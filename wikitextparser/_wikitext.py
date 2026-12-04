@@ -11,7 +11,6 @@ from typing import (
     Never,
     overload,
 )
-from warnings import warn
 
 from regex import (
     DOTALL,
@@ -1333,7 +1332,6 @@ class WikiText:
 
     def get_sections(
         self,
-        *args,
         include_subsections: bool = True,
         level: int | None = None,
         top_levels_only: bool = False,
@@ -1351,17 +1349,6 @@ class WikiText:
             of other sections. In this mode, level cannot be specified and
             `include_subsections` must be True.
         """
-        if args:
-            warn(
-                'calling get_sections with positional arguments is deprecated',
-                DeprecationWarning,
-                2,
-            )
-            if len(args) == 1:
-                include_subsections = args[0]
-            else:
-                include_subsections, level = args
-
         shadow = self._shadow
         if top_levels_only:
             assert level is None

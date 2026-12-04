@@ -119,13 +119,6 @@ def test_top_levels_only(newline) -> None:
     )
 
 
-def test_positional_args() -> None:
-    p = parse('')
-    m = 'calling get_sections with positional arguments is deprecated'
-    with warns(DeprecationWarning, match=m):
-        p.get_sections(False, 1)
-
-
 def test_top_levels_only_multi_sub() -> None:
     sections = parse(
         '0\n== 1 ==\n=== 2 ===\n2\n==== 3 ====\n3 \n=== 4 ===\n4\n'
