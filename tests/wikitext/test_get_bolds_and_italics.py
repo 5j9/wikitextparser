@@ -3,30 +3,30 @@ from wikitextparser import Bold, Italic, parse
 
 def assert_bold(
     input_string: str, expected_bold_string: str, recursive: bool = True
-):
+) -> None:
     assert (
         parse(input_string).get_bolds(recursive)[0].string
         == expected_bold_string
     )
 
 
-def assert_no_bold(input_string: str):
+def assert_no_bold(input_string: str) -> None:
     assert not parse(input_string).get_bolds(True)
 
 
-def test_one_extra_on_each_side():
+def test_one_extra_on_each_side() -> None:
     assert_bold("''''''a''''''", "'''a''''")  # '<i><b>a'</b></i>
 
 
-def test_two_tree_letter():
+def test_two_tree_letter() -> None:
     assert_no_bold("''i1'''s")
 
 
-def test_italic_bold_letter_bold():
+def test_italic_bold_letter_bold() -> None:
     assert_bold("'''''b'''i", "'''b'''")
 
 
-def test_get_bolds():
+def test_get_bolds() -> None:
     assert_bold("A''''''''''B", "'''B")
     assert_bold("a'''<!--b-->'''BI", "'''BI")
     assert_bold("'''b'''", "'''b'''")
@@ -53,7 +53,7 @@ def test_get_bolds():
     assert_bold("{{text|{{text|'''b'''}}}}", "'''b'''")
 
 
-def test_hald_bolds_with_newline_in_between():
+def test_hald_bolds_with_newline_in_between() -> None:
     assert (
         repr(parse("'''b\na'''c").get_bolds())
         == """[Bold("'''b"), Bold("'''c")]"""
@@ -68,28 +68,28 @@ def test_hald_bolds_with_newline_in_between():
     )
 
 
-def test_half_bold_in_param():
+def test_half_bold_in_param() -> None:
     assert_bold("{{{PARAM|'''b}}} c", "'''b")  # ?
 
 
-def test_half_bold_in_wikilink():
+def test_half_bold_in_wikilink() -> None:
     assert_bold("[[a|'''b]] c", "'''b")
 
 
-def test_comment_before_and_after_bold():
+def test_comment_before_and_after_bold() -> None:
     assert_bold(
         "a<!---->'<!---->'<!---->'<!---->b<!---->'<!---->'<!---->'<!---->d",
         "'<!---->'<!---->'<!---->b<!---->'<!---->'<!---->'",
     )
 
 
-def ai(s: str, o: str, r: bool = True):
+def ai(s: str, o: str, r: bool = True) -> None:
     italics = parse(s).get_italics(r)
     assert len(italics) == 1
     assert italics[0].string == o
 
 
-def test_bold_italic_with_comments_in_between_every_apos():
+def test_bold_italic_with_comments_in_between_every_apos() -> None:
     ai(
         'A<!---->'
         "'<!---->'<!---->'<!---->'<!---->'"
@@ -102,7 +102,7 @@ def test_bold_italic_with_comments_in_between_every_apos():
     )
 
 
-def test_get_italics():
+def test_get_italics() -> None:
     ai("''i'''", "''i'''")
     ai("a''' '' b '' '''c", "'' b ''")
     ai("a'' ''' ib ''' ''c", "'' ''' ib ''' ''")
@@ -110,11 +110,11 @@ def test_get_italics():
     ai("''' ''i'''", "''i'''")
 
 
-def test_get_italics_2():
+def test_get_italics_2() -> None:
     ai("'''''i'''''", "'''''i'''''")
 
 
-def test_bold_italic_index_change():
+def test_bold_italic_index_change() -> None:
     p = parse("'''b1''' ''i1'' '''b2'''")
     b1, b2 = p.get_bolds(recursive=False)
     i1 = p.get_italics(recursive=False)[0]
@@ -124,48 +124,48 @@ def test_bold_italic_index_change():
     assert b2.text == 'b2'
 
 
-def test_do_not_return_duplicate_bolds_italics():  # 42
+def test_do_not_return_duplicate_bolds_italics() -> None:  # 42
     assert len(parse("{{a|{{b|'''c'''}}}}").get_bolds()) == 1
     assert len(parse("[[file:a.jpg|[[b|''c'']]]]").get_italics()) == 1
 
 
-def test_multiline_italics():
+def test_multiline_italics() -> None:
     a, b = parse("'''a''\n'''b''").get_italics()
     assert a.string == "''a''"
     assert b.string == "''b''"
 
 
-def test_first_single_letter_word_condition_in_doquotes():
+def test_first_single_letter_word_condition_in_doquotes() -> None:
     (b,) = parse("'''a'' b'''c'' '''d''").get_bolds()
     assert b.string == "'''a'' b'''c'' '''"
 
 
-def test_first_space_condition_in_doquotes_not_used():
+def test_first_space_condition_in_doquotes_not_used() -> None:
     (b,) = parse("'''a'' '''b'' '''c''").get_bolds()
     assert b.string == "'''b'' '''"
 
 
-def test_first_space_condition_in_balanced_quotes_shadow():
+def test_first_space_condition_in_balanced_quotes_shadow() -> None:
     (b,) = parse("a '''b'' '''c'' '''d''").get_bolds()
     assert b.string == "'''c'' '''"
 
 
-def test_ignore_head_apostrophes():
+def test_ignore_head_apostrophes() -> None:
     (b,) = parse("''''''''a").get_italics()
     assert b.string == "'''''a"
 
 
-def test_bold_ends_4_apostrophes():
+def test_bold_ends_4_apostrophes() -> None:
     (b,) = parse("''a'''b''''").get_bolds()
     assert b.text == "b'"
 
 
-def test_single_bold_italic():
+def test_single_bold_italic() -> None:
     (i,) = parse("'''''a").get_italics()
     assert i.text == "'''a"
 
 
-def test_bolds_italics_span_data_reuse():
+def test_bolds_italics_span_data_reuse() -> None:
     p = parse("'''b''' ''i''")
     b0, i0 = p.get_bolds_and_italics()
     b1, i1 = p.get_bolds_and_italics()
@@ -173,33 +173,33 @@ def test_bolds_italics_span_data_reuse():
     assert b0._span_data is b1._span_data
 
 
-def test_bold_italics_order():
+def test_bold_italics_order() -> None:
     i, b = parse("''i'' '''b'''").get_bolds_and_italics(recursive=False)
     assert type(i) is Italic
     assert type(b) is Bold
 
 
-def test_wikilinks_in_extension_tags_should_not_create_duplicates():  # 57
+def test_wikilinks_in_extension_tags_should_not_create_duplicates() -> None:  # 57
     assert (
         len(parse("<ref>\n[[a|''b'']]\n</ref>").get_bolds_and_italics()) == 1
     )
 
 
-def test_italic_end_token():
+def test_italic_end_token() -> None:
     assert parse("''i''").get_italics(False)[0].end_token is True
 
 
-def test_four_apostrophe_to_three_to_two():
+def test_four_apostrophe_to_three_to_two() -> None:
     assert [repr(i) for i in parse("''''a''b").get_bolds_and_italics()] == [
         "Italic(\"''a''\")"
     ]
 
 
-def test_comment_at_end_of_four():
+def test_comment_at_end_of_four() -> None:
     assert [
         repr(i) for i in parse("''''<!---->a''b").get_bolds_and_italics()
     ] == ["Italic(\"''<!---->a''\")"]
 
 
-def test_cr_as_italic_end():
+def test_cr_as_italic_end() -> None:
     assert parse("''i\rx").get_italics()[0].string == "''i"

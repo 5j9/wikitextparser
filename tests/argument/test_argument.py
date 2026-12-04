@@ -3,7 +3,7 @@ from pytest import mark, param, raises
 from wikitextparser import Argument, ParserFunction, Template, parse
 
 
-def test_basics():
+def test_basics() -> None:
     a = Argument('| a = b ')
     assert ' a ' == a.name
     assert ' b ' == a.value
@@ -11,64 +11,64 @@ def test_basics():
     assert repr(a) == "Argument('| a = b ')"
 
 
-def test_anonymous_parameter():
+def test_anonymous_parameter() -> None:
     a = Argument('| a ')
     assert '1' == a.name
     assert ' a ' == a.value
 
 
-def test_set_name():
+def test_set_name() -> None:
     a = Argument('| a = b ')
     a.name = ' c '
     assert '| c = b ' == a.string
 
 
-def test_set_name_at_subspan_boundary():
+def test_set_name_at_subspan_boundary() -> None:
     a = Argument('|{{ a }}={{ b }}')
     a.name = ' c '
     assert '| c ={{ b }}' == a.string
     assert '{{ b }}' == a.value
 
 
-def test_set_name_for_positional_args():
+def test_set_name_for_positional_args() -> None:
     a = Argument('| b ')
     a.name = a.name
     assert '|1= b ' == a.string
 
 
-def test_value_setter():
+def test_value_setter() -> None:
     a = Argument('| a = b ')
     a.value = ' c '
     assert '| a = c ' == a.string
 
 
-def test_removing_last_arg_should_not_effect_the_others():
+def test_removing_last_arg_should_not_effect_the_others() -> None:
     a, b, c = Template('{{t|1=v|v|1=v}}').arguments
     del c[:]
     assert '|1=v' == a.string
     assert '|v' == b.string
 
 
-def test_nowikied_arg():
+def test_nowikied_arg() -> None:
     a = Argument('|<nowiki>1=3</nowiki>')
     assert a.positional is True
     assert '1' == a.name
     assert '<nowiki>1=3</nowiki>' == a.value
 
 
-def test_value_after_convertion_of_positional_to_keywordk():
+def test_value_after_convertion_of_positional_to_keywordk() -> None:
     a = Argument("""|{{{a|{{{b}}}}}}""")
     a.name = ' 1 '
     assert '{{{a|{{{b}}}}}}' == a.value
 
 
-def test_name_of_positionals():
+def test_name_of_positionals() -> None:
     assert ['1', '2', '3'] == [
         a.name for a in parse('{{t|a|b|c}}').templates[0].arguments
     ]
 
 
-def test_dont_confuse_subspan_equal_with_keyword_arg_equal():
+def test_dont_confuse_subspan_equal_with_keyword_arg_equal() -> None:
     p = parse('{{text| {{text|1=first}} | b }}')
     a0, a1 = p.templates[0].arguments
     assert ' {{text|1=first}} ' == a0.value
@@ -77,7 +77,7 @@ def test_dont_confuse_subspan_equal_with_keyword_arg_equal():
     assert '2' == a1.name
 
 
-def test_setting_positionality():
+def test_setting_positionality() -> None:
     a = Argument('|1=v')
     a.positional = False
     assert '|1=v' == a.string
@@ -89,12 +89,12 @@ def test_setting_positionality():
         a.positional = False
 
 
-def test_parser_functions_at_the_end():
+def test_parser_functions_at_the_end() -> None:
     pfs = Argument('| 1 ={{#ifeq:||yes}}').parser_functions
     assert 1 == len(pfs)
 
 
-def test_section_not_keyword_arg():
+def test_section_not_keyword_arg() -> None:
     a = Argument('|1=foo\n== section ==\nbar')
     assert (a.name, a.value) == ('1', 'foo\n== section ==\nbar')
     a = Argument('|\n==t==\nx')
@@ -108,7 +108,7 @@ def test_section_not_keyword_arg():
     #     (a.name == a.value), ('1', '\n==1==')
 
 
-def test_argument_name_not_external_link():
+def test_argument_name_not_external_link() -> None:
     # MediaWiki parses template parameters before external links,
     # so it goes with the named parameter in both cases.
     a = Argument('|[http://example.com?foo=bar]')
@@ -117,7 +117,7 @@ def test_argument_name_not_external_link():
     assert (a.name, a.value) == ('http://example.com?foo', 'bar')
 
 
-def test_lists():
+def test_lists() -> None:
     assert Argument('|list=*a\n*b').get_lists()[0].items == ['a', 'b']
     assert Argument('|lst= *a\n*b').get_lists()[0].items == ['a', 'b']
     assert Argument('|*a\n*b').get_lists()[0].items == ['a', 'b']
@@ -126,45 +126,45 @@ def test_lists():
     assert Argument('| *a\n*b').get_lists()[0].items == ['b']
 
 
-def test_equal_sign_in_val():
+def test_equal_sign_in_val() -> None:
     a, c = Template('{{t|a==b|c}}').arguments
     assert a.value == '=b'
     assert c.name == '1'
 
 
-def test_tag_with_equal_sign():
+def test_tag_with_equal_sign() -> None:
     assert Argument('|a<ref name="abc">R</ref>').name == '1'
 
 
-def test_section_heading_with_carriage_return_in_name():
+def test_section_heading_with_carriage_return_in_name() -> None:
     assert Argument('|a\r== heading ==\rb=c').name == 'a\r== heading ==\rb'
 
 
-def test_set_arg_can_convert_existing_positional_to_keyword():
+def test_set_arg_can_convert_existing_positional_to_keyword() -> None:
     t = Template('{{t|a}}')
     t.set_arg('1', 'x', positional=False)
     assert '{{t|1=x}}' == t.string
 
 
-def test_set_arg_can_convert_existing_keyword_to_positional():
+def test_set_arg_can_convert_existing_keyword_to_positional() -> None:
     t = Template('{{t|1=a}}')
     t.set_arg('1', 'b', positional=True)
     assert '{{t|b}}' == t.string
 
 
-def test_set_arg_before_nonexistent_raises():
+def test_set_arg_before_nonexistent_raises() -> None:
     t = Template('{{t|a|b|c}}')
     with raises(ValueError, match="no argument named 'nope'"):
         t.set_arg('x', 'v', before='nope')
 
 
-def test_set_arg_after_nonexistent_raises():
+def test_set_arg_after_nonexistent_raises() -> None:
     t = Template('{{t|a|b|c}}')
     with raises(ValueError, match="no argument named 'nope'"):
         t.set_arg('x', 'v', after='nope')
 
 
-def test_mode_tie_breaks_by_first_occurrence():
+def test_mode_tie_breaks_by_first_occurrence() -> None:
     from wikitextparser._argument import mode
 
     # All counts equal -> first occurrence wins, deterministically.
@@ -181,7 +181,7 @@ def test_mode_tie_breaks_by_first_occurrence():
     assert mode(['b', 'b', 'a', 'a', 'c']) == 'b'
 
 
-def test_set_arg_ignore_equals_strips_whitespace_padded_index():
+def test_set_arg_ignore_equals_strips_whitespace_padded_index() -> None:
     # Under ignore_equals=True, set_arg treats surrounding whitespace as
     # formatting and interprets ' 1 ' as index 1. The created positional
     # is addressable by its canonical index '1'.
@@ -338,7 +338,7 @@ def test_set_arg_ignore_equals_strips_whitespace_padded_index():
         ),
     ],
 )
-def test_set_arg_positional_none_mode(src, name, value, kwargs, expected):
+def test_set_arg_positional_none_mode(src, name, value, kwargs, expected) -> None:
     cls = ParserFunction if '#f' in src else Template
     t = cls(src)
     if expected is ValueError:
@@ -349,7 +349,7 @@ def test_set_arg_positional_none_mode(src, name, value, kwargs, expected):
     assert t.string == expected
 
 
-def test_set_arg_ie_true_preserve_spacing_matching_name_ignores_spacing():
+def test_set_arg_ie_true_preserve_spacing_matching_name_ignores_spacing() -> None:
     # Under ignore_equals=True and positional=None, a name that denotes the
     # next slot yields a positional argument, so preserve_spacing is ignored
     # (see the _set_arg docstring: "Ignore preserve_spacing if positional is

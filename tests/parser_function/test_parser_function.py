@@ -6,24 +6,24 @@ from wikitextparser import ParserFunction, WikiText
 from wikitextparser._wikitext import WS
 
 
-def test_parser_function():
+def test_parser_function() -> None:
     assert (
         repr(ParserFunction('{{#if:a|{{#if:b|c}}}}').parser_functions[0])
         == "ParserFunction('{{#if:b|c}}')"
     )
 
 
-def test_args_containing_braces():
+def test_args_containing_braces() -> None:
     assert 4 == len(ParserFunction('{{#pf:\n{|2\n|3\n|}\n}}').arguments)
 
 
-def test_repr():
+def test_repr() -> None:
     assert (
         repr(ParserFunction('{{#if:a|b}}')) == "ParserFunction('{{#if:a|b}}')"
     )
 
 
-def test_name_and_args():
+def test_name_and_args() -> None:
     f = ParserFunction('{{ #if: test | true | false }}')
     assert ' #if' == f.name
     args = f.arguments
@@ -32,13 +32,13 @@ def test_name_and_args():
     assert args[2].name == '3'
 
 
-def test_set_name():
+def test_set_name() -> None:
     pf = ParserFunction('{{   #if: test | true | false }}')
     pf.name = pf.name.strip(WS)
     assert '{{#if: test | true | false }}' == pf.string
 
 
-def test_normal_name():
+def test_normal_name() -> None:
     assert '#u ' == ParserFunction('{{ #u :a}}').normal_name()
     assert '#u ' == ParserFunction('{{ #U :a}}').normal_name()
     assert '#a_b' == ParserFunction('{{#a_b:}}').normal_name()
@@ -47,7 +47,7 @@ def test_normal_name():
     assert '#t' == ParserFunction('{{<!---->\n #T<!---->:}}').normal_name()
 
 
-def test_pipes_inside_params_or_templates():
+def test_pipes_inside_params_or_templates() -> None:
     pf = ParserFunction('{{ #if: test | {{ text | aaa }} }}')
     assert [] == pf.parameters
     assert 2 == len(pf.arguments)
@@ -56,17 +56,17 @@ def test_pipes_inside_params_or_templates():
     assert 2 == len(pf.arguments)
 
 
-def test_strip_empty_wikilink():
+def test_strip_empty_wikilink() -> None:
     pf = ParserFunction('{{ #if: test | [[|Alt]] }}')
     assert 2 == len(pf.arguments)
 
 
-def test_default_parser_function_without_hash_sign():
+def test_default_parser_function_without_hash_sign() -> None:
     assert 1 == len(WikiText('{{formatnum:text|R}}').parser_functions)
 
 
 @mark.xfail
-def test_parser_function_alias_without_hash_sign():
+def test_parser_function_alias_without_hash_sign() -> None:
     """‍`آرایش‌عدد` is an alias for `formatnum` on Persian Wikipedia.
 
     See: //translatewiki.net/wiki/MediaWiki:Sp-translate-data-MagicWords/fa
@@ -74,7 +74,7 @@ def test_parser_function_alias_without_hash_sign():
     assert 1 == len(WikiText('{{آرایش‌عدد:text|R}}').parser_functions)
 
 
-def test_argument_with_existing_span():
+def test_argument_with_existing_span() -> None:
     """Test when the span is already in type_to_spans."""
     pf = WikiText('{{formatnum:text}}').parser_functions[0]
     assert pf.arguments[0].value == 'text'
@@ -82,17 +82,17 @@ def test_argument_with_existing_span():
     assert pf.string == '{{formatnum:text}}'
 
 
-def test_tag_containing_pipe():
+def test_tag_containing_pipe() -> None:
     assert len(ParserFunction('{{text|a<s |>b</s>c}}').arguments) == 1
 
 
-def test_equal_in_if_expression():
+def test_equal_in_if_expression() -> None:
     pf = ParserFunction('{{#if: 2==2 | yes | no }}')
     pf.set_arg('1', '3', ignore_equals=True)
     assert pf.string == '{{#if:3| yes | no }}'
 
 
-def test_has_arg():
+def test_has_arg() -> None:
     has_arg = ParserFunction('{{#pf:a|b=c}}').has_arg
     assert has_arg('1', ignore_equals=True) is True
     assert has_arg('1', 'a', ignore_equals=True) is True
@@ -104,13 +104,13 @@ def test_has_arg():
     assert has_arg('b', 'd', ignore_equals=True) is False
 
 
-def test_get_arg():
+def test_get_arg() -> None:
     get_arg = ParserFunction('{{#pf:a|b=c}}').get_arg
     assert ':a' == get_arg('1', ignore_equals=True).string  # type: ignore
     assert get_arg('c', ignore_equals=True) is None
 
 
-def test_name_contains_a_param_with_default():
+def test_name_contains_a_param_with_default() -> None:
     t = ParserFunction('{{#pf {{{p1|d1}}} : {{{p2|d2}}} }}')
     assert '#pf {{{p1|d1}}} ' == t.name
     assert ': {{{p2|d2}}} ' == t.arguments[0].string
@@ -118,7 +118,7 @@ def test_name_contains_a_param_with_default():
     assert 'g' == t.name
 
 
-def test_set_arg():
+def test_set_arg() -> None:
     f = ParserFunction('{{#pf}}')
     f.set_arg('1', 'b', ignore_equals=True)
     assert '{{#pf:b}}' == f.string
@@ -145,25 +145,25 @@ def test_set_arg():
     assert '{{#pf:a|b|xd=c}}' == f.string
 
 
-def test_set_arg_ignore_equals_keyword_name():
+def test_set_arg_ignore_equals_keyword_name() -> None:
     f = ParserFunction('{{#f:a|b}}')
     f.set_arg('xd', 'c', ignore_equals=True)
     assert f.string == '{{#f:a|b|xd=c}}'
 
 
-def test_set_arg_no_ignore_equals_non_existing_positional_name():
+def test_set_arg_no_ignore_equals_non_existing_positional_name() -> None:
     f = ParserFunction('{{#f:a|b}}')
     f.set_arg('4', 'c', ignore_equals=False)
     assert f.string == '{{#f:a|b|4=c}}'
 
 
-def test_set_arg_ignore_equals_non_existing_positional_name():
+def test_set_arg_ignore_equals_non_existing_positional_name() -> None:
     f = ParserFunction('{{#f:a|b}}')
     f.set_arg('4', 'c', ignore_equals=True)
     assert f.string == '{{#f:a|b|4=c}}'
 
 
-def test_converting_positional_to_named_with_set_arg():
+def test_converting_positional_to_named_with_set_arg() -> None:
     f = ParserFunction('{{#pf:a|b}}')
     f.set_arg('2', 'c', positional=False, ignore_equals=False)
     assert '{{#pf:a|2=c}}' == f.string
@@ -177,19 +177,19 @@ def test_converting_positional_to_named_with_set_arg():
     assert '{{#pf:a|c}}' == f.string
 
 
-def test_set_arg_preserve_spacing_ignore_equals():
+def test_set_arg_preserve_spacing_ignore_equals() -> None:
     f = ParserFunction('{{#pf:a|b}}')
     f.set_arg('3', 'c', preserve_spacing=True, ignore_equals=True)
     assert '{{#pf:a|b|c}}' == f.string
 
 
-def test_set_arg_preserve_spacing_no_ignore_equals_no_positional():
+def test_set_arg_preserve_spacing_no_ignore_equals_no_positional() -> None:
     f = ParserFunction('{{#pf:a|b}}')
     f.set_arg('3', 'c', preserve_spacing=True, ignore_equals=False)
     assert '{{#pf:a|b|c}}' == f.string
 
 
-def test_set_arg_preserve_spacing_no_ignore_equals_positional():
+def test_set_arg_preserve_spacing_no_ignore_equals_positional() -> None:
     f = ParserFunction('{{#pf:a|b}}')
     f.set_arg(
         '3', 'c', preserve_spacing=True, ignore_equals=False, positional=True
@@ -197,7 +197,7 @@ def test_set_arg_preserve_spacing_no_ignore_equals_positional():
     assert '{{#pf:a|b|c}}' == f.string
 
 
-def test_set_arg_preserve_spacing_no_ignore_equals_false_positional():
+def test_set_arg_preserve_spacing_no_ignore_equals_false_positional() -> None:
     f = ParserFunction('{{#pf:a|b}}')
     f.set_arg(
         '3', 'c', preserve_spacing=True, ignore_equals=False, positional=False
@@ -205,7 +205,7 @@ def test_set_arg_preserve_spacing_no_ignore_equals_false_positional():
     assert '{{#pf:a|b|3=c}}' == f.string
 
 
-def test_del_arg():
+def test_del_arg() -> None:
     t = ParserFunction('{{#pf:a}}')
     t.del_arg('1', ignore_equals=True)
     assert '{{#pf}}' == t.string
@@ -214,7 +214,7 @@ def test_del_arg():
     assert '{{#pf:a}}' == t.string
 
 
-def test_lists():
+def test_lists() -> None:
     l1, l2 = ParserFunction('{{#pf:*a\n*b|*c\n*d}}').get_lists()
     assert l1.items == ['a', 'b']
     assert l2.items == ['c', 'd']
@@ -226,7 +226,7 @@ def test_lists():
     ]
 
 
-def test_ignore_equals_rejects_invalid_indices():
+def test_ignore_equals_rejects_invalid_indices() -> None:
     t = ParserFunction('{{#pf:a|b}}')
 
     assert t.get_arg('0', ignore_equals=True) is None
@@ -237,19 +237,19 @@ def test_ignore_equals_rejects_invalid_indices():
     assert not t.has_arg('-1', ignore_equals=True)
 
 
-def test_removing_first_positional_arg():
+def test_removing_first_positional_arg() -> None:
     f = ParserFunction('{{#f:a=a|b=b|c=c}}')
     f.del_arg('1', ignore_equals=True)
     assert f.string == '{{#f:b=b|c=c}}'
 
 
-def test_removing_first_keyword_arg():
+def test_removing_first_keyword_arg() -> None:
     f = ParserFunction('{{#f:a=a|b=b|c=c}}')
     f.del_arg('a', ignore_equals=False)
     assert f.string == '{{#f:b=b|c=c}}'
 
 
-def test_get_the_just_set():
+def test_get_the_just_set() -> None:
     f = ParserFunction('{{#f:a|b}}')
     f.set_arg('xd', 'c', ignore_equals=True)  # you named it 'xd'
     assert f.string == '{{#f:a|b|xd=c}}'
@@ -262,7 +262,7 @@ def test_get_the_just_set():
     assert arg.string == '|xd=c'
 
 
-def test_set_arg_ignore_equals_numeric_keyword_add_is_not_positionally_findable():
+def test_set_arg_ignore_equals_numeric_keyword_add_is_not_positionally_findable() -> None:
     f = ParserFunction('{{#pf:a|b}}')
     f.set_arg('4', 'c', ignore_equals=True)  # keyword add
     assert f.string == '{{#pf:a|b|4=c}}'
@@ -276,13 +276,13 @@ def test_set_arg_ignore_equals_numeric_keyword_add_is_not_positionally_findable(
         )
 
 
-def test_set_arg_preserve_spacing_single_arg_pf():
+def test_set_arg_preserve_spacing_single_arg_pf() -> None:
     f = ParserFunction('{{#f:a}}')
     f.set_arg('2', 'x', preserve_spacing=True, ignore_equals=True)
     assert f.string == '{{#f:a|x}}'
 
 
-def test_del_arg_ignore_equals_numeric_boundary_names():
+def test_del_arg_ignore_equals_numeric_boundary_names() -> None:
     # get_arg/has_arg use to_index (int-based); del_arg must agree.
     for name in ('01', '+1', '\uff11'):  # '01', '+1', fullwidth '１'
         f = ParserFunction('{{#pf:a|b|c}}')
@@ -299,7 +299,7 @@ def test_del_arg_ignore_equals_numeric_boundary_names():
         assert f.string == '{{#pf:a|b|c}}', name
 
 
-def test_ignore_equals_canonical_indices_only():
+def test_ignore_equals_canonical_indices_only() -> None:
     # Only canonical decimal strings ('1', '2', ...) address positional
     # arguments. Forms that Python's int() would accept but MediaWiki treats
     # as literal names ('01', '+1', fullwidth '１') must
@@ -341,7 +341,7 @@ def test_ignore_equals_canonical_indices_only():
         assert arg not in [a.string for a in remaining], name
 
 
-def test_del_arg_ignore_equals_promotes_separator_with_whitespace_and_nested():
+def test_del_arg_ignore_equals_promotes_separator_with_whitespace_and_nested() -> None:
     # Deleting the first PF arg promotes the next separator to ':', even
     # when the second arg has surrounding whitespace, a comment, or a
     # nested template, and even when the deleted arg is long.
@@ -359,7 +359,7 @@ def test_del_arg_ignore_equals_promotes_separator_with_whitespace_and_nested():
         assert f.string == expected, src
 
 
-def test_del_arg_no_ignore_equals_promotes_second_arg():
+def test_del_arg_no_ignore_equals_promotes_second_arg() -> None:
     f = ParserFunction('{{#f:a=1|b=2}}')
     f.del_arg('a', ignore_equals=False)
     assert f.string == '{{#f:b=2}}'

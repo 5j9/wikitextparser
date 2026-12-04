@@ -41,7 +41,7 @@ class Argument(SubWikiText):
         _span: SpanData | None = None,
         _type: str | int | None = None,
         _parent: SubWikiTextWithArgs | None = None,
-    ):
+    ) -> None:
         super().__init__(string, _type_to_spans, _span, _type)
         self._parent = _parent or self
         self._shadow_match_cache: tuple[Match[bytes] | None, str | None] = (
@@ -157,7 +157,7 @@ class Argument(SubWikiText):
             self[1:] = newvalue
 
     @property
-    def _lists_shadow_ss(self):
+    def _lists_shadow_ss(self) -> tuple[bytearray, int]:
         shadow_match = self._shadow_match
         if shadow_match['eq']:
             post_eq = shadow_match['post_eq']

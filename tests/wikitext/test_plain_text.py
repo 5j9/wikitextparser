@@ -3,8 +3,8 @@ from pytest import mark
 from wikitextparser import Template, parse, remove_markup
 
 
-def test_plaintext():
-    def ap(s, p):
+def test_plaintext() -> None:
+    def ap(s, p) -> None:
         assert parse(s).plain_text() == p
 
     ap('[https://wikimedia.org/ wm]', 'wm')
@@ -26,27 +26,27 @@ def test_plaintext():
     ap('{{{1|a}}}', 'a')
 
 
-def test_plain_text_should_not_mutate():  # 40
+def test_plain_text_should_not_mutate() -> None:  # 40
     p = parse('[[a]][[b]]')
     a, b = p.wikilinks
     assert a.plain_text() == 'a'
     assert b.plain_text() == 'b'
 
 
-def test_remove_markup():
+def test_remove_markup() -> None:
     assert remove_markup("''a'' {{b}} c <!----> '''d'''") == 'a  c  d'
 
 
-def test_do_not_include_end_tag():
+def test_do_not_include_end_tag() -> None:
     assert parse('<div>[http://a]</div>').plain_text() == ''
 
 
-def test_nested_bold_or_italic_plain_text():
+def test_nested_bold_or_italic_plain_text() -> None:
     assert remove_markup("''[[a|''b'']]") == 'b'
     assert remove_markup("'''[[a|'''b''']]") == 'b'
 
 
-def test_nested_tag_extensions_plain_text():
+def test_nested_tag_extensions_plain_text() -> None:
     assert (
         parse(
             '<noinclude><pagequality level="4" user="Zabia" /></noinclude>'
@@ -55,15 +55,15 @@ def test_nested_tag_extensions_plain_text():
     )
 
 
-def test_plain_text_when_the_whole_content_of_bold_is_a_template():
+def test_plain_text_when_the_whole_content_of_bold_is_a_template() -> None:
     assert parse("'''{{text|a}}''', ''b''<ref>c</ref>").plain_text() == ', bc'
 
 
-def test_plain_text_non_root_node():
+def test_plain_text_non_root_node() -> None:
     assert Template('{{T}}').plain_text() == ''
 
 
-def test_extract_unparsable_extension_tags_first():  # 90
+def test_extract_unparsable_extension_tags_first() -> None:  # 90
     assert (
         parse(
             '<noinclude>[[a|<nowiki>[</nowiki>b<nowiki>]</nowiki>]]</noinclude>'
@@ -72,15 +72,15 @@ def test_extract_unparsable_extension_tags_first():  # 90
     )
 
 
-def test_self_closing_tag_contents():  # 88
+def test_self_closing_tag_contents() -> None:  # 88
     assert parse('a<ref n=b/>').plain_text() == 'a'
 
 
-def test_replace_fuctions():
-    def t(_):
+def test_replace_fuctions() -> None:
+    def t(_) -> str:
         return 'T'
 
-    def f(_):
+    def f(_) -> str:
         return 'F'
 
     assert (
@@ -92,15 +92,15 @@ def test_replace_fuctions():
     )
 
 
-def test_nested_template_function_replace():
-    def t(_):
+def test_nested_template_function_replace() -> None:
+    def t(_) -> str:
         return 'T'
 
     assert parse('{{tt|{{tt}}}}').plain_text(replace_templates=t) == 'T'
 
 
-def test_replace_nested_template_functions():
-    def t(_):
+def test_replace_nested_template_functions() -> None:
+    def t(_) -> str:
         return 'T'
 
     assert (
@@ -112,14 +112,14 @@ def test_replace_nested_template_functions():
     )
 
 
-def test_after_tag_deletion():  # 113
+def test_after_tag_deletion() -> None:  # 113
     parsed = parse('<ref>R</ref>')
     tag = parsed.get_tags('ref')[0]
     del tag[:]
     assert parsed.plain_text() == ''
 
 
-def test_table():
+def test_table() -> None:
     p = parse(
         'a\n'
         '{|\n'
@@ -156,7 +156,7 @@ TABLE_WITH_ROW_AND_COL_SPANS = """{| class="wikitable"
 |}"""
 
 
-def test_none_in_table_data():
+def test_none_in_table_data() -> None:
     p = parse(TABLE_WITH_ROW_AND_COL_SPANS)
     assert p.plain_text() == (
         '\nShopping List \tShopping List\tShopping List\tShopping List\tShopping List\tShopping List\nBread & Butter\tPie          \tBuns         \tDanish       \tCroissant    \tCroissant\nBread & Butter\tCheese       \tIce cream    \tIce cream    \tButter       \tYogurt\n'
@@ -180,14 +180,14 @@ TABLE_WITH_CAPTION = (
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_table_caption(newline):
+def test_table_caption(newline) -> None:
     table = TABLE_WITH_CAPTION.format(newline=newline)
     assert parse(table).plain_text() == (
         '\nFood complements\n\nOrange\tApple\nBread \tPie\nButter\tIce cream\n'
     )
 
 
-def test_table_with_no_data():  # 120
+def test_table_with_no_data() -> None:  # 120
     text = """{|{{t1|a=v}}{{t2|a2=v2]]}}\n|}"""
     assert parse(text).plain_text() == ''
 
@@ -205,12 +205,12 @@ TABLE_IN_IMAGE = """
 """
 
 
-def test_table_in_image():  # 122
+def test_table_in_image() -> None:  # 122
     parsed = parse(TABLE_IN_IMAGE)
     assert parsed.wikilinks[0].plain_text() == ''
 
 
-def test_file_links():
+def test_file_links() -> None:
     # https://www.mediawiki.org/wiki/Help:Linking_to_files
     assert parse('[[:File:Example.jpg]]').plain_text() == ':File:Example.jpg'
     assert parse('[[:File:n.jpg|Sunflowers]]').plain_text() == 'Sunflowers'
@@ -225,7 +225,7 @@ def test_file_links():
     # assert parse('[[Media:n.jpg|Sunflowers]]').plain_text() == 'Sunflowers'
 
 
-def test_image_name_with_multiple_dots():  # 129
+def test_image_name_with_multiple_dots() -> None:  # 129
     assert (
         parse(
             'a\n[[File:Julia set (C = 0.285, 0.01).jpg|caption]]\nb'
@@ -234,7 +234,7 @@ def test_image_name_with_multiple_dots():  # 129
     )
 
 
-def test_tag_containing_comment_with_no_end():  # 126
+def test_tag_containing_comment_with_no_end() -> None:  # 126
     parsed = parse(
         """
         [[a|b]]
@@ -247,7 +247,7 @@ def test_tag_containing_comment_with_no_end():  # 126
     assert parsed.plain_text().strip() == ''
 
 
-def test_on_list_with_replace_template_function():  # 130
+def test_on_list_with_replace_template_function() -> None:  # 130
     assert (
         parse('\n#:{{a}}')
         .get_lists()[0]
@@ -256,11 +256,11 @@ def test_on_list_with_replace_template_function():  # 130
     )
 
 
-def test_external_starting_with_comment():
+def test_external_starting_with_comment() -> None:
     text = "''[https://<!---->x.com/ x]''"
     parsed = parse(text)
     assert parsed.plain_text() == 'x'
 
 
-def test_image_with_capital_case_extension():  # 141
+def test_image_with_capital_case_extension() -> None:  # 141
     assert parse('[[file:a.JPG]]').plain_text() == ''

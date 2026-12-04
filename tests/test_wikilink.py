@@ -1,24 +1,24 @@
 from wikitextparser import WikiLink, parse
 
 
-def test_wikilinks():
+def test_wikilinks() -> None:
     assert (
         repr(WikiLink('[[File:example.jpg|frame|[[caption]]]]').wikilinks)
         == "[WikiLink('[[caption]]')]"
     )
 
 
-def test_repr():
+def test_repr() -> None:
     assert "WikiLink('[[a]]')" == repr(WikiLink('[[a]]'))
 
 
-def test_wikilink_target_text():
+def test_wikilink_target_text() -> None:
     wl = WikiLink('[[A | c c\n\ncc]]')
     assert 'A ' == wl.target
     assert ' c c\n\ncc' == wl.text
 
 
-def test_set_target():
+def test_set_target() -> None:
     wl = WikiLink('[[A | B]]')
     wl.target = ' C '
     assert '[[ C | B]]' == wl.string
@@ -31,7 +31,7 @@ def test_set_target():
     assert '[[ C ]]' == wl.string
 
 
-def test_text_settter():
+def test_text_settter() -> None:
     wl = WikiLink('[[A | B]]')
     wl.text = ' C '
     assert '[[A | C ]]' == wl.string
@@ -41,7 +41,7 @@ def test_text_settter():
     assert '[[A ]]' == wl.string
 
 
-def test_test_deleter():
+def test_test_deleter() -> None:
     wl = WikiLink('[[t|x]]')
     del wl.text
     assert wl.string == '[[t]]'
@@ -49,20 +49,20 @@ def test_test_deleter():
     assert wl.string == '[[t]]'
 
 
-def test_set_text_when_there_is_no_text():
+def test_set_text_when_there_is_no_text() -> None:
     wl = WikiLink('[[ A ]]')
     assert wl.text is None
     wl.text = ' C '
     assert '[[ A | C ]]' == wl.string
 
 
-def test_dont_confuse_pipe_in_target_template_with_wl_pipe():
+def test_dont_confuse_pipe_in_target_template_with_wl_pipe() -> None:
     wl = WikiLink('[[ {{text|target}} | text ]]')
     assert ' {{text|target}} ' == wl.target
     assert ' text ' == wl.text
 
 
-def test_tricks():
+def test_tricks() -> None:
     """Test unsupported wikilink tricks.
 
     Currently WikiLink.text returns the piped text literally and does not
@@ -82,7 +82,7 @@ def test_tricks():
     assert WikiLink('[[|t]]').text == 't'
 
 
-def test_title_and_fragment_getters():
+def test_title_and_fragment_getters() -> None:
     wl = WikiLink('[[a<!--1-->#<!--2-->f|x]]')
     assert wl.title == 'a<!--1-->'
     assert wl.fragment == '<!--2-->f'
@@ -121,7 +121,7 @@ def test_title_and_fragment_getters():
     assert wl.fragment == ''
 
 
-def test_title_and_fragment_setters():
+def test_title_and_fragment_setters() -> None:
     # no frag, no pipe
     wl = WikiLink('[[a]]')
     wl.title = 'b'
@@ -158,7 +158,7 @@ def test_title_and_fragment_setters():
     assert wl.string == '[[b#f|#]]'
 
 
-def test_title_and_fragment_deleters():
+def test_title_and_fragment_deleters() -> None:
     # no pipe, no frag
     wl = WikiLink('[[a]]')
     del wl.fragment
@@ -196,13 +196,13 @@ def test_title_and_fragment_deleters():
     assert wl.string == '[[|#]]'
 
 
-def test_called_from_plaintext():  # 119
+def test_called_from_plaintext() -> None:  # 119
     w0, w1 = parse('[[0]] [[1]]').wikilinks
     del w0[:]
     assert w1.plain_text() == '1'
 
 
-def test_multichar_text():
+def test_multichar_text() -> None:
     w = WikiLink('[[ab|cd]]')
     assert w.title == 'ab'
     assert w.text == 'cd'

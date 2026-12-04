@@ -1,14 +1,12 @@
 from __future__ import annotations
 
-import regex._main
-from regex import Match
 from bisect import insort_right
-from collections.abc import Callable
+from collections.abc import Callable, MutableSequence
 from typing import Any, TypeVar, cast, overload
 
-from regex import DOTALL, VERBOSE
+from regex import DOTALL, VERBOSE, Match
 
-from wikitextparser._spans import SpanData
+from wikitextparser._spans import SpanData, TypeToSpans
 
 from ._cell import (
     INLINE_HAEDER_CELL_MATCH,
@@ -59,7 +57,7 @@ FIRST_NON_CAPTION_LINE = rc(rb'\R[\t \0]*+(\|(?!\+)|!)|\Z').search
 FIRST_LINEBREAK = cast(Callable[..., Match[bytes]], rc(rb'\R').search)
 
 
-def head_int(value) -> int:
+def head_int(value: bytes | None) -> int:
     if value is None:
         return 1
     match = HEAD_DIGITS(value)
@@ -69,9 +67,17 @@ def head_int(value) -> int:
 class Table(SubWikiTextWithAttrs):
     __slots__ = ('_attrs_match_cache',)
 
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-        self._attrs_match_cache: tuple[Match[bytes], str] | tuple[None, None] = (
+    def __init__(
+        self,
+        string: str | MutableSequence[str],
+        _type_to_spans: TypeToSpans | None = None,
+        _span: SpanData | None = None,
+        _type: str | int | None = None,
+    ) -> None:
+        super().__init__(string, _type_to_spans, _span, _type)
+        self._attrs_match_cache: (
+            tuple[Match[bytes], str] | tuple[None, None]
+        ) = (
             None,
             None,
         )
@@ -313,7 +319,7 @@ class Table(SubWikiTextWithAttrs):
         spans = type_to_spans.setdefault(type_, [])
         table_cells: list[list[Cell | None]] = []
         table_attrs: list[list[dict[bytes, bytes]]] = []
-        attrs_match = None
+        attrs_match: Match[bytes] | None = None
         for match_row in match_table:
             row_cells: list[Cell | None] = []
             table_cells.append(row_cells)
@@ -330,9 +336,9 @@ class Table(SubWikiTextWithAttrs):
                     # Note: ATTRS_MATCH always matches, even to empty strings.
                     # Also ATTRS_MATCH should match against the cell string
                     # so that it can be used easily as cache later in Cells.
-                    # pyrefly: ignore[bad-assignment]
-                    attrs_match: Match[bytes] = ATTRS_MATCH(shadow[ms:me], s - ms, e - ms)
-                    captures = attrs_match.captures 
+                    attrs_match = ATTRS_MATCH(shadow[ms:me], s - ms, e - ms)
+                    # pyrefly: ignore[missing-attribute]
+                    captures = attrs_match.captures
                     # pyrefly: ignore[unbound-name]
                     row_attrs_append(
                         dict(
@@ -450,7 +456,7 @@ class Table(SubWikiTextWithAttrs):
         return attrs
 
     @row_attrs.setter
-    def row_attrs(self, attrs: list[dict[str, str]]):
+    def row_attrs(self, attrs: list[dict[str, str]]) -> None:
         for row_match, attrs_dict in reversed(
             [*zip(FIND_ROWS(self._table_shadow), attrs)]
         ):

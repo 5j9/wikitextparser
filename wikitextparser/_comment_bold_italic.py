@@ -51,7 +51,7 @@ class BoldItalic(SubWikiText):
         return self._match[1]
 
     @text.setter
-    def text(self, s: str):
+    def text(self, s: str) -> None:
         # noinspection PyUnresolvedReferences
         b, e = self._match.span(1)
         self[b:e] = s
@@ -81,7 +81,7 @@ class Italic(BoldItalic):
         _span: SpanData | None = None,
         _type: str | int | None = None,
         end_token: bool = True,
-    ):
+    ) -> None:
         """Initialize the Italic object.
 
         :param end_token: set to True if the italic object ends with a '' token

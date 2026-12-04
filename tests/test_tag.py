@@ -1,4 +1,5 @@
 from pytest import mark
+from regex import Match
 
 from wikitextparser import Tag, parse
 
@@ -9,16 +10,16 @@ from wikitextparser._tag import END_TAG_PATTERN, TAG_FULLMATCH, rc
 from wikitextparser._wikitext import NAME_CAPTURING_HTML_START_TAG_FINDITER
 
 
-def test_get_tags():
+def test_get_tags() -> None:
     assert repr(Tag('<b><s></s></b>').get_tags()) == "[Tag('<s></s>')]"
 
 
-def start_tag_finder(string):
+def start_tag_finder(string: bytes) -> Match[bytes]:
     """Return the first found match of START_TAG_FINDITER."""
     return next(NAME_CAPTURING_HTML_START_TAG_FINDITER(string))
 
 
-def test_start_tag_patterns():
+def test_start_tag_patterns() -> None:
     assert start_tag_finder(b'<b>').groupdict() == {
         'name': b'b',
         'attr': None,
@@ -61,7 +62,7 @@ def test_start_tag_patterns():
     }
 
 
-def test_end_tag_patterns():
+def test_end_tag_patterns() -> None:
     # pyrefly: ignore[missing-attribute]
     assert rc(END_TAG_PATTERN.replace(b'{name}', b'p')).search(
         b'</p>'
@@ -69,14 +70,14 @@ def test_end_tag_patterns():
 
 
 @mark.xfail
-def test_content_cannot_contain_another_start():
+def test_content_cannot_contain_another_start() -> None:
     """Checking for such situations is not currently required."""
     m = TAG_FULLMATCH(b'<a><a>c</a></a>')
     assert m is not None
     assert m[0] == b'<a>c</a>'
 
 
-def test_name():
+def test_name() -> None:
     t = Tag('<t>c</t>')
     assert t.name == 't'
     t.name = 'a'
@@ -87,7 +88,7 @@ def test_name():
     assert t.string == '<n/>'
 
 
-def test_contents():
+def test_contents() -> None:
     t = Tag('<t>\nc\n</t>')
     assert t.contents == '\nc\n'
     t.contents = 'n'
@@ -104,7 +105,7 @@ def test_contents():
     assert t.string == '<t/>n</t>'
 
 
-def test_get_attr_value():
+def test_get_attr_value() -> None:
     t = Tag('<t n1=v1 n2=v2 n1=v3 n2=v4>c</t>')
     assert t.get_attr('n1') == 'v3'
     assert t.get_attr('n2') == 'v4'
@@ -113,7 +114,7 @@ def test_get_attr_value():
     assert t.get_attr('z') is None
 
 
-def test_set_attr_value():
+def test_set_attr_value() -> None:
     t = Tag("<t n1=v1 n2=v2 n1='v3'>c</t>")
     t.set_attr('n1', 'v4')
     t.set_attr('n2', 'v5')
@@ -125,19 +126,19 @@ def test_set_attr_value():
     assert t.string == '<t n>c</t>'
 
 
-def test_attr_deletion():
+def test_attr_deletion() -> None:
     t = Tag('<t n1=v1 n1=v333 n2=v22>c</t>')
     t.del_attr('n1')
     assert t.string == '<t n2=v22>c</t>'
 
 
-def test_has_attr():
+def test_has_attr() -> None:
     t = Tag('<t n1=v1>c</t>')
     assert t.has_attr('n1') is True
     assert t.has_attr('n2') is False
 
 
-def test_parsed_contents():
+def test_parsed_contents() -> None:
     t = Tag('<t>c [[w]]</t>')
     c1 = t.parsed_contents
     assert repr(c1) == "SubWikiText('c [[w]]')"
@@ -148,18 +149,18 @@ def test_parsed_contents():
     assert len(c2._type_to_spans['WikiLink']) == 1
 
 
-def test_parsed_content_offset():
+def test_parsed_content_offset() -> None:
     assert parse('t<b>1</b>t').get_tags()[0].parsed_contents.string == '1'
 
 
-def test_calling_parsed_content_twice():
+def test_calling_parsed_content_twice() -> None:
     t = parse('t<b>1</b>t').get_tags()[0]
     pc1 = t.parsed_contents
     pc2 = t.parsed_contents
     assert pc1._span_data is pc2._span_data
 
 
-def test_attrs():
+def test_attrs() -> None:
     assert Tag('<t n1=v1 n2="v2" n3>c</t>').attrs == {
         'n1': 'v1',
         'n2': 'v2',
@@ -167,27 +168,27 @@ def test_attrs():
     }
 
 
-def test_attrs_without_values():
+def test_attrs_without_values() -> None:
     assert Tag('<t n1 n2 n3>c</t>').attrs == {'n1': '', 'n2': '', 'n3': ''}
 
 
-def test_contents_contains_tl():
+def test_contents_contains_tl() -> None:
     t = Tag('<b>{{text|t}}</b>')
     assert t.contents == '{{text|t}}'
 
 
-def test_ignore_case():
+def test_ignore_case() -> None:
     assert Tag('<s></S>').contents == ''
     assert Tag('<Ref></ref>').contents == ''  # 43
 
 
-def test_ref_with_invalid_attr():  # 47,48
+def test_ref_with_invalid_attr() -> None:  # 47,48
     assert Tag('<ref name="a"3></ref>').attrs == {'name': 'a', '3': ''}
     assert Tag('<ref name=""></ref>').attrs == {'name': ''}
     assert Tag('<ref "16/32"></ref>').attrs == {}
 
 
-def test_ref_tag_name():  # 108
+def test_ref_tag_name() -> None:  # 108
     # This is actually an invalid syntax on Mediawiki, but the same syntax
     # is valid for `pre`, `noinclude`, and `includeonly`.
     # I think it should be valid and the / should be treated as an invalid
@@ -195,7 +196,7 @@ def test_ref_tag_name():  # 108
     assert Tag('<ref/ ></ref>').name == 'ref'
 
 
-def test_template_in_tag_attrs():
+def test_template_in_tag_attrs() -> None:
     assert Tag('<ref group={{text|1=a}}>R</ref>').attrs == {
         'group': '{{text|1=a}}'
     }
@@ -204,24 +205,24 @@ def test_template_in_tag_attrs():
     ).attrs == {'{{text|style}}': '{{text|1=background:red}}'}
 
 
-def test_attr_contains_odd_chars():
+def test_attr_contains_odd_chars() -> None:
     assert Tag('<ref data-user-defined="u\'/=" >x</ref>').attrs == {
         'data-user-defined': "u'/="
     }
 
 
-def test_attr_values_are_stripped():
+def test_attr_values_are_stripped() -> None:
     tag = Tag('<b style=" v1 v2 ">b4</b>')
     assert tag.get_attr('style') == 'v1 v2'
     assert tag.attrs == {'style': 'v1 v2'}
 
 
-def test_half_quoted_attrs():
+def test_half_quoted_attrs() -> None:
     assert Tag('<b style="a />B</b>').attrs == {'style': 'a'}
     assert Tag('<b style="a/>B</b>').attrs == {'style': 'a'}
 
 
-def test_gt_lt_not_allowed_in_attr_val():
+def test_gt_lt_not_allowed_in_attr_val() -> None:
     # this is specific to mediawiki,
     # standard html parsers parse allow lt and gt
     tag = Tag('<b style=">" >B</b>')

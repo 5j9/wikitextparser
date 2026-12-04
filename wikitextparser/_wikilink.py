@@ -83,7 +83,7 @@ class WikiLink(SubWikiText):
         self[b:e] = s
 
     @text.deleter
-    def text(self):
+    def text(self) -> None:
         b, e = self._match.span(4)
         if b == -1:
             return
@@ -103,7 +103,7 @@ class WikiLink(SubWikiText):
         return self(b, e)
 
     @fragment.setter
-    def fragment(self, s: str):
+    def fragment(self, s: str) -> None:
         m = self._match
         b, e = m.span(3)
         if b == -1:
@@ -112,7 +112,7 @@ class WikiLink(SubWikiText):
         self[b:e] = s
 
     @fragment.deleter
-    def fragment(self):
+    def fragment(self) -> None:
         b, e = self._match.span(3)
         if b == -1:
             return

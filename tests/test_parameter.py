@@ -1,14 +1,14 @@
 from wikitextparser import Parameter
 
 
-def test_parameters():
+def test_parameters() -> None:
     assert (
         repr(Parameter('{{{a|{{{b}}}}}}').parameters[0])
         == "Parameter('{{{b}}}')"
     )
 
 
-def test_basic():
+def test_basic() -> None:
     p = Parameter('{{{P}}}')
     assert 'P' == p.name
     assert '' == p.pipe
@@ -31,7 +31,7 @@ def test_basic():
     assert "Parameter('{{{ Q | V }}}')" == repr(p)
 
 
-def test_default_setter():
+def test_default_setter() -> None:
     # The default is not None
     p = Parameter('{{{ Q |}}}')
     p.default = ' V '
@@ -49,7 +49,7 @@ def test_default_setter():
     assert '{{{ Q }}}' == p.string
 
 
-def test_appending_default():
+def test_appending_default() -> None:
     p = Parameter('{{{p1|{{{p2|}}}}}}')
     p.append_default('p3')
     assert '{{{p1|{{{p2|{{{p3|}}}}}}}}}' == p.string
@@ -84,7 +84,7 @@ def test_appending_default():
     assert '{{{p1|{{{p2|}}}}}}' == p.string
 
 
-def test_ignore_comment_pipes():
+def test_ignore_comment_pipes() -> None:
     # name
     p = Parameter('{{{1<!-- |comment| -->|text}}}')
     assert p.name == '1<!-- |comment| -->'

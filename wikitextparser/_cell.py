@@ -224,7 +224,7 @@ class Cell(SubWikiTextWithAttrs):
         self[s - offset : e - offset] = new_value
 
     @property
-    def _attrs_match(self):  # type: ignore
+    def _attrs_match(self) -> Match[bytes] | None:  # type: ignore
         """Return the match object for attributes."""
         cache, cache_string = self._attrs_match_cache
         string = self.string

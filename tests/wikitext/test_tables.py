@@ -8,25 +8,25 @@ from wikitextparser import parse
 from wikitextparser._wikitext import WS
 
 
-def test_table_extraction():
+def test_table_extraction() -> None:
     s = '{|class=wikitable\n|a \n|}'
     p = parse(s)
     assert s == p.tables[0].string
 
 
-def test_table_start_after_space():
+def test_table_start_after_space() -> None:
     s = '   {|class=wikitable\n|a \n|}'
     p = parse(s)
     assert s.strip(WS) == p.tables[0].string
 
 
-def test_ignore_comments_before_extracting_tables():
+def test_ignore_comments_before_extracting_tables() -> None:
     s = '{|class=wikitable\n|a \n<!-- \n|} \n-->\n|b\n|}'
     p = parse(s)
     assert s == p.tables[0].string
 
 
-def test_two_tables():
+def test_two_tables() -> None:
     s = 'text1\n {|\n|a \n|}\ntext2\n{|\n|b\n|}\ntext3\n'
     p = parse(s)
     tables = p.tables
@@ -36,7 +36,7 @@ def test_two_tables():
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_nested_tables(newline):
+def test_nested_tables(newline) -> None:
     s = (
         'text1'
         + newline
@@ -89,13 +89,13 @@ def test_nested_tables(newline):
     assert table1.nesting_level == 1
 
 
-def test_tables_in_different_sections():
+def test_tables_in_different_sections() -> None:
     s = '{|\n| a\n|}\n\n= s =\n{|\n| b\n|}\n'
     p = parse(s).sections[1]
     assert '{|\n| b\n|}' == p.tables[0].string
 
 
-def test_match_index_is_none():
+def test_match_index_is_none() -> None:
     wt = parse('{|\n| b\n|}\n')
     assert len(wt.tables) == 1
     wt.insert(0, '{|\n| a\n|}\n')
@@ -104,25 +104,25 @@ def test_match_index_is_none():
     assert tables[1].string == '{|\n| b\n|}'
 
 
-def test_tables_may_be_indented():
+def test_tables_may_be_indented() -> None:
     s = ' ::{|class=wikitable\n|a\n|}'
     wt = parse(s)
     assert wt.tables[0].string == '{|class=wikitable\n|a\n|}'
 
 
-def test_comments_before_table_start():
+def test_comments_before_table_start() -> None:
     s = ' <!-- c -->::{|class=wikitable\n|a\n|}'
     wt = parse(s)
     assert wt.tables[0].string == '{|class=wikitable\n|a\n|}'
 
 
-def test_comments_between_indentation():
+def test_comments_between_indentation() -> None:
     s = ':<!-- c -->:{|class=wikitable\n|a\n|}'
     wt = parse(s)
     assert wt.tables[0].string == '{|class=wikitable\n|a\n|}'
 
 
-def test_comments_between_indentation_after_them():
+def test_comments_between_indentation_after_them() -> None:
     assert (
         parse(':<!-- c -->: <!-- c -->{|class=wikitable\n|a\n|}')
         .tables[0]
@@ -131,7 +131,7 @@ def test_comments_between_indentation_after_them():
     )
 
 
-def test_indentation_cannot_be_inside_nowiki():
+def test_indentation_cannot_be_inside_nowiki() -> None:
     """A very unusual case. It would be OK to have false positives here.
 
     Also false positive for tables are pretty much harmless here.
@@ -146,14 +146,14 @@ def test_indentation_cannot_be_inside_nowiki():
     )
 
 
-def test_template_before_or_after_table():
+def test_template_before_or_after_table() -> None:
     # This tests self._shadow function.
     s = '{{t|1}}\n{|class=wikitable\n|a\n|}\n{{t|1}}'
     p = parse(s)
     assert [['a']] == p.tables[0].data()
 
 
-def test_nested_tables_sorted():
+def test_nested_tables_sorted() -> None:
     s = (
         '{| style="border: 1px solid black;"\n'
         '| style="border: 1px solid black;" | 0\n'
@@ -230,12 +230,12 @@ def test_nested_tables_sorted():
         assert os is ns
 
 
-def test_tables_in_parsable_tag_extensions():  # 85
+def test_tables_in_parsable_tag_extensions() -> None:  # 85
     (table,) = parse('<onlyinclude>\n{|\n|}\n</onlyinclude>').tables
     assert table.span == (14, 19)
 
 
-def test_table_with_no_end_mark():  # 124
+def test_table_with_no_end_mark() -> None:  # 124
     text = """
     {| class=wikitable
     ! a !! b
@@ -245,13 +245,13 @@ def test_table_with_no_end_mark():  # 124
     assert parsed.tables[0].data() == [['a', 'b\n    {{end}}']]
 
 
-def test_test_table_with_no_end_mark2():  # 125
+def test_test_table_with_no_end_mark2() -> None:  # 125
     assert parse('{| class=wikitable\n! a !! b\n|-\n').tables[0].data() == [
         ['a', 'b']
     ]
 
 
-def test_table_with_no_end_mark_with_carriage_return():
+def test_table_with_no_end_mark_with_carriage_return() -> None:
     assert parse('{| class=wikitable\r! a !! b\r|-\r').tables[0].data() == [
         ['a', 'b']
     ]

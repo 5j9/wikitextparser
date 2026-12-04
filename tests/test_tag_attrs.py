@@ -91,7 +91,7 @@ REFERENCE_CASES = [
 
 
 @mark.parametrize('expected_name,variants', REFERENCE_CASES)
-def test_each_variant_parses_to_expected_name(expected_name, variants):
+def test_each_variant_parses_to_expected_name(expected_name, variants) -> None:
     """
     Every syntactic form of the same reference name should
     normalize to the same parsed name.
@@ -107,7 +107,7 @@ def test_each_variant_parses_to_expected_name(expected_name, variants):
 
 
 @mark.parametrize('expected_name,variants', REFERENCE_CASES)
-def test_all_variants_are_consistent(expected_name, variants):
+def test_all_variants_are_consistent(expected_name, variants) -> None:
     """
     Parse all variants together and verify that every one
     produces the same normalized name.
@@ -121,7 +121,7 @@ def test_all_variants_are_consistent(expected_name, variants):
     assert names == [expected_name] * len(variants)
 
 
-def test_mixed_reference_names_remain_distinct():
+def test_mixed_reference_names_remain_distinct() -> None:
     """
     Different reference names should not collapse into each other.
     """
@@ -153,11 +153,11 @@ def test_mixed_reference_names_remain_distinct():
         ("<ref name='asd/>", 'asd'),
     ],
 )
-def test_missing_closing_quote(text, expected):
+def test_missing_closing_quote(text, expected) -> None:
     assert parse_names(text) == [expected]
 
 
-def test_attr_value_does_not_consume_following_attributes():
+def test_attr_value_does_not_consume_following_attributes() -> None:
     assert parse_names('<ref name="abc" foo="bar"></ref>') == ['abc']
 
     assert parse_names('<ref name=abc foo=bar></ref>') == ['abc']
@@ -172,11 +172,11 @@ def test_attr_value_does_not_consume_following_attributes():
         '<ref name=asd ></ref>',
     ],
 )
-def test_space_before_tag_end(text):
+def test_space_before_tag_end(text) -> None:
     assert parse_names(text) == ['asd']
 
 
-def test_slash_not_followed_by_tag_close_is_value():
+def test_slash_not_followed_by_tag_close_is_value() -> None:
     assert parse_names('<ref name="a/b"></ref>') == ['a/b']
     assert parse_names('<ref name="a/ b"></ref>') == ['a/ b']
 
@@ -190,9 +190,9 @@ def test_slash_not_followed_by_tag_close_is_value():
         "<ref name=''/>",
     ],
 )
-def test_empty_attr_values(text):
+def test_empty_attr_values(text) -> None:
     assert parse_names(text) == ['']
 
 
-def test_many_slashes_in_value():
+def test_many_slashes_in_value() -> None:
     assert parse_names('<ref name="////////"></ref>') == ['////////']

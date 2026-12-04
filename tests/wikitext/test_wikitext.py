@@ -9,17 +9,17 @@ from wikitextparser._wikitext import DEAD_INDEX, WS, DeadIndexError
 # basics  of WikiText
 
 
-def test_len():
+def test_len() -> None:
     t1, t2 = WikiText('{{t1|{{t2}}}}').templates
     assert len(t2) == 6
     assert len(t1) == 13
 
 
-def test_repr():
+def test_repr() -> None:
     assert repr(parse('')) == "WikiText('')"
 
 
-def test_call():
+def test_call() -> None:
     t1, t2 = WikiText('{{t1|{{t2}}}}').templates
     assert t2(2) == 't'
     assert t2(2, 4) == 't2'
@@ -27,7 +27,7 @@ def test_call():
     assert t2(-3) == '2'
 
 
-def test_setitem():
+def test_setitem() -> None:
     s = '{{t1|{{t2}}}}'
     wt = WikiText(s)
     t1, t2 = wt.templates
@@ -46,7 +46,7 @@ def test_setitem():
     assert wt.string == '{{t1|{{e}}}}'
 
 
-def test_setitem_errors():
+def test_setitem_errors() -> None:
     w = WikiText('a')
     with raises(IndexError):
         w[-2] = 'b'
@@ -71,7 +71,7 @@ def test_setitem_errors():
         w[slice(1, 0)] = 'h'
 
 
-def test_insert():
+def test_insert() -> None:
     w = WikiText('c')
     w.insert(0, 'a')
     assert w.string == 'ac'
@@ -88,7 +88,7 @@ def test_insert():
     assert w.string == 'zabcd'
 
 
-def test_overwriting_template_args():
+def test_overwriting_template_args() -> None:
     t = Template('{{t|a|b|c}}')
     c = t.arguments[-1]
     assert '|c' == c.string
@@ -98,7 +98,7 @@ def test_overwriting_template_args():
     assert 'c' == t.get_arg('4').value  # type: ignore
 
 
-def test_delitem():
+def test_delitem() -> None:
     s = '{{t1|{{t2}}}}'
     wt = WikiText(s)
     t1, t2 = wt.templates
@@ -109,20 +109,20 @@ def test_delitem():
     assert t2.string == ''
 
 
-def test_span():
+def test_span() -> None:
     assert WikiText('').span == (0, 0)
 
 
 # __contains__
 
 
-def test_a_is_actually_in_b():
+def test_a_is_actually_in_b() -> None:
     b, a = WikiText('{{b|{{a}}}}').templates
     assert a in b
     assert b not in a
 
 
-def test_a_seems_to_be_in_b_but_in_another_span():
+def test_a_seems_to_be_in_b_but_in_another_span() -> None:
     s = '{{b|{{a}}}}{{a}}'
     b, a1, a2 = WikiText(s).templates
     assert a1 in b
@@ -131,7 +131,7 @@ def test_a_seems_to_be_in_b_but_in_another_span():
     assert a1 not in a2
 
 
-def test_a_b_from_different_objects():
+def test_a_b_from_different_objects() -> None:
     s = '{{b|{{a}}}}'
     b1, a1 = WikiText(s).templates
     b2, a2 = WikiText(s).templates
@@ -146,21 +146,21 @@ def test_a_b_from_different_objects():
 # _shrink_update
 
 
-def test_stripping_template_name_should_update_its_arg_spans():
+def test_stripping_template_name_should_update_its_arg_spans() -> None:
     t = Template('{{ t\n |1=2}}')
     a = t.arguments[0]
     t.name = t.name.strip(WS)
     assert '|1=2' == a.string
 
 
-def test_opcodes_in_spans_should_be_referenced_based_on_self_lststr0():
+def test_opcodes_in_spans_should_be_referenced_based_on_self_lststr0() -> None:
     template = WikiText('{{a}}{{ b\n|d=}}').templates[1]
     arg = template.arguments[0]
     template.name = template.name.strip(WS)
     assert '|d=' == arg.string
 
 
-def test_rmstart_s_rmstop_e():
+def test_rmstart_s_rmstop_e() -> None:
     wt = WikiText('{{t| {{t2|<!--c-->}} }}')
     c = wt.comments[0]
     t = wt.templates[0]
@@ -168,7 +168,7 @@ def test_rmstart_s_rmstop_e():
     assert c.string == 'c-->'
 
 
-def test_shrink_more_than_one_subspan():
+def test_shrink_more_than_one_subspan() -> None:
     wt = WikiText('{{p|[[c1]][[c2]][[c3]]}}')
     wls = wt.wikilinks
     t = wt.templates[0]
@@ -181,7 +181,7 @@ def test_shrink_more_than_one_subspan():
 # _close_subspans
 
 
-def test_spans_are_closed_properly():
+def test_spans_are_closed_properly() -> None:
     # Real example:
     # ae(
     #     '{{text\n    | 1 = {{#if:\n        \n        | \n    }}\n}}',
@@ -195,7 +195,7 @@ def test_spans_are_closed_properly():
     assert not wt._type_to_spans['ParserFunction']
 
 
-def test_rm_start_not_equal_to_self_start():
+def test_rm_start_not_equal_to_self_start() -> None:
     wt = WikiText('t{{a}}')
     wt._type_to_spans = {'Templates': [SpanData(1, 6, None, None)]}
     wt._close_subspans(5, 6)
@@ -206,14 +206,14 @@ def test_rm_start_not_equal_to_self_start():
 # _expand_span_update
 
 
-def test_extending_template_name_should_not_effect_arg_string():
+def test_extending_template_name_should_not_effect_arg_string() -> None:
     t = Template('{{t|1=2}}')
     a = t.arguments[0]
     t.name = 't\n    '
     assert '|1=2' == a.string
 
 
-def test_overwriting_or_extending_selfspan_will_cause_data_loss():
+def test_overwriting_or_extending_selfspan_will_cause_data_loss() -> None:
     wt = WikiText('{{t|{{#if:a|b|c}}}}')
     a = wt.templates[0].arguments[0]
     pf = wt.parser_functions[0]
@@ -229,11 +229,11 @@ def test_overwriting_or_extending_selfspan_will_cause_data_loss():
 # WikiText.templates
 
 
-def test_template_inside_wikilink():
+def test_template_inside_wikilink() -> None:
     assert 2 == len(WikiText('{{text |  [[ A | {{text|b}} ]] }}').templates)
 
 
-def test_wikilink_in_template():
+def test_wikilink_in_template() -> None:
     # todo: merge with test_spans?
     s = '{{text |[[A|}}]]}}'
     ts = str(WikiText(s).templates[0])
@@ -241,42 +241,42 @@ def test_wikilink_in_template():
     assert s == str(WikiText('<ref>{{text |[[A|}}]]}}</ref>').templates[0])
 
 
-def test_wikilink_containing_closing_braces_in_template():
+def test_wikilink_containing_closing_braces_in_template() -> None:
     s = '{{text|[[  A   |\n|}}[]<>]]\n}}'
     assert s == str(WikiText(s).templates[0])
 
 
-def test_ignore_comments():
+def test_ignore_comments() -> None:
     s1 = '{{text |<!-- }} -->}}'
     assert s1 == str(WikiText(s1).templates[0])
 
 
-def test_ignore_nowiki():
+def test_ignore_nowiki() -> None:
     assert '{{text |<nowiki>}} A </nowiki> }}' == str(
         WikiText('{{text |<nowiki>}} A </nowiki> }} B').templates[0]
     )
 
 
-def test_template_inside_extension_tags():
+def test_template_inside_extension_tags() -> None:
     s = '<includeonly>{{t}}</includeonly>'
     assert '{{t}}' == str(WikiText(s).templates[0])
 
 
-def test_dont_parse_source_tag():
+def test_dont_parse_source_tag() -> None:
     assert 0 == len(WikiText('<source>{{t}}</source>').templates)
 
 
 # WikiText.parser_functions
 
 
-def test_comment_in_parserfunction_name():
+def test_comment_in_parserfunction_name() -> None:
     assert 1 == len(WikiText('{{<!--c\n}}-->#if:|a}}').parser_functions)
 
 
 # WikiText.wikilinks
 
 
-def test_wikilink_inside_parser_function():
+def test_wikilink_inside_parser_function() -> None:
     assert (
         '[[u:{{{3}}}|{{{3}}}]]'
         == WikiText('{{ #if: {{{3|}}} | [[u:{{{3}}}|{{{3}}}]] }}')
@@ -285,12 +285,12 @@ def test_wikilink_inside_parser_function():
     )
 
 
-def test_template_in_wikilink():
+def test_template_in_wikilink() -> None:
     s = '[[A|{{text|text}}]]'
     assert s == str(WikiText(s).wikilinks[0])
 
 
-def test_wikilink_target_may_contain_newline():
+def test_wikilink_target_may_contain_newline() -> None:
     s = '[[A | faf a\n\nfads]]'
     assert s == str(WikiText(s).wikilinks[0])
 
@@ -298,7 +298,7 @@ def test_wikilink_target_may_contain_newline():
 # WikiText.comments
 
 
-def test_getting_comment():
+def test_getting_comment() -> None:
     assert (
         '\n\nc\n{{A}}\n'
         == WikiText('1 <!--\n\nc\n{{A}}\n-->2').comments[0].contents
@@ -308,21 +308,21 @@ def test_getting_comment():
 # WikiText.nesting_level
 
 
-def test_a_in_b():
+def test_a_in_b() -> None:
     s = '{{b|{{a}}}}'
     b, a = WikiText(s).templates
     assert 1 == b.nesting_level
     assert 2 == a.nesting_level
 
 
-def test_insert_parse():
+def test_insert_parse() -> None:
     """Test that insert parses the inserted part."""
     wt = WikiText('')
     wt.insert(0, '{{t}}')
     assert len(wt.templates) == 1
 
 
-def test_unicode_attr_values():
+def test_unicode_attr_values() -> None:
     wikitext = (
         'متن۱<ref name="نام۱" group="گ">یاد۱</ref>\n\n'
         'متن۲<ref name="نام۲" group="گ">یاد۲</ref>\n\n'
@@ -334,12 +334,12 @@ def test_unicode_attr_values():
     assert ref2.string == '<ref name="نام۲" group="گ">یاد۲</ref>'
 
 
-def test_extension_tags():
+def test_extension_tags() -> None:
     a, b = parse('<ref/><ref/>')._extension_tags
     assert a._extension_tags == []
 
 
-def test_ancestors_and_parent():
+def test_ancestors_and_parent() -> None:
     parsed = parse('{{a|{{#if:{{b{{c<!---->}}}}}}}}')
     assert parsed.parent() is None
     assert parsed.ancestors() == []
@@ -355,12 +355,12 @@ def test_ancestors_and_parent():
     assert t.parent() is None
 
 
-def test_not_every_sooner_starting_span_is_a_parent():
+def test_not_every_sooner_starting_span_is_a_parent() -> None:
     a, b = parse('[[a]][[b]]').wikilinks
     assert b.ancestors() == []
 
 
-def test_mutating_invalid_link():
+def test_mutating_invalid_link() -> None:
     p = parse('a [[file:1.jpg|[[w]]]]')
     w0, w1 = p.wikilinks
     w0.string = '[[]]'
@@ -371,11 +371,11 @@ def test_mutating_invalid_link():
     assert w1.string == ''
 
 
-def test_dead_index():
+def test_dead_index() -> None:
     assert repr(DEAD_INDEX) == 'DeadIndex()'
 
 
-def test_wikitext_string_set():  # 66
+def test_wikitext_string_set() -> None:  # 66
     parsed = parse('[[a]]')
     wikilink = parsed.wikilinks[0]
     wikilink.insert(0, 'b')

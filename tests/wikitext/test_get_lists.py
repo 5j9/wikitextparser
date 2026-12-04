@@ -3,14 +3,14 @@ from pytest import mark
 from wikitextparser import parse
 
 
-def test_get_lists_with_no_pattern():
+def test_get_lists_with_no_pattern() -> None:
     parsed = parse('*a\n;c:d\n#b')
     lists = parsed.get_lists()
     assert len(lists) == 3
     assert lists[1].items == ['c', 'd']
 
 
-def test_multiline_tags():
+def test_multiline_tags() -> None:
     i1, i2, i3 = (
         parse('#1<br\n/>{{note}}\n#2<s\n>s</s\n>\n#3').get_lists()[0].items
     )
@@ -21,12 +21,12 @@ def test_multiline_tags():
     assert len(parse('#1<br/\n>\n#2<abc\n>\n#3').get_lists()[0].items) == 2
 
 
-def test_multiline_tags_cr():
+def test_multiline_tags_cr() -> None:
     lists = parse('#1<br\r/>{{note}}\r#2<s\r>s</s\r>\r#3').get_lists()[0].items
     assert len(lists) == 3
 
 
-def test_definition_list_with_external_link():  # 91
+def test_definition_list_with_external_link() -> None:  # 91
     assert parse('; http://a.b :d\n').get_lists()[0].items == [
         ' http://a.b ',
         'd',
@@ -34,7 +34,7 @@ def test_definition_list_with_external_link():  # 91
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_first_item_is_list(newline):  # 70
+def test_first_item_is_list(newline) -> None:  # 70
     l0 = parse(
         f'a{newline}###b{newline}###c{newline}##d{newline}#e{newline}f'
     ).get_lists()[0]
@@ -55,7 +55,7 @@ def test_first_item_is_list(newline):  # 70
     ]
 
 
-def test_listitems_with_different_patterns():
+def test_listitems_with_different_patterns() -> None:
     # <ol>
     #     <li>
     #         <ol>
@@ -96,7 +96,7 @@ def test_listitems_with_different_patterns():
 
 
 @mark.xfail
-def test_dl_with_second_pattern():
+def test_dl_with_second_pattern() -> None:
     # <dl>
     #     <dt>a</dt>
     #     <dd>

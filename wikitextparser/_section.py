@@ -10,7 +10,7 @@ HEADER_MATCH = rc(rb'\0*+(={1,6})([^\r\n]+?)\1[ \t\0]*+(\R|\Z)').match
 class Section(SubWikiText):
     __slots__ = ('_header_match_cache',)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         self._header_match_cache: (
             tuple[Match[bytes], bytearray] | tuple[None, None]

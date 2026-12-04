@@ -4,7 +4,7 @@ from wikitextparser import parse
 from wikitextparser._table import Cell, Table
 
 
-def test_value():
+def test_value() -> None:
     c = Cell('\n| a ')
     assert ' a ' == c.value
     assert repr(c) == "Cell('\\n| a ')"
@@ -22,13 +22,13 @@ def test_value():
     assert c.value == '\na\na'
 
 
-def test_has_get():
+def test_has_get() -> None:
     c = Cell('\n! n="v" | 00', True)
     assert c.has_attr('n')
     assert c.get_attr('n') == 'v'
 
 
-def test_set_overwrite():
+def test_set_overwrite() -> None:
     c = Cell('\n! n=v | 00', True)
     # Set a new value for an existing attribute
     c.set_attr('n', 'w')
@@ -37,7 +37,7 @@ def test_set_overwrite():
     assert c.string == '\n! n="w" n2="v2" | 00'
 
 
-def test_newline_cell_no_attr_span_set():
+def test_newline_cell_no_attr_span_set() -> None:
     c = Cell('\n! 00', True)
     c.set_attr('n', 'v')
     assert c.string == '\n! n="v" | 00'
@@ -46,7 +46,7 @@ def test_newline_cell_no_attr_span_set():
     assert c.string == '\n! n | 00'
 
 
-def test_inline_cell_no_attr_span_set():
+def test_inline_cell_no_attr_span_set() -> None:
     c = Cell('!! 00', True)
     c.set_attr('n', 'v')
     assert c.string == '!! n="v" | 00'
@@ -55,7 +55,7 @@ def test_inline_cell_no_attr_span_set():
     assert c.string == '!! n | 00'
 
 
-def test_space_or_quote_at_set_boundary():
+def test_space_or_quote_at_set_boundary() -> None:
     c = Cell('!!n=v|', True)
     c.set_attr('m', 'w')
     assert c.string == '!!n=v m="w"|'
@@ -64,7 +64,7 @@ def test_space_or_quote_at_set_boundary():
     assert c.string == '!! n=v m="w" |'
 
 
-def test_delete():
+def test_delete() -> None:
     c = Cell('!!n=v|', True)
     c.del_attr('n')
     assert c.string == '!!|'
@@ -75,7 +75,7 @@ def test_delete():
     c.del_attr('n')
 
 
-def test_update_match_from_shadow():
+def test_update_match_from_shadow() -> None:
     t = Table('{|class=wikitable\n|{{text|s}}\n|}')
     c = t.cells(0, 0)
     assert c is not None
@@ -85,7 +85,7 @@ def test_update_match_from_shadow():
     assert c.value == '{{text|t}}'
 
 
-def test_cached_attrs_expiry():
+def test_cached_attrs_expiry() -> None:
     """_cached_attrs should expire when _match_cache is updated."""
     c = Cell('\n!v', True)
     # Fill _match_cache and _attrs_match_cache
@@ -98,13 +98,13 @@ def test_cached_attrs_expiry():
     assert c.attrs == {'a': ''}
 
 
-def test_cell_attrs_using_table_match():
+def test_cell_attrs_using_table_match() -> None:
     c = parse('text\n{|\n!a=b| c\n|}').tables[0].cells(0, 0)
     assert c is not None
     assert c.attrs == {'a': 'b'}
 
 
-def test_newline_cell_with_sep_not_at_position_0():
+def test_newline_cell_with_sep_not_at_position_0() -> None:
     c = Cell('\r ! 00', True)
     c.set_attr('n', 'v')
     assert c.string == '\r ! n="v" | 00'

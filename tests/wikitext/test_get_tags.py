@@ -1,13 +1,13 @@
 from wikitextparser import WikiText, parse
 
 
-def test_assume_that_templates_do_not_exist():
+def test_assume_that_templates_do_not_exist() -> None:
     # this is actually an invalid <s> tag on English Wikipedia, i.e the
     # result of {{para}} makes it invalid.
     assert len(parse('<s {{para|a}}></s>').get_tags('s')) == 1
 
 
-def test_defferent_nested_tags():
+def test_defferent_nested_tags() -> None:
     parsed = parse('<s><b>strikethrough-bold</b></s>')
     b = parsed.get_tags('b')[0].string
     assert b == '<b>strikethrough-bold</b>'
@@ -18,7 +18,7 @@ def test_defferent_nested_tags():
     assert s2.string == s
 
 
-def test_same_nested_tags():
+def test_same_nested_tags() -> None:
     parsed = parse('<b><b>bold</b></b>')
     tags_by_name = parsed.get_tags('b')
     assert tags_by_name[0].string == '<b><b>bold</b></b>'
@@ -28,7 +28,7 @@ def test_same_nested_tags():
     assert all_tags[1].string == tags_by_name[1].string
 
 
-def test_tag_extension_by_name():
+def test_tag_extension_by_name() -> None:
     assert (
         parse('<gallery>pictures</gallery>').get_tags('gallery')[0].contents
         == 'pictures'
@@ -39,14 +39,14 @@ def test_tag_extension_by_name():
     )
 
 
-def test_self_closing():
+def test_self_closing() -> None:
     # extension tag
     assert parse('<references />').get_tags()[0].string == '<references />'
     # HTML tag
     assert parse('<s / >').get_tags()[0].string == '<s / >'
 
 
-def test_start_only():
+def test_start_only() -> None:
     """Some elements' end tag may be omitted in certain conditions.
 
     An li element’s end tag may be omitted if the li element is immediately
@@ -60,14 +60,14 @@ def test_start_only():
     assert tags[0].string == '<li>'
 
 
-def test_inner_tag():
+def test_inner_tag() -> None:
     parsed = parse('<br><s><b>sb</b></s>')
     s = parsed.get_tags('s')[0]
     assert s.string == '<s><b>sb</b></s>'
     assert s.get_tags()[0].string == '<b>sb</b>'
 
 
-def test_extension_tags_are_not_lost_in_shadows():
+def test_extension_tags_are_not_lost_in_shadows() -> None:
     parsed = parse('text<ref name="c">citation</ref>\n<references/>')
     ref, references = parsed.get_tags()
     ref.set_attr('name', 'z')
@@ -75,17 +75,17 @@ def test_extension_tags_are_not_lost_in_shadows():
     assert references.string == '<references/>'
 
 
-def test_same_tags_end():
+def test_same_tags_end() -> None:
     # noinspection PyProtectedMember
     sd = WikiText('<s></s><s></s>').get_tags()[0]._span_data
     assert (sd.start, sd.end) == (0, 7)
 
 
-def test_pre():  # 46
+def test_pre() -> None:  # 46
     assert len(parse('<pre></pre>').get_tags()) == 1
 
 
-def test_section_tag_apparently_containing_another_section_tag_start():  # 58
+def test_section_tag_apparently_containing_another_section_tag_start() -> None:  # 58
     assert (
         parse('<section begin=<section begin=t2 />')
         .get_tags('section')[0]
@@ -94,16 +94,16 @@ def test_section_tag_apparently_containing_another_section_tag_start():  # 58
     )
 
 
-def test_tags_in_wikilinks():
+def test_tags_in_wikilinks() -> None:
     (b,) = parse('[[a|a <b>c]] d</b>').get_tags('b')
     assert b.string == '<b>c]] d</b>'
 
 
-def test_tag_in_template():
+def test_tag_in_template() -> None:
     assert parse('{{t|<br/>a}}').get_tags('br')[0].string == '<br/>'
 
 
-def test_half_quoted_attrs():
+def test_half_quoted_attrs() -> None:
     t0, t1, t2, t3 = parse("""
         <ref name="a>A</ref>
         <ref name="a />

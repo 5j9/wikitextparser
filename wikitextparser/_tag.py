@@ -10,11 +10,12 @@ For more info see:
 
 from __future__ import annotations
 
+from collections.abc import MutableSequence
 from typing import Any
 
 from regex import DOTALL, VERBOSE, Match
 
-from wikitextparser._spans import SpanData
+from wikitextparser._spans import SpanData, TypeToSpans
 
 from ._spans import ATTRS_PATTERN, END_TAG_PATTERN, SPACE_CHARS
 from ._wikitext import SubWikiText, rc
@@ -135,8 +136,14 @@ class Tag(SubWikiTextWithAttrs):
     __slots__ = ('_match_cache',)
     _match_cache: tuple[Match[bytes], str] | tuple[None, None]
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        string: str | MutableSequence[str],
+        _type_to_spans: TypeToSpans | None = None,
+        _span: SpanData | None = None,
+        _type: str | int | None = None,
+    ) -> None:
+        super().__init__(string, _type_to_spans, _span, _type)
         self._match_cache = None, None
 
     @property
@@ -219,10 +226,10 @@ class Tag(SubWikiTextWithAttrs):
         return SubWikiText(self._lststr, tts, span, 'SubWikiText')
 
     @property
-    def _extension_tags(self):
+    def _extension_tags(self) -> list[Tag]:
         return super()._extension_tags[1:]
 
-    def get_tags(self, name=None) -> list[Tag]:
+    def get_tags(self, name: str | None = None) -> list[Tag]:
         return super().get_tags(name)[1:]
 
     @property

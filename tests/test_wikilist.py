@@ -1,11 +1,11 @@
 from wikitextparser import WikiList, parse
 
 
-def test_lists():
+def test_lists() -> None:
     assert repr(WikiList('# a\n## b', '#').get_lists()) == "[WikiList('## b')]"
 
 
-def test_subitem_are_part_of_item():
+def test_subitem_are_part_of_item() -> None:
     """A few basic examples from [[mw:Help:Lists]]."""
     ul = WikiList(
         '* Lists are easy to do:\n'
@@ -24,7 +24,7 @@ def test_subitem_are_part_of_item():
     ]
 
 
-def test_commented_list_item():
+def test_commented_list_item() -> None:
     """One of the list items is commented through the wikitext."""
     wl = WikiList(
         '#1\n##1-1\n##1-2<!-- \n##1-3\n -->\n#2\n',
@@ -33,12 +33,12 @@ def test_commented_list_item():
     assert wl.items[1] == '2'
 
 
-def test_dont_return_shadow():
+def test_dont_return_shadow() -> None:
     wl = WikiList('#1 {{t}}', pattern=r'\#')
     assert wl.items[0] == '1 {{t}}'
 
 
-def test_subitems_for_the_first_item():
+def test_subitems_for_the_first_item() -> None:
     wl = WikiList('# 0\n## 0.0\n## 0.1\n#* 0.0\n# 2\n', pattern=r'\#')
     items = wl.items[0]
     assert items == ' 0'
@@ -50,7 +50,7 @@ def test_subitems_for_the_first_item():
     assert sublists[0].items == [' 0.0', ' 0.1']
 
 
-def test_subitems_for_the_second_item():
+def test_subitems_for_the_second_item() -> None:
     parsed = parse(
         'text\n'
         '* list item a\n'
@@ -65,14 +65,14 @@ def test_subitems_for_the_second_item():
     assert sublist.items == [' sub-list of b']
 
 
-def test_link_in_definition_list():
+def test_link_in_definition_list() -> None:
     wl = WikiList('; https://github.com : definition', pattern=r'[:;]\s*')
     assert wl.items == ['https://github.com ', ' definition']
     wl = WikiList('; https://a.b : c https://d.e : f', pattern=r'[:;]\s*')
     assert wl.items == ['https://a.b ', ' c https://d.e : f']
 
 
-def test_mixed_definition_lists():
+def test_mixed_definition_lists() -> None:
     wl = WikiList(
         '; Mixed definition lists\n'
         '; item 1 : definition\n'
@@ -92,13 +92,13 @@ def test_mixed_definition_lists():
     ]
 
 
-def test_order_definition_lists():
+def test_order_definition_lists() -> None:
     wl = WikiList('; Item 1 : definition 1\n', pattern=r'[:;]\s*')
     assert wl.items == ['Item 1 ', ' definition 1']
     assert wl.fullitems == ['; Item 1 : definition 1\n', ': definition 1']
 
 
-def test_travese_mixed_list_completely():
+def test_travese_mixed_list_completely() -> None:
     wl = WikiList(
         '* Or create mixed lists\n'
         '*# and nest them\n'
@@ -125,7 +125,7 @@ def test_travese_mixed_list_completely():
     ]
 
 
-def test_convert():
+def test_convert() -> None:
     wl = WikiList(
         ':*A1\n:*#B1\n:*#B2\n:*:continuing A1\n:*A2',
         pattern=r':\*',
@@ -137,7 +137,7 @@ def test_convert():
     assert wl.level == 1
 
 
-def test_cache_update():
+def test_cache_update() -> None:
     wl = WikiList('*a {{t}}', pattern=r'\*')
     wl.templates[0].name = 'ttt'
     assert wl.string == '*a {{ttt}}'
@@ -146,20 +146,20 @@ def test_cache_update():
 # todo: check if ref tags can contain lists and add a test for it.
 
 
-def test_external_link_colon_shadow():  # 91
+def test_external_link_colon_shadow() -> None:  # 91
     assert parse('===abc===\n; https://github.com : definition\n').get_lists(
         r'[:;]'
     )[0]._list_shadow == bytearray(b'; __________________ : definition\n')
 
 
-def test_sublist_for_missing_level():
+def test_sublist_for_missing_level() -> None:
     assert parse('**1\n**2\n').get_lists()[0].sublists(0)[0].items == [
         '1',
         '2',
     ]
 
 
-def test_multiline_with_carriage_return():
+def test_multiline_with_carriage_return() -> None:
     parsed = parse(
         'text\n'
         '* list item a\r\n'

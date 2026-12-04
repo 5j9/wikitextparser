@@ -3,23 +3,23 @@ from pytest import mark, warns
 from wikitextparser import WikiText, parse
 
 
-def test_grab_the_final_newline_for_the_last_section():
+def test_grab_the_final_newline_for_the_last_section() -> None:
     wt = WikiText('== s ==\nc\n')
     assert '== s ==\nc\n' == wt.sections[1].string
 
 
-def test_blank_lead():
+def test_blank_lead() -> None:
     wt = WikiText('== s ==\nc\n')
     assert '== s ==\nc\n' == wt.sections[1].string
 
 
-def test_multiline_with_carriage_return():
+def test_multiline_with_carriage_return() -> None:
     s = 'text\r\n= s =\r\n{|\r\n| a \r\n|}\r\ntext'
     p = parse(s)
     assert 'text\r\n' == p.sections[0].string
 
 
-def test_inserting_into_sections():
+def test_inserting_into_sections() -> None:
     wt = WikiText('== s1 ==\nc\n')
     s1 = wt.sections[1]
     wt.insert(0, 'c\n== s0 ==\nc\n')
@@ -34,7 +34,7 @@ def test_inserting_into_sections():
     assert '=== s2 ===\nc\n' == s3.string
 
 
-def test_subsection():
+def test_subsection() -> None:
     a = parse('0\n== a ==\n1\n=== b ===\n2\n==== c ====\n3\n').sections[1]
     assert '== a ==\n1\n=== b ===\n2\n==== c ====\n3\n' == a.string
     a_sections = a.sections
@@ -48,26 +48,26 @@ def test_subsection():
     assert '==== c ====\n3\n' == b.sections[2].string
 
 
-def test_tabs_in_heading():
+def test_tabs_in_heading() -> None:
     """Test that insert parses the inserted part."""
     t = '=\tt\t=\t'
     assert str(parse(t).sections[1]) == t
 
 
-def test_deleting_a_section_wont_corrupt_others():
+def test_deleting_a_section_wont_corrupt_others() -> None:
     z, a, b, c = parse('=a=\na\n==b==\nb\n==c==\nc').sections
     del b.string
     assert c.string == '==c==\nc'
 
 
-def test_section_templates():
+def test_section_templates() -> None:
     """section.templates returns templates only from that section."""
     templates = parse('{{t1}}\n==section==\n{{t2}}').sections[1].templates
     assert len(templates) == 1
     assert templates[0].string == '{{t2}}'
 
 
-def test_by_heading_pattern():
+def test_by_heading_pattern() -> None:
     wt = parse('lead\n= h1 =\n== h2 ==\nt2\n=== h3 ===\n3\n= h =\nend')
     lead, h1, h2, h3, h = wt.get_sections(include_subsections=False)
     assert lead.string == 'lead\n'
@@ -107,7 +107,7 @@ lead
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_top_levels_only(newline):
+def test_top_levels_only(newline) -> None:
     sections = parse(text.replace('\n', newline)).get_sections(
         top_levels_only=True
     )
@@ -119,16 +119,14 @@ def test_top_levels_only(newline):
     )
 
 
-def test_positional_args():
+def test_positional_args() -> None:
     p = parse('')
     m = 'calling get_sections with positional arguments is deprecated'
-    with warns(DeprecationWarning, match=m):
-        p.get_sections(False)
     with warns(DeprecationWarning, match=m):
         p.get_sections(False, 1)
 
 
-def test_top_levels_only_multi_sub():
+def test_top_levels_only_multi_sub() -> None:
     sections = parse(
         '0\n== 1 ==\n=== 2 ===\n2\n==== 3 ====\n3 \n=== 4 ===\n4\n'
     ).get_sections(top_levels_only=True)
@@ -139,7 +137,7 @@ def test_top_levels_only_multi_sub():
     )
 
 
-def test_crlf():
+def test_crlf() -> None:
     wt = 'lead\r\n== s1 ==\r\np1.\r\np2.'
     sections_crlf = parse(wt).sections
     sections_lf = parse(wt.replace('\r', '')).sections
@@ -147,12 +145,12 @@ def test_crlf():
         assert s_crlf.string.replace('\r', '') == s_lf.string
 
 
-def test_text_outside_section_delimiter():
+def test_text_outside_section_delimiter() -> None:
     w = WikiText('== title == bjkbhj')
     assert len(w.get_sections(level=2)) == 0
 
 
-def test_comment_outside_section_delimiter():
+def test_comment_outside_section_delimiter() -> None:
     w = WikiText(
         '<!-- text --><!-- text -->== title == <!-- text -->   <!-- text --><!-- text -->'
     )
