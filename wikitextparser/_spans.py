@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
-from typing import Any, Callable, Union
 
 from regex import DOTALL, IGNORECASE, REVERSE, Match, compile as rc
 
@@ -30,9 +30,7 @@ class SpanData:
         return (self.start, self.end) < (other.start, other.end)
 
 
-# `Any` is a temporary workaround for pyrefly partial issue that
-# will be fixed in the next release of pyrefly.
-rc: Any = partial(rc, cache_pattern=False)
+rc = partial(rc, cache_pattern=False)
 # According to https://www.mediawiki.org/wiki/Manual:$wgLegalTitleChars
 # illegal title characters are: r'[]{}|#<>[\u0000-\u0020]'
 VALID_TITLE_CHARS = rb'[^\|\{\}\[\2\]\3<>\r\n]*+'
@@ -243,7 +241,7 @@ HTML_END_TAG_FINDITER = rc(
 
 
 # [stan_start: int, span_end: int, Match, byte_array]
-TypeToSpans = dict[Union[str, int], list[SpanData]]
+TypeToSpans = dict[str | int, list[SpanData]]
 
 
 def parse_to_spans(byte_array: bytearray) -> TypeToSpans:
@@ -297,17 +295,21 @@ def parse_to_spans(byte_array: bytearray) -> TypeToSpans:
     }
 
 
+_SpanAppend = Callable[[SpanData], None]
+
+
 def extract_tag_extensions(
-    byte_array,
-    ets_append,
-    cms_append,
-    start,
-    end,
-    pms_append,
-    pfs_append,
-    tls_append,
-    wls_append,
-):
+    byte_array: bytearray,
+    ets_append: _SpanAppend,
+    cms_append: _SpanAppend,
+    start: int | None,
+    end: int | None,
+    pms_append: _SpanAppend,
+    pfs_append: _SpanAppend,
+    tls_append: _SpanAppend,
+    wls_append: _SpanAppend,
+    /,
+) -> None:
     for match in EXTENSION_TAGS_FINDITER(byte_array, start, end):
         span = match.span
         s, e = span('m')  # comment
@@ -368,14 +370,14 @@ def _parse_sub_spans(
         *HTML_END_TAG_FINDITER(byte_array, start, end),
     )
     for match in start_and_end_tags:
-        ms, me = match.span()  # type: ignore
+        ms, me = match.span()
         byte_array[ms:me] = byte_array[ms:me].translate(BRACKETS)
     while True:
         while True:
             match: Match | None = None
             for match in WIKILINK_PARAM_FINDITER(byte_array, start, end):
-                ms, me = match.span()  # type: ignore
-                if match[1] is None:  # type: ignore
+                ms, me = match.span()
+                if match[1] is None:
                     wls_append(SpanData(ms, me, match, byte_array[ms:me]))
                     _parse_sub_spans(
                         byte_array,
@@ -403,11 +405,11 @@ def _parse_sub_spans(
             if match is None:
                 break
         for match in PF_TL_FINDITER(byte_array, start, end):
-            ms, me = match.span()  # type: ignore
-            if match[1] is not None:  # type: ignore
+            ms, me = match.span()
+            if match[1] is not None:
                 pfs_append(SpanData(ms, me, match, byte_array[ms:me]))
                 byte_array[ms:me] = b'X' * (me - ms)
-            elif match[2] is not None:  # invalid template name  # type: ignore
+            elif match[2] is not None:  # invalid template name
                 byte_array[ms:me] = b'_' * (me - ms)
                 byte_array[ms + 1] = 123
                 continue
@@ -417,5 +419,5 @@ def _parse_sub_spans(
         if match is None:
             break
     for match in start_and_end_tags:
-        ms, me = match.span()  # type: ignore
+        ms, me = match.span()
         byte_array[ms:me] = byte_array[ms:me].translate(BRACES_PIPE_NEWLINE)

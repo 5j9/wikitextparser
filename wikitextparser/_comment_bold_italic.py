@@ -67,6 +67,7 @@ class Bold(BoldItalic):
 
     @property
     def _match(self) -> Match[str]:
+        # pyrefly: ignore[bad-return]
         return BOLD_FULLMATCH(self.string)
 
 
@@ -92,5 +93,7 @@ class Italic(BoldItalic):
     @property
     def _match(self) -> Match[str]:
         if self.end_token:
+            # pyrefly: ignore[bad-return]
             return ITALIC_FULLMATCH(self.string)
+        # pyrefly: ignore[bad-return]
         return ITALIC_NOEND_FULLMATCH(self.string)

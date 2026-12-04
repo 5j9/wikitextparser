@@ -33,6 +33,7 @@ class WikiLink(SubWikiText):
         if cached_match is not None and cached_match.string == shadow:
             return cached_match
         self._cached_match = match = FULLMATCH(shadow)
+        # pyrefly: ignore[bad-return]
         return match
 
     @property

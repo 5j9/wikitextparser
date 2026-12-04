@@ -13,7 +13,7 @@ class Section(SubWikiText):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._header_match_cache: (
-            tuple[Match, bytearray] | tuple[None, None]
+            tuple[Match[bytes], bytearray] | tuple[None, None]
         ) = None, None
 
     @property
@@ -23,6 +23,7 @@ class Section(SubWikiText):
         if cached_shadow == shadow:
             return cached_match
         m = HEADER_MATCH(shadow)
+        # pyrefly: ignore[bad-assignment]
         self._header_match_cache = m, shadow
         return m
 

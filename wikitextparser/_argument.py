@@ -44,7 +44,7 @@ class Argument(SubWikiText):
     ):
         super().__init__(string, _type_to_spans, _span, _type)
         self._parent = _parent or self
-        self._shadow_match_cache: tuple[bytearray | None, str | None] = (
+        self._shadow_match_cache: tuple[Match[bytes] | None, str | None] = (
             None,
             None,
         )
@@ -58,7 +58,8 @@ class Argument(SubWikiText):
         spand_data = self._span_data
         parent = self._parent
         ps = parent._span_data.start
-        shadow_match = ARG_SHADOW_FULLMATCH(
+        # pyrefly: ignore[bad-assignment]
+        shadow_match: Match[bytes] = ARG_SHADOW_FULLMATCH(
             parent._shadow[spand_data.start - ps : spand_data.end - ps]
         )
         self._shadow_match_cache = shadow_match, self_string
@@ -691,6 +692,7 @@ class SubWikiTextWithArgs(SubWikiText):
 
             arg_value = arg.value
             before_values.append(arg_value[: -len(arg_value.lstrip(WS))])
+            # pyrefly: ignore[unsupported-operation]
             after_values.append(ENDING_WS_MATCH(arg_value)[0])
 
         return ArgSpacing(

@@ -62,6 +62,7 @@ def test_start_tag_patterns():
 
 
 def test_end_tag_patterns():
+    # pyrefly: ignore[missing-attribute]
     assert rc(END_TAG_PATTERN.replace(b'{name}', b'p')).search(
         b'</p>'
     ).groupdict() == {'end_tag': b'</p>'}

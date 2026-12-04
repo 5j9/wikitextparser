@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right, insort_right
-from collections.abc import Iterable, MutableSequence
+from collections.abc import Callable, Iterable, MutableSequence
 from html import unescape
 from itertools import islice
 from operator import attrgetter
 from typing import (
     TYPE_CHECKING,
-    Callable,
     overload,
 )
 from warnings import warn
@@ -1361,11 +1360,13 @@ class WikiText:
         if top_levels_only:
             assert level is None
             assert include_subsections
+            # pyrefly: ignore[bad-assignment]
             full_match: Match[bytes] = SECTIONS_TOP_LEVELS_ONLY(shadow)
             return self._section_spans_to_sections(
                 full_match.spans('section'), shadow
             )
 
+        # pyrefly: ignore[bad-assignment]
         full_match = SECTIONS_FULLMATCH(shadow)
         section_spans = full_match.spans('section')
         levels = [len(eq) for eq in full_match.captures('equals')]

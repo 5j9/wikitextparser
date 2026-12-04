@@ -17,6 +17,7 @@ class ExternalLink(SubWikiText):
             external links.
         """
         if self(0) == '[':
+            # pyrefly: ignore[missing-attribute]
             return self(1, URL_MATCH(self._ext_link_shadow, 1).end())
         return self.string
 
@@ -38,6 +39,7 @@ class ExternalLink(SubWikiText):
         """
         string = self.string
         if string[0] == '[':
+            # pyrefly: ignore[missing-attribute]
             url_end = URL_MATCH(self._ext_link_shadow, 1).end()
             end_char = string[url_end]
             if end_char == ']':

@@ -86,4 +86,5 @@ incompatible-comparison = "warn"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "types-regex>=2026.11.30.20261201",
 ]

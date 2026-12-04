@@ -133,7 +133,7 @@ class SubWikiTextWithAttrs(SubWikiText):
 
 class Tag(SubWikiTextWithAttrs):
     __slots__ = ('_match_cache',)
-    _match_cache: tuple[Match, str] | tuple[None, None]
+    _match_cache: tuple[Match[bytes], str] | tuple[None, None]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -147,6 +147,7 @@ class Tag(SubWikiTextWithAttrs):
         if cached_string == string:
             return cached_match
         match = TAG_FULLMATCH(self._shadow)
+        # pyrefly: ignore[bad-assignment]
         self._match_cache = match, string
         return match
 
