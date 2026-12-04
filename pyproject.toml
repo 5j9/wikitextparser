@@ -45,14 +45,9 @@ line-length = 79
 format.quote-style = 'single'
 
 [tool.ruff.lint]
-extend-select = [
-    'W605', # invalid-escape-sequence
-    'FA',   # flake8-future-annotations
-    'I',    # isort
-    'UP',   # pyupgrade
-    'RUF',  # Ruff-specific rules (RUF)
-]
+extend-select = ["ANN"]
 ignore = [
+    'B008', # function-call-in-default-argument
     'B023', # function-uses-loop-variable
     'BLE001', # blind-except
     'DTZ', # flake8-datetimez
@@ -67,6 +62,7 @@ ignore = [
     'SIM102', # collapsible-if
     'SIM103', # Return the condition directly
     'SIM115', # Use a context manager for opening files
+    "ANN401", # any-type
 ]
 unfixable = ["F401"]  # unused-import
 
@@ -75,29 +71,19 @@ combine-as-imports = true
 
 [tool.pytest]
 addopts = ["--quiet", "--tb=short", "--report-chars=N"]
-truncation_limit_lines = '0'
-truncation_limit_chars = '0'
-
-[tool.pyright]
-typeCheckingMode = 'standard'
-reportDeprecated = "warning"
-reportPropertyTypeMismatch = "warning"
-reportUnnecessaryCast = "warning"
-reportUnnecessaryContains = "warning"
-reportUnnecessaryIsInstance = "warning"
-reportUnnecessaryTypeIgnoreComment = true
-reportInvalidStringEscapeSequence = false
-reportConstantRedefinition = 'error'
-reportTypeCommentUsage = 'warning'
-reportUnnecessaryComparison = 'warning'
-venvPath = "."
-venv = ".venv"
+truncation_limit_lines = 0
+truncation_limit_chars = 0
 
 [tool.uv.build-backend]
 module-root = ""
 module-name = "wikitextparser"
 
+[tool.pyrefly]
+infer-with-first-use = false
+min-severity = "info"
+[tool.pyrefly.errors]
+incompatible-comparison = "warn"
 [dependency-groups]
 dev = [
-    "pytest>=8.3.5",
+    "pytest>=9.2.0",
 ]
