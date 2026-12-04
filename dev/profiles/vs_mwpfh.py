@@ -15,7 +15,7 @@ import wikitextparser as wtp
 repeat = partial(repeat, number=1, repeat=10000, globals=globals())
 
 
-def print_min(marker, statement) -> None:
+def print_min(marker: str, statement: str) -> None:
     print(marker, min(repeat(statement)))
 
 

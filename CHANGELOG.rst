@@ -4,6 +4,7 @@ Unreleased
 * Remove deprecated positional arguments from ``WikiText.get_sections()``;
   ``include_subsections`` and ``level`` must now be passed as keyword
   arguments.
+* Improved typehints.
 
 
 v3.0.0 (2026-10-08)

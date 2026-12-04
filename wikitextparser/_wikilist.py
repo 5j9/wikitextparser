@@ -70,7 +70,7 @@ class WikiList(SubWikiText):
             )
 
     @property
-    def _list_shadow(self):
+    def _list_shadow(self) -> bytearray:
         shadow_copy = self._shadow[:]
         if ':' in self.pattern:
             for m in EXTERNAL_LINK_FINDITER(shadow_copy):

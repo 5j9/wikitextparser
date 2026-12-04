@@ -91,7 +91,9 @@ REFERENCE_CASES = [
 
 
 @mark.parametrize('expected_name,variants', REFERENCE_CASES)
-def test_each_variant_parses_to_expected_name(expected_name, variants) -> None:
+def test_each_variant_parses_to_expected_name(
+    expected_name: str, variants: list[str]
+) -> None:
     """
     Every syntactic form of the same reference name should
     normalize to the same parsed name.
@@ -107,7 +109,9 @@ def test_each_variant_parses_to_expected_name(expected_name, variants) -> None:
 
 
 @mark.parametrize('expected_name,variants', REFERENCE_CASES)
-def test_all_variants_are_consistent(expected_name, variants) -> None:
+def test_all_variants_are_consistent(
+    expected_name: str, variants: list[str]
+) -> None:
     """
     Parse all variants together and verify that every one
     produces the same normalized name.
@@ -153,7 +157,7 @@ def test_mixed_reference_names_remain_distinct() -> None:
         ("<ref name='asd/>", 'asd'),
     ],
 )
-def test_missing_closing_quote(text, expected) -> None:
+def test_missing_closing_quote(text: str, expected: str) -> None:
     assert parse_names(text) == [expected]
 
 
@@ -172,7 +176,7 @@ def test_attr_value_does_not_consume_following_attributes() -> None:
         '<ref name=asd ></ref>',
     ],
 )
-def test_space_before_tag_end(text) -> None:
+def test_space_before_tag_end(text: str) -> None:
     assert parse_names(text) == ['asd']
 
 
@@ -190,7 +194,7 @@ def test_slash_not_followed_by_tag_close_is_value() -> None:
         "<ref name=''/>",
     ],
 )
-def test_empty_attr_values(text) -> None:
+def test_empty_attr_values(text: str) -> None:
     assert parse_names(text) == ['']
 
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 from ._argument import Argument, SubWikiTextWithArgs
 from ._comment_bold_italic import COMMENT_PATTERN
 from ._wikitext import WS, rc
@@ -22,10 +24,10 @@ class Template(SubWikiTextWithArgs):
 
     def normal_name(
         self,
-        rm_namespaces=('Template',),
+        rm_namespaces: Iterable[str] = ('Template',),
         *,
         code: str | None = None,
-        capitalize=False,
+        capitalize: bool = False,
     ) -> str:
         """Return normal form of self.name.
 

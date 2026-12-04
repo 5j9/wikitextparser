@@ -1,4 +1,4 @@
-from pytest import mark, warns
+from pytest import mark
 
 from wikitextparser import WikiText, parse
 
@@ -107,7 +107,7 @@ lead
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_top_levels_only(newline) -> None:
+def test_top_levels_only(newline: str) -> None:
     sections = parse(text.replace('\n', newline)).get_sections(
         top_levels_only=True
     )

@@ -316,7 +316,9 @@ def test_newline_cell_attr_closure_cant_be_cell_sep() -> None:
     ]
 
 
-def test_newline_cell_attr_closure_cant_be_cell_sep_with_carriage_return() -> None:
+def test_newline_cell_attr_closure_cant_be_cell_sep_with_carriage_return() -> (
+    None
+):
     assert Table('{|class=wikitable\r||||| 2 ! 2\r|}').data() == [
         ['', '', '2 ! 2']
     ]
@@ -357,7 +359,7 @@ def test_replace_caption_attrs() -> None:
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_set_caption_attrs_before_cap(newline) -> None:
+def test_set_caption_attrs_before_cap(newline: str) -> None:
     table = Table(
         f'{{| class="wikitable"{newline}|a{newline}|+ ignore{newline}|}}'
     )
@@ -514,7 +516,7 @@ def test_cell_span_false() -> None:
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_get_tables(newline) -> None:
+def test_get_tables(newline: str) -> None:
     table = (
         '{|'
         + newline

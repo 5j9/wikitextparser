@@ -34,7 +34,7 @@ def test_definition_list_with_external_link() -> None:  # 91
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_first_item_is_list(newline) -> None:  # 70
+def test_first_item_is_list(newline: str) -> None:  # 70
     l0 = parse(
         f'a{newline}###b{newline}###c{newline}##d{newline}#e{newline}f'
     ).get_lists()[0]

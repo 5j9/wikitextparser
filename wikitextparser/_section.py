@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+from collections.abc import MutableSequence
+
 from regex import Match
+
+from wikitextparser._spans import SpanData, TypeToSpans
 
 from ._wikitext import SubWikiText, rc
 
@@ -10,14 +14,20 @@ HEADER_MATCH = rc(rb'\0*+(={1,6})([^\r\n]+?)\1[ \t\0]*+(\R|\Z)').match
 class Section(SubWikiText):
     __slots__ = ('_header_match_cache',)
 
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        string: str | MutableSequence[str],
+        _type_to_spans: TypeToSpans | None = None,
+        _span: SpanData | None = None,
+        _type: str | int | None = None,
+    ) -> None:
+        super().__init__(string, _type_to_spans, _span, _type)
         self._header_match_cache: (
             tuple[Match[bytes], bytearray] | tuple[None, None]
         ) = None, None
 
     @property
-    def _header_match(self):
+    def _header_match(self) -> Match[bytes] | None:
         cached_match, cached_shadow = self._header_match_cache
         shadow = self._shadow
         if cached_shadow == shadow:

@@ -4,7 +4,7 @@ from wikitextparser import Template, parse, remove_markup
 
 
 def test_plaintext() -> None:
-    def ap(s, p) -> None:
+    def ap(s: str, p: str) -> None:
         assert parse(s).plain_text() == p
 
     ap('[https://wikimedia.org/ wm]', 'wm')
@@ -77,10 +77,10 @@ def test_self_closing_tag_contents() -> None:  # 88
 
 
 def test_replace_fuctions() -> None:
-    def t(_) -> str:
+    def t(_: object) -> str:
         return 'T'
 
-    def f(_) -> str:
+    def f(_: object) -> str:
         return 'F'
 
     assert (
@@ -93,14 +93,14 @@ def test_replace_fuctions() -> None:
 
 
 def test_nested_template_function_replace() -> None:
-    def t(_) -> str:
+    def t(_: object) -> str:
         return 'T'
 
     assert parse('{{tt|{{tt}}}}').plain_text(replace_templates=t) == 'T'
 
 
 def test_replace_nested_template_functions() -> None:
-    def t(_) -> str:
+    def t(_: object) -> str:
         return 'T'
 
     assert (
@@ -180,7 +180,7 @@ TABLE_WITH_CAPTION = (
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_table_caption(newline) -> None:
+def test_table_caption(newline: str) -> None:
     table = TABLE_WITH_CAPTION.format(newline=newline)
     assert parse(table).plain_text() == (
         '\nFood complements\n\nOrange\tApple\nBread \tPie\nButter\tIce cream\n'

@@ -195,7 +195,7 @@ def test_set_arg_force_keyword() -> None:
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_preserve_spacing_with_only_one_arg(newline) -> None:
+def test_preserve_spacing_with_only_one_arg(newline: str) -> None:
     t = Template(f'{{{{t{newline}  |  afadfaf =   value {newline}}}')
     t.set_arg('z', 'z', preserve_spacing=True)
 
@@ -403,7 +403,9 @@ def test_set_arg_positional_true_whitespace_padded_name() -> None:
     assert a is not None and a.value == 'X'
 
 
-def test_set_arg_positional_true_whitespace_padded_name_empty_template() -> None:
+def test_set_arg_positional_true_whitespace_padded_name_empty_template() -> (
+    None
+):
     # On an empty template there is no existing arg to update, so the
     # padded name is not a valid positional index and positional=True
     # raises -- unlike the existing-arg case above.

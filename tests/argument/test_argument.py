@@ -338,7 +338,13 @@ def test_set_arg_ignore_equals_strips_whitespace_padded_index() -> None:
         ),
     ],
 )
-def test_set_arg_positional_none_mode(src, name, value, kwargs, expected) -> None:
+def test_set_arg_positional_none_mode(
+    src: str,
+    name: str,
+    value: str,
+    kwargs: dict,
+    expected: str | type[ValueError],
+) -> None:
     cls = ParserFunction if '#f' in src else Template
     t = cls(src)
     if expected is ValueError:
@@ -349,7 +355,9 @@ def test_set_arg_positional_none_mode(src, name, value, kwargs, expected) -> Non
     assert t.string == expected
 
 
-def test_set_arg_ie_true_preserve_spacing_matching_name_ignores_spacing() -> None:
+def test_set_arg_ie_true_preserve_spacing_matching_name_ignores_spacing() -> (
+    None
+):
     # Under ignore_equals=True and positional=None, a name that denotes the
     # next slot yields a positional argument, so preserve_spacing is ignored
     # (see the _set_arg docstring: "Ignore preserve_spacing if positional is

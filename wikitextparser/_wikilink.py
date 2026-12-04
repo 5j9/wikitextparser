@@ -130,7 +130,7 @@ class WikiLink(SubWikiText):
         return self(s, e)
 
     @title.setter
-    def title(self, s) -> None:
+    def title(self, s: str) -> None:
         b, e = self._match.span(2)
         self[b:e] = s
 

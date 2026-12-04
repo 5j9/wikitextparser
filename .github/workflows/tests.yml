@@ -58,3 +58,6 @@ jobs:
 
       - name: Run Pyrefly
         run: uvx pyrefly check
+      
+      - name: Run Ruff
+        run: uvx ruff check

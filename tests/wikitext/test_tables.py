@@ -36,7 +36,7 @@ def test_two_tables() -> None:
 
 
 @mark.parametrize('newline', ['\n', '\r', '\r\n'])
-def test_nested_tables(newline) -> None:
+def test_nested_tables(newline: str) -> None:
     s = (
         'text1'
         + newline
