@@ -60,5 +60,9 @@ jobs:
           name: dist
           path: dist/
 
+      - name: Generate attestations
+        run: |
+          uvx --from pypi-attestations pypi-attestations sign dist/*
+
       - name: Publish to PyPI
         run: uv publish
