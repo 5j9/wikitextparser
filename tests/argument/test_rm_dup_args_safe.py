@@ -196,3 +196,17 @@ def test_rm_dup_args_safe_redundant_key_after_positional():
     t = Template('{{t|x|y|1=y|1=x}}')
     t.rm_dup_args_safe()
     assert t.string == '{{t|2=y|1=y|1=x}}'
+
+
+@mark.parametrize(
+    ('s', 'expected'),
+    [
+        ('{{t|1=x|1=x|x}}', '{{t|x}}'),
+        ('{{t|x|1=x|1=x}}', '{{t|x}}'),
+        ('{{t|2=x|2=x||x}}', '{{t||x}}'),
+    ],
+)
+def test_with_positional_and_keyword_duplicates(s: str, expected: str) -> None:
+    t = Template(s)
+    t.rm_dup_args_safe()
+    assert t.string == expected
