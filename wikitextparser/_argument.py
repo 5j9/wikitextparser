@@ -374,8 +374,6 @@ class SubWikiTextWithArgs(SubWikiText):
             positional = arg.positional
             # True if any argument was removed during this iteration.
             any_deleted = False
-            # True if `arg` itself was removed during this iteration.
-            current_arg_deleted = False
 
             if positional:
                 # --- Positional argument ---
@@ -393,7 +391,7 @@ class SubWikiTextWithArgs(SubWikiText):
                         # could shift later positional args and change
                         # which argument is effective.)
                         _delete(arg)
-                        any_deleted = current_arg_deleted = True
+                        any_deleted = True
                         highest_positional_idx -= 1
                     else:
                         # Otherwise, try to delete matching or empty later
@@ -428,7 +426,7 @@ class SubWikiTextWithArgs(SubWikiText):
                                 and int(name) == highest_positional_idx
                             ):
                                 _delete(arg)
-                                any_deleted = current_arg_deleted = True
+                                any_deleted = True
                                 highest_positional_idx -= 1
                             else:
                                 # Couldn't delete either side. Tag the
@@ -458,7 +456,7 @@ class SubWikiTextWithArgs(SubWikiText):
                 if not stripped_value and (later_keywords or later_positional):
                     # Empty and overridden by a later arg: delete it.
                     _delete(arg)
-                    any_deleted = current_arg_deleted = True
+                    any_deleted = True
                 elif not later_keywords and not later_positional:
                     # Non-empty, no later arg of this name: record it.
                     keyword_args_to_right[name] = [
@@ -474,7 +472,7 @@ class SubWikiTextWithArgs(SubWikiText):
                         for later in list(later_keywords):
                             if later.value == stripped_value:
                                 _delete(arg)
-                                any_deleted = current_arg_deleted = True
+                                any_deleted = True
                                 break
                             if not later.value:
                                 _delete(later.arg)
@@ -483,7 +481,7 @@ class SubWikiTextWithArgs(SubWikiText):
                             else:
                                 index += 1
 
-                    if later_positional and not current_arg_deleted:
+                    if later_positional and len(arg):
                         # A later positional arg of the same name exists.
                         if (
                             not later_positional.value
@@ -500,7 +498,7 @@ class SubWikiTextWithArgs(SubWikiText):
                             # Later positional has the same value: delete
                             # the current keyword arg.
                             _delete(arg)
-                            any_deleted = current_arg_deleted = True
+                            any_deleted = True
 
                     if not any_deleted and tag and not arg.value.endswith(tag):
                         # Nothing could be removed without changing
@@ -508,7 +506,7 @@ class SubWikiTextWithArgs(SubWikiText):
                         # tooling knows duplicates existed.
                         arg.value += tag
 
-                    if not current_arg_deleted:
+                    if len(arg):
                         keyword_args_to_right.setdefault(name, []).append(
                             _SeenArg(arg, stripped_value)
                         )
