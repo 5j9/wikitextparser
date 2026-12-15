@@ -365,7 +365,9 @@ class SubWikiTextWithArgs(SubWikiText):
         )
 
         def _delete(target: Argument) -> None:
+            nonlocal any_deleted
             del target[0 : len(target.string)]
+            any_deleted = True
 
         # Traverse right-to-left so that at each step we know all arguments
         # to the right of the current one (the ones that would override it).
@@ -373,7 +375,7 @@ class SubWikiTextWithArgs(SubWikiText):
             name = arg.name.strip(WS)
             positional = arg.positional
             # True if any argument was removed during this iteration.
-            any_deleted = False
+            any_deleted: bool = False
 
             if positional:
                 # --- Positional argument ---
@@ -391,7 +393,6 @@ class SubWikiTextWithArgs(SubWikiText):
                         # could shift later positional args and change
                         # which argument is effective.)
                         _delete(arg)
-                        any_deleted = True
                         highest_positional_idx -= 1
                     else:
                         # Otherwise, try to delete matching or empty later
@@ -413,7 +414,6 @@ class SubWikiTextWithArgs(SubWikiText):
                             ):
                                 _delete(later.arg)
                                 later_keywords.pop(index)
-                                any_deleted = True
                             else:
                                 index += 1
 
@@ -426,7 +426,6 @@ class SubWikiTextWithArgs(SubWikiText):
                                 and int(name) == highest_positional_idx
                             ):
                                 _delete(arg)
-                                any_deleted = True
                                 highest_positional_idx -= 1
                             else:
                                 # Couldn't delete either side. Tag the
@@ -456,7 +455,6 @@ class SubWikiTextWithArgs(SubWikiText):
                 if not stripped_value and (later_keywords or later_positional):
                     # Empty and overridden by a later arg: delete it.
                     _delete(arg)
-                    any_deleted = True
                 elif not later_keywords and not later_positional:
                     # Non-empty, no later arg of this name: record it.
                     keyword_args_to_right[name] = [
@@ -472,12 +470,10 @@ class SubWikiTextWithArgs(SubWikiText):
                         for later in list(later_keywords):
                             if later.value == stripped_value:
                                 _delete(arg)
-                                any_deleted = True
                                 break
                             if not later.value:
                                 _delete(later.arg)
                                 later_keywords.pop(index)
-                                any_deleted = True
                             else:
                                 index += 1
 
@@ -492,13 +488,11 @@ class SubWikiTextWithArgs(SubWikiText):
                             # positional: delete it instead of the current.
                             _delete(later_positional.arg)
                             del positional_arg_to_right[name]
-                            any_deleted = True
                             highest_positional_idx -= 1
                         elif later_positional.value == stripped_value:
                             # Later positional has the same value: delete
                             # the current keyword arg.
                             _delete(arg)
-                            any_deleted = True
 
                     if not any_deleted and tag and not arg.value.endswith(tag):
                         # Nothing could be removed without changing
