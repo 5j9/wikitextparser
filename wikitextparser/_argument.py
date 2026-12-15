@@ -340,8 +340,8 @@ class SubWikiTextWithArgs(SubWikiText):
 
         Also see `rm_first_of_dup_args` function.
         """
-        key_to_lastargs: dict[str, list[tuple[Argument, str]]] = {}
-        pos_to_lastarg: dict[str, tuple[Argument, str]] = {}
+        key_to_later_args: dict[str, list[tuple[Argument, str]]] = {}
+        pos_to_later_arg: dict[str, tuple[Argument, str]] = {}
         args = self.arguments
         last_idx = self._get_next_positional_index(
             ignore_equals=False, args=args
@@ -354,99 +354,109 @@ class SubWikiTextWithArgs(SubWikiText):
             current_arg_deleted = False
             if positional:
                 # 1. Is positional
-                val = arg.value
-                lastargs = key_to_lastargs.get(name)
-                if lastargs:
-                    # 1.1 Is positional and there was a key argument at right:
-                    if not val and int(name) == last_idx:
+                value = arg.value
+                later_args = key_to_later_args.get(name)
+                if later_args:
+                    # 1.1 Positional argument with a later keyword argument:
+                    if not value and int(name) == last_idx:
                         # 1.1.1 if empty, delete only if it is the last positional
                         del arg[0 : len(arg.string)]
                         any_deleted = current_arg_deleted = True
                         last_idx -= 1
                     else:
-                        # 1.1.2 in any other case, try to delete the keyword arguments
+                        # 1.1.2 Otherwise, try to delete the later keyword arguments
                         # check also that semantics are not modified (except for empty values)
-                        k = 0
-                        for b in list(lastargs):
-                            if not b[1] or (
-                                b[1] == val
+                        index = 0
+                        for later_arg in list(later_args):
+                            if not later_arg[1] or (
+                                later_arg[1] == value
                                 and (
-                                    k > 0
-                                    or len(lastargs) == 1
-                                    or b[1] == lastargs[1][1]
+                                    index > 0
+                                    or len(later_args) == 1
+                                    or later_arg[1] == later_args[1][1]
                                 )
                             ):
-                                del b[0][0 : len(b[0].string)]
-                                lastargs.pop(k)
+                                del later_arg[0][0 : len(later_arg[0].string)]
+                                later_args.pop(index)
                                 any_deleted = True
                             else:
-                                k += 1
+                                index += 1
 
                         if not any_deleted:
                             # One last try: keyword couldn't be removed because it would change semantics
                             # Try to delete current argument
-                            if lastargs[0][1] == val and int(name) == last_idx:
+                            if (
+                                later_args[0][1] == value
+                                and int(name) == last_idx
+                            ):
                                 del arg[0 : len(arg.string)]
                                 any_deleted = current_arg_deleted = True
                                 last_idx -= 1
                             else:
-                                # Couldn't delete neither previous arguments nor current
+                                # Couldn't delete either the later arguments or the current argument
                                 if tag and not arg.value.endswith(tag):
                                     arg.value += tag
-                                pos_to_lastarg[name] = (arg, val)
+                                pos_to_later_arg[name] = (arg, value)
                         else:
                             # Could delete any of the keyword arguments, the current argument remains
-                            pos_to_lastarg[name] = (arg, val)
+                            pos_to_later_arg[name] = (arg, value)
                 else:
-                    # 1.2 Is positional and there is no key argument at the right
+                    # 1.2 Is positional and there is no later keyword argument
                     # add to seen arguments list
-                    pos_to_lastarg[name] = (arg, val)
+                    pos_to_later_arg[name] = (arg, value)
             else:
                 # 2. Is keyword
-                val = arg.value.strip(WS)
-                lastargs = key_to_lastargs.get(name)
-                lastarg = pos_to_lastarg.get(name)
-                if not val and (lastargs or lastarg):
+                value = arg.value.strip(WS)
+                later_args = key_to_later_args.get(name)
+                later_positional_arg = pos_to_later_arg.get(name)
+                if not value and (later_args or later_positional_arg):
                     # 2.1 If empty, delete it
                     del arg[0 : len(arg.string)]
                     any_deleted = current_arg_deleted = True
                 else:
                     # 2.2 If not empty
-                    if not lastargs and not lastarg:
-                        # 2.2.1 If there is no seen argument before,
+                    if not later_args and not later_positional_arg:
+                        # 2.2.1 If there are no later arguments,
                         # add to seen arguments list
-                        key_to_lastargs[name] = [(arg, val)]
+                        key_to_later_args[name] = [(arg, value)]
                     else:
-                        # 2.2.2 If there is seen argument before (either pos or key)
-                        if lastargs:
+                        # 2.2.2 If there is a later argument (either pos or key)
+                        if later_args:
                             # 2.2.2.1 If key, try to delete current argument if it is equal
-                            # to some of the previous ones
-                            k = 0
-                            for b in list(lastargs):
-                                if b[1] == val:
+                            # to some of the later ones
+                            index = 0
+                            for later_arg in list(later_args):
+                                if later_arg[1] == value:
                                     del arg[0 : len(arg.string)]
                                     any_deleted = current_arg_deleted = True
                                     break
-                                if not b[1]:
-                                    del b[0][0 : len(b[0].string)]
-                                    lastargs.pop(k)
+                                if not later_arg[1]:
+                                    del later_arg[0][
+                                        0 : len(later_arg[0].string)
+                                    ]
+                                    later_args.pop(index)
                                     any_deleted = True
                                 else:
-                                    k += 1
-                        if lastarg and not current_arg_deleted:
+                                    index += 1
+                        if later_positional_arg and not current_arg_deleted:
                             # 2.2.2.2 If positional
                             if (
-                                not lastarg[1]
-                                and int(lastarg[0].name) == last_idx
+                                not later_positional_arg[1]
+                                and int(later_positional_arg[0].name)
+                                == last_idx
                             ):
-                                # 2.2.2.2.1 If last argument is empty and is the last positional index
-                                # Delete last argument
-                                del lastarg[0][0 : len(lastarg[0].string)]
-                                del pos_to_lastarg[name]
+                                # 2.2.2.2.1 If the later positional argument is empty and has
+                                # the last positional index
+                                # Delete the later argument
+                                del later_positional_arg[0][
+                                    0 : len(later_positional_arg[0].string)
+                                ]
+                                del pos_to_later_arg[name]
                                 any_deleted = True
                                 last_idx -= 1
-                            elif lastarg[1] == val:
-                                # 2.2.2.2.2 If last argument is not empty but is equal to current argument
+                            elif later_positional_arg[1] == value:
+                                # 2.2.2.2.2 If the later positional argument is not empty
+                                # but equals the current argument
                                 # Delete current argument
                                 del arg[0 : len(arg.string)]
                                 any_deleted = current_arg_deleted = True
@@ -459,8 +469,8 @@ class SubWikiTextWithArgs(SubWikiText):
                         ):
                             arg.value += tag
                         if not current_arg_deleted:
-                            key_to_lastargs.setdefault(name, []).append(
-                                (arg, val)
+                            key_to_later_args.setdefault(name, []).append(
+                                (arg, value)
                             )
 
     def _get_next_positional_index(
