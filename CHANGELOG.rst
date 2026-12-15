@@ -1,3 +1,7 @@
+Unreleased
+----------
+* Fixed regression in ``rm_dup_args_safe`` rasing ``DeadIndexError`` on repeated numbered keyword arguments (#168)
+
 v3.0.0 (2026-10-08)
 -------------------
 * Fixed ``Template.rm_dup_args_safe`` not removing multiple duplicates when an
