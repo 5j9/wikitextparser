@@ -210,3 +210,9 @@ def test_with_positional_and_keyword_duplicates(s: str, expected: str) -> None:
     t = Template(s)
     t.rm_dup_args_safe()
     assert t.string == expected
+
+
+def test_empty_duplicate_keyword_before_another_duplicate() -> None:
+    t = Template('{{t|a=1|a=1|a=}}')
+    t.rm_dup_args_safe()
+    assert t.string == '{{t|a=1}}'

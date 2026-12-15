@@ -351,6 +351,7 @@ class SubWikiTextWithArgs(SubWikiText):
             name = arg.name.strip(WS)
             positional = arg.positional
             deleted = False
+            current_arg_deleted = False
             if positional:
                 # 1. Is positional
                 val = arg.value
@@ -360,7 +361,7 @@ class SubWikiTextWithArgs(SubWikiText):
                     if not val and int(name) == last_idx:
                         # 1.1.1 if empty, delete only if it is the last positional
                         del arg[0 : len(arg.string)]
-                        deleted = True
+                        deleted = current_arg_deleted = True
                         last_idx -= 1
                     else:
                         # 1.1.2 in any other case, try to delete the keyword arguments
@@ -386,7 +387,7 @@ class SubWikiTextWithArgs(SubWikiText):
                             # Try to delete current argument
                             if lastargs[0][1] == val and int(name) == last_idx:
                                 del arg[0 : len(arg.string)]
-                                deleted = True
+                                deleted = current_arg_deleted = True
                                 last_idx -= 1
                             else:
                                 # Couldn't delete neither previous arguments nor current
@@ -408,7 +409,7 @@ class SubWikiTextWithArgs(SubWikiText):
                 if not val and (lastargs or lastarg):
                     # 2.1 If empty, delete it
                     del arg[0 : len(arg.string)]
-                    deleted = True
+                    deleted = current_arg_deleted = True
                 else:
                     # 2.2 If not empty
                     if not lastargs and not lastarg:
@@ -424,7 +425,7 @@ class SubWikiTextWithArgs(SubWikiText):
                             for b in list(lastargs):
                                 if b[1] == val:
                                     del arg[0 : len(arg.string)]
-                                    deleted = True
+                                    deleted = current_arg_deleted = True
                                     break
                                 if not b[1]:
                                     del b[0][0 : len(b[0].string)]
@@ -432,7 +433,7 @@ class SubWikiTextWithArgs(SubWikiText):
                                     deleted = True
                                 else:
                                     k += 1
-                        if lastarg and not deleted:
+                        if lastarg and not current_arg_deleted:
                             # 2.2.2.2 If positional
                             if (
                                 not lastarg[1]
@@ -448,16 +449,15 @@ class SubWikiTextWithArgs(SubWikiText):
                                 # 2.2.2.2.2 If last argument is not empty but is equal to current argument
                                 # Delete current argument
                                 del arg[0 : len(arg.string)]
-                                deleted = True
+                                deleted = current_arg_deleted = True
 
                         # Couldn't delete the repeated argument
                         if not deleted and tag and not arg.value.endswith(tag):
                             arg.value += tag
-                        if not deleted:
-                            if name not in key_to_lastargs:
-                                key_to_lastargs[name] = [(arg, val)]
-                            else:
-                                key_to_lastargs[name].append((arg, val))
+                        if not current_arg_deleted:
+                            key_to_lastargs.setdefault(name, []).append(
+                                (arg, val)
+                            )
 
     def _get_next_positional_index(
         self, *, ignore_equals: bool, args: list[Argument]
