@@ -432,7 +432,7 @@ class SubWikiTextWithArgs(SubWikiText):
                                     deleted = True
                                 else:
                                     k += 1
-                        if lastarg:
+                        if lastarg and not deleted:
                             # 2.2.2.2 If positional
                             if (
                                 not lastarg[1]
@@ -453,10 +453,11 @@ class SubWikiTextWithArgs(SubWikiText):
                         # Couldn't delete the repeated argument
                         if not deleted and tag and not arg.value.endswith(tag):
                             arg.value += tag
-                        if name not in key_to_lastargs:
-                            key_to_lastargs[name] = [(arg, val)]
-                        else:
-                            key_to_lastargs[name].append((arg, val))
+                        if not deleted:
+                            if name not in key_to_lastargs:
+                                key_to_lastargs[name] = [(arg, val)]
+                            else:
+                                key_to_lastargs[name].append((arg, val))
 
     def _get_next_positional_index(
         self, *, ignore_equals: bool, args: list[Argument]
