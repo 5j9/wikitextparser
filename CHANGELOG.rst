@@ -5,6 +5,7 @@ Unreleased
   ``include_subsections`` and ``level`` must now be passed as keyword
   arguments.
 * Improved typehints.
+* Fixed regression in ``rm_dup_args_safe`` rasing ``DeadIndexError`` on repeated numbered keyword arguments (#168)
 
 
 v3.0.0 (2026-10-08)
