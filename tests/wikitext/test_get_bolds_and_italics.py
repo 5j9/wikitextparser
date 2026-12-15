@@ -179,7 +179,9 @@ def test_bold_italics_order() -> None:
     assert type(b) is Bold
 
 
-def test_wikilinks_in_extension_tags_should_not_create_duplicates() -> None:  # 57
+def test_wikilinks_in_extension_tags_should_not_create_duplicates() -> (
+    None
+):  # 57
     assert (
         len(parse("<ref>\n[[a|''b'']]\n</ref>").get_bolds_and_italics()) == 1
     )

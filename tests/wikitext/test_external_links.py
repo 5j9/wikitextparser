@@ -157,7 +157,9 @@ def test_external_link_containing_wikilink() -> None:
     assert parse(s).external_links[0].string == s
 
 
-def test_wikilinks_and_ext_tags_can_be_part_of_text_but_not_url() -> None:  # 109
+def test_wikilinks_and_ext_tags_can_be_part_of_text_but_not_url() -> (
+    None
+):  # 109
     assert not parse('[//<ref></ref>]').external_links
     assert not parse('[//[[a]]]').external_links
 

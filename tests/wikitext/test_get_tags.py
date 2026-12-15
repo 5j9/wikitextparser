@@ -85,7 +85,9 @@ def test_pre() -> None:  # 46
     assert len(parse('<pre></pre>').get_tags()) == 1
 
 
-def test_section_tag_apparently_containing_another_section_tag_start() -> None:  # 58
+def test_section_tag_apparently_containing_another_section_tag_start() -> (
+    None
+):  # 58
     assert (
         parse('<section begin=<section begin=t2 />')
         .get_tags('section')[0]

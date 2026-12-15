@@ -262,7 +262,9 @@ def test_get_the_just_set() -> None:
     assert arg.string == '|xd=c'
 
 
-def test_set_arg_ignore_equals_numeric_keyword_add_is_not_positionally_findable() -> None:
+def test_set_arg_ignore_equals_numeric_keyword_add_is_not_positionally_findable() -> (
+    None
+):
     f = ParserFunction('{{#pf:a|b}}')
     f.set_arg('4', 'c', ignore_equals=True)  # keyword add
     assert f.string == '{{#pf:a|b|4=c}}'
@@ -341,7 +343,9 @@ def test_ignore_equals_canonical_indices_only() -> None:
         assert arg not in [a.string for a in remaining], name
 
 
-def test_del_arg_ignore_equals_promotes_separator_with_whitespace_and_nested() -> None:
+def test_del_arg_ignore_equals_promotes_separator_with_whitespace_and_nested() -> (
+    None
+):
     # Deleting the first PF arg promotes the next separator to ':', even
     # when the second arg has surrounding whitespace, a comment, or a
     # nested template, and even when the deleted arg is long.
