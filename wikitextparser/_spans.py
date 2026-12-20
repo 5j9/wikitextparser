@@ -229,7 +229,7 @@ ATTRS_MATCH = rc(ATTRS_PATTERN).match
 END_TAG_PATTERN = rb'(?<end_tag></{name}(?:>|[' + SPACE_CHARS + rb'][^>]*+>))'
 START_TAG_PATTERN = (
     rb'(?<start_tag>'
-    rb'<{name}' + ATTRS_PATTERN + rb'[' + SPACE_CHARS + rb']*+>'
+    rb'<{name}(?=[^>]*+>)' + ATTRS_PATTERN + rb'[' + SPACE_CHARS + rb']*+>'
     rb')'
 )
 HTML_START_TAG_FINDITER = rc(

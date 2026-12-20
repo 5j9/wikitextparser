@@ -6,6 +6,7 @@ Unreleased
   arguments.
 * Improved typehints.
 * Fixed regression in ``rm_dup_args_safe`` rasing ``DeadIndexError`` on repeated numbered keyword arguments (#168)
+* Fixed parsing being very slow on text with many unclosed HTML start tags, like ``'<b ' * 4000``.
 
 
 v3.0.0 (2026-10-08)

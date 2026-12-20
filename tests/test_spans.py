@@ -633,3 +633,12 @@ def test_invalid_tag() -> None:  # 121
 
 def test_valid_title_chars_cr() -> None:
     assert not bpts(b'[[\ra]]')['WikiLink']
+
+
+def test_many_unclosed_start_tags() -> None:
+    assert parse('<b ' * 10_000).get_tags() == []
+
+
+def test_unclosed_start_tag_before_closed_one() -> None:
+    (tag,) = parse('<b <i a="b">c</i>').get_tags('i')
+    assert tag.attrs == {'a': 'b'}
