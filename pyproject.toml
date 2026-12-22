@@ -73,6 +73,9 @@ combine-as-imports = true
 addopts = ["--quiet", "--tb=short", "--report-chars=N"]
 truncation_limit_lines = 0
 truncation_limit_chars = 0
+markers = [
+    "performance: performance regression tests (exclude with '-m \"not performance\"')",
+]
 
 [tool.uv.build-backend]
 module-root = ""

@@ -5,7 +5,11 @@ from pytest import mark
 from wikitextparser import WikiText, parse
 
 # noinspection PyProtectedMember
-from wikitextparser._spans import PF_TL_FINDITER, parse_to_spans
+from wikitextparser._spans import (
+    ATTRS_MATCH,
+    PF_TL_FINDITER,
+    parse_to_spans,
+)
 
 
 def bytearray_parse_to_spans(
@@ -635,6 +639,7 @@ def test_valid_title_chars_cr() -> None:
     assert not bpts(b'[[\ra]]')['WikiLink']
 
 
+@mark.performance
 def test_many_unclosed_start_tags() -> None:
     assert parse('<b ' * 10_000).get_tags() == []
 
@@ -642,3 +647,11 @@ def test_many_unclosed_start_tags() -> None:
 def test_unclosed_start_tag_before_closed_one() -> None:
     (tag,) = parse('<b <i a="b">c</i>').get_tags('i')
     assert tag.attrs == {'a': 'b'}
+
+
+def test_extension_tag_attributes_with_less_than_in_name() -> None:
+    attrs = b' na<me=x name=y'
+    match = ATTRS_MATCH(attrs)
+
+    assert match is not None
+    assert match.end() == len(attrs)
