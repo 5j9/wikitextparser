@@ -1,5 +1,5 @@
-Unreleased
-----------
+v4.0.0 (2026-12-22)
+-------------------
 * Minimum supported Python version is now 3.10 (up from 3.9).
 * Remove deprecated positional arguments from ``WikiText.get_sections()``;
   ``include_subsections`` and ``level`` must now be passed as keyword
