@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.0 (2026-12-22)
 -------------------
 * Minimum supported Python version is now 3.10 (up from 3.9).
