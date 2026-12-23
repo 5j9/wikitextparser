@@ -1,3 +1,5 @@
+from pytest import mark
+
 from wikitextparser import WikiText, parse
 
 
@@ -113,3 +115,21 @@ def test_half_quoted_attrs() -> None:
         <references />
     """).get_tags()
     assert t0.attrs == t1.attrs == t2.attrs == {'name': 'a'}
+
+
+@mark.parametrize(
+    ('text', 'expected'),
+    [
+        ('<b title=a<b>', ['<b>']),
+        ('<span title=a<b>', ['<b>']),
+        ('<b title="a < b">', []),
+        ('<span title="a < b">', []),
+    ],
+)
+@mark.xfail(
+    reason='MediaWiki compatibility: literal "<" in ordinary HTML attributes'
+)
+def test_html_tags_with_literal_less_than_in_attributes(
+    text: str, expected: list[str]
+) -> None:
+    assert [tag.string for tag in parse(text).get_tags()] == expected

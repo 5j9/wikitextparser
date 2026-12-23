@@ -19,11 +19,10 @@ HEADERS = {
     'Accept': 'application/json',
 }
 SNIPPETS = (
-    '<ref name=x name=y>x</ref>',
-    '<ref group=a group=b>x</ref>',
-    '<ref na<me=x name=y>x</ref>',
-    '<ref na<me=x me=z>x</ref>',
-    '<ref name=x na<me=y group=z>x</ref>',
+    '<b title=a<b>',
+    '<span title=a<b>',
+    '<b title="a < b">',
+    '<span title="a < b">',
 )
 
 
