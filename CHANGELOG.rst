@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.1 (2026-12-23)
 -------------------
 * Fixed ``plain_text()`` incorrectly removing wikilinks to pages whose titles
