@@ -755,9 +755,11 @@ class WikiText:
             for w in parsed.wikilinks:
                 b, e = w.span
                 title = w.title
-                if title[:1] != ':' and (
-                    title.partition(':')[2].rpartition('.')[2].lower()
-                    in KNOWN_FILE_EXTENSIONS
+                _, dot, extension = title.partition(':')[2].rpartition('.')
+                if (
+                    title[:1] != ':'
+                    and dot
+                    and extension.lower() in KNOWN_FILE_EXTENSIONS
                 ):
                     remove(b, e)  # image
                 else:

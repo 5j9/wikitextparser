@@ -210,6 +210,14 @@ def test_table_in_image() -> None:  # 122
     assert parsed.wikilinks[0].plain_text() == ''
 
 
+def test_page_name_matching_a_file_extension() -> None:
+    assert (
+        parse('[[Help:SVG|vector graphics]]').plain_text() == 'vector graphics'
+    )
+    assert parse('[[Help:PDF]]').plain_text() == 'Help:PDF'
+    assert parse('[[File:A.B.JPG|caption]]').plain_text() == ''
+
+
 def test_file_links() -> None:
     # https://www.mediawiki.org/wiki/Help:Linking_to_files
     assert parse('[[:File:Example.jpg]]').plain_text() == ':File:Example.jpg'
