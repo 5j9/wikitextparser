@@ -754,10 +754,12 @@ class WikiText:
         if replace_wikilinks:
             for w in parsed.wikilinks:
                 b, e = w.span
-                title = w.title
-                if title[:1] != ':' and (
-                    title.partition(':')[2].rpartition('.')[2].lower()
-                    in KNOWN_FILE_EXTENSIONS
+                namespace, _, title = w.title.partition(':')
+                _, dot, extension = title.rpartition('.')
+                if (
+                    namespace
+                    and dot
+                    and extension.lower() in KNOWN_FILE_EXTENSIONS
                 ):
                     remove(b, e)  # image
                 else:
