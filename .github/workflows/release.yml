@@ -16,12 +16,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@main
         with:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        uses: astral-sh/setup-uv@main
         with:
           version: latest-known
           require-checksums: true
@@ -31,7 +31,7 @@ jobs:
         run: uv build
 
       - name: Upload distributions
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@main
         with:
           name: dist
           path: dist/
@@ -48,14 +48,14 @@ jobs:
 
     steps:
       - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        uses: astral-sh/setup-uv@main
         with:
           version: latest-known
           require-checksums: true
           enable-cache: false
 
       - name: Download distributions
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@main
         with:
           name: dist
           path: dist/
