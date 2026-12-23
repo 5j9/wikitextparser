@@ -1,6 +1,6 @@
 Unreleased
 ----------
-* 
+* Tables preceded on the same line by ``<noinclude>``, ``<includeonly>``, or ``<onlyinclude>`` tags are now detected. (#170)
 
 v4.0.2 (2026-12-23)
 -------------------

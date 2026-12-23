@@ -711,3 +711,25 @@ def test_multiline_with_carriage_return() -> None:
         ['Bread', 'Pie'],
         ['Butter', 'Ice cream'],
     ]
+
+
+def test_table_after_inclusion_control_tags() -> None:
+    # https://github.com/5j9/wikitextparser/issues/170
+    table = '{|\n|-\n| xyz || ABC\n|}'
+    for prefix in (
+        '<noinclude></noinclude>',
+        'a\n<noinclude>x</noinclude>\n <includeonly></includeonly>',
+        '<OnlyInclude >',
+    ):
+        assert [t.string for t in WikiText(prefix + table).get_tables()] == [
+            table
+        ]
+
+
+def test_no_table_after_other_tags_or_text() -> None:
+    for prefix in (
+        '<span></span>',
+        '<noinclude>x</noinclude>',
+        'x<noinclude/>',
+    ):
+        assert WikiText(prefix + '{|\n|}').get_tables() == []
