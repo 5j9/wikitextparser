@@ -83,7 +83,8 @@ def api_request(text: str, max_retries: int = 6) -> dict:
 
 def parse_html_snippet(text: str) -> str:
     result = api_request(text)
-    return result['parse']['text']
+    html = result['parse']['text']
+    return html[html.find('>') + 1 : html.rfind('</')]
 
 
 def main() -> None:
