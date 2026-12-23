@@ -1,6 +1,7 @@
 Unreleased
 ----------
-* 
+* Fixed the ``Section.level`` setter leaving extra ``=`` signs and removing text
+  after the heading, for example when changing the level from 3 to 1.
 
 v4.0.2 (2026-12-23)
 -------------------

@@ -77,6 +77,12 @@ def test_set_level() -> None:
     assert '== t ==\ntext' == s.string
 
 
+def test_decrease_level_by_more_than_one() -> None:
+    s = Section('==== t ====\ntext')
+    s.level = 1
+    assert '= t =\ntext' == s.string
+
+
 def test_set_level_with_carriage_return() -> None:
     s = Section('=== t ===\r\ntext')
     s.level = 2

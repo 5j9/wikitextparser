@@ -61,8 +61,8 @@ class Section(SubWikiText):
             self.insert(0, new_equals)
             self.insert(m.end(2) - level_diff, new_equals)
             return
-        del self[:level_diff]
         del self[m.end(2) : m.end(2) + level_diff]
+        del self[:level_diff]
 
     @property
     def title(self) -> str | None:
