@@ -1,5 +1,5 @@
-Unreleased
-----------
+v4.0.1 (2026-12-23)
+-------------------
 * Fixed ``plain_text()`` incorrectly removing wikilinks to pages whose titles
   match known file extensions but do not contain a file extension (#171).
 
