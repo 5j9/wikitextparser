@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.2 (2026-12-23)
 -------------------
 * Fix comment handling in HTML tag attributes (#162_)
