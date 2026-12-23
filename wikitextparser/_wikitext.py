@@ -96,7 +96,9 @@ TABLE_FINDITER = rc(
     rb"""
     # Table-start
     # Always starts on a new line with optional leading spaces or indentation.
-    (?<=\R[ :\0]*+|\A[ :\0]*+)
+    # Inclusion control tags are removed by the preprocessor, so they may also
+    # precede the table on its line.
+    (?<=(?:\R|\A)(?:[ :\0]|(?i:</?(?:noinclude|includeonly|onlyinclude)\ */?>))*)
     {\| # Table contents
     (?:
         # Any character, as long as it is not indicating another table-start
