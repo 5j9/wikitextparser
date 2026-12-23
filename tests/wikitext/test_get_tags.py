@@ -48,6 +48,12 @@ def test_self_closing() -> None:
     assert parse('<s / >').get_tags()[0].string == '<s / >'
 
 
+def test_comment_in_self_closing_tag_attribute() -> None:
+    (tag,) = parse('<div class="<!-- test -->123" />').get_tags('div')
+    assert tag.string == '<div class="<!-- test -->123" />'
+    assert tag.attrs == {'class': '<!-- test -->123'}
+
+
 def test_start_only() -> None:
     """Some elements' end tag may be omitted in certain conditions.
 
@@ -60,6 +66,12 @@ def test_start_only() -> None:
     parsed = parse('<li>')
     tags = parsed.get_tags()
     assert tags[0].string == '<li>'
+
+
+def test_comment_in_unmatched_start_tag_attribute() -> None:
+    (tag,) = parse('<div class="<!-- test -->123">').get_tags('div')
+    assert tag.string == '<div class="<!-- test -->123">'
+    assert tag.attrs == {'class': '<!-- test -->123'}
 
 
 def test_inner_tag() -> None:
@@ -133,3 +145,18 @@ def test_html_tags_with_literal_less_than_in_attributes(
     text: str, expected: list[str]
 ) -> None:
     assert [tag.string for tag in parse(text).get_tags()] == expected
+
+
+def test_comment_in_matched_tag_attribute() -> None:
+    w = parse('<div class="<!-- test -->123">hi</div>')
+    t = w.get_tags()[0]
+    assert t.attrs['class'] == '<!-- test -->123'
+    assert t.string == '<div class="<!-- test -->123">hi</div>'
+
+
+def test_comment_before_tag_in_subwikitext() -> None:
+    w = parse(' ' * 10 + '{{t|<!-- comment --><div>text</div>}}')
+    (template,) = w.templates
+
+    (tag,) = template.get_tags('div')
+    assert tag.string == '<div>text</div>'

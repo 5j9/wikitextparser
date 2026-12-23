@@ -1531,6 +1531,10 @@ class WikiText:
         # and so on.
         ss = self._span_data.start
         byte_array = bytearray(self.string, 'ascii', 'replace')
+        for comment in self._subspans('Comment'):
+            start = comment.start - ss
+            end = comment.end - ss
+            byte_array[start:end] = b'\0' * (end - start)
         if name:
             # There is a name but it is not in TAG_EXTENSIONS.
             reversed_start_matches = reversed(
@@ -1561,7 +1565,7 @@ class WikiText:
                 # as start tag in HTML5, see:
                 # https://stackoverflow.com/questions/3558119/
                 ms, me = start_match.span()
-                span = SpanData(ss + ms, ss + me, None, ba_copy[ms:me])
+                span = SpanData(ss + ms, ss + me, None, None)
             else:
                 # look for the end-tag
                 sms, sme = start_match.span()
@@ -1580,12 +1584,10 @@ class WikiText:
                 if end_match:
                     ems, eme = end_match.span()
                     ba_copy[ems:eme] = b'_' * (eme - ems)
-                    span = SpanData(
-                        ss + sms, ss + eme, None, byte_array[sms:eme]
-                    )
+                    span = SpanData(ss + sms, ss + eme, None, None)
                 else:
                     # Assume start-only tag.
-                    span = SpanData(ss + sms, ss + sme, None, ba_copy[sms:sme])
+                    span = SpanData(ss + sms, ss + sme, None, None)
             old_span = span_tuple_to_span_get((span.start, span.end))
             if old_span is None:
                 spans_append(span)
