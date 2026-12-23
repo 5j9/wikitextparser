@@ -1,11 +1,11 @@
-Unreleased
-----------
-* Fix comment handling in HTML tag attributes (#162)
+v4.0.2 (2026-12-23)
+-------------------
+* Fix comment handling in HTML tag attributes (#162_)
 
 v4.0.1 (2026-12-23)
 -------------------
 * Fixed ``plain_text()`` incorrectly removing wikilinks to pages whose titles
-  match known file extensions but do not contain a file extension (#171).
+  match known file extensions but do not contain a file extension (#171_).
 
 v4.0.0 (2026-12-22)
 -------------------
@@ -14,20 +14,20 @@ v4.0.0 (2026-12-22)
   ``include_subsections`` and ``level`` must now be passed as keyword
   arguments.
 * Improved typehints.
-* Fixed regression in ``rm_dup_args_safe`` rasing ``DeadIndexError`` on repeated numbered keyword arguments (#168)
+* Fixed regression in ``rm_dup_args_safe`` rasing ``DeadIndexError`` on repeated numbered keyword arguments (#168_)
 * Fixed parsing being very slow on text with many unclosed HTML start tags, like ``'<b ' * 4000``.
 
 
 v3.0.0 (2026-10-08)
 -------------------
 * Fixed ``Template.rm_dup_args_safe`` not removing multiple duplicates when an
-  empty argument is present. (#151)
+  empty argument is present. (#151_)
 * Fixed ``Template.rm_dup_args_safe`` and ``Template.rm_first_of_dup_args``
   removing positional arguments in a way that could shift later positional
   arguments and change the rendered result. Positional arguments are now only
-  removed when doing so is safe. (#152)
+  removed when doing so is safe. (#152_)
 * Fixed ``Template.rm_dup_args_safe`` appending its ``tag`` to an argument that
-  already ended with the tag, which made repeated calls non-idempotent. (#156)
+  already ended with the tag, which made repeated calls non-idempotent. (#156_)
 * Fixed ``Template.set_arg(None, value)`` raising ``AttributeError``; it now
   appends a positional argument.
 * Fixed ``Template.has_arg`` ignoring whitespace differences in positional
@@ -63,39 +63,39 @@ v3.0.0 (2026-10-08)
 v2.0.0 (2026-09-03)
 -------------------
 * Minimum required Python version is now 3.9.
-* Added support for ``\r`` as a line ending. (#149)
+* Added support for ``\r`` as a line ending. (#149_)
 
 v1.0.3 (2026-07-31)
 -------------------
-* Improved detection of section titles containing comments. (#147)
-* Improved detection nested wikilinks. (#147)
+* Improved detection of section titles containing comments. (#147_)
+* Improved detection nested wikilinks. (#147_)
 
 v1.0.2 (2026-06-25)
 -------------------
-* Fixed: Attribute matching regex for tags. (#146)
+* Fixed: Attribute matching regex for tags. (#146_)
 
 v1.0.1 (2026-06-19)
 -------------------
 * Fixed: Attribute values are now stripped.
-* Fixed: Handling of half-quoted attribute values is improved. For example ``<ref name="hola/>`` is now parsed the same way MediaWiki parses it. (#144)
+* Fixed: Handling of half-quoted attribute values is improved. For example ``<ref name="hola/>`` is now parsed the same way MediaWiki parses it. (#144_)
 
 v1.0.0 (2026-06-12)
 -------------------
-* Fixed handling of CRLF line endings in ``get_sections`` method. (#145)
+* Fixed handling of CRLF line endings in ``get_sections`` method. (#145_)
 
 v0.56.4 (2025-05-14)
 --------------------
-* Fixed a bug in detection of images in ``plain_text`` method. (#141)
+* Fixed a bug in detection of images in ``plain_text`` method. (#141_)
 * Improved typehints.
 
 v0.56.3 (2024-10-18)
 --------------------
-* Fixed a bug in detecting HTML tags nested in wiki markup. (#140)
+* Fixed a bug in detecting HTML tags nested in wiki markup. (#140_)
 * Improved type hints.
 
 v0.56.2
 -------
-* Fixed a bug in ``external_links`` property where ``|`` was recognized as part of the link by mistake. (#139)
+* Fixed a bug in ``external_links`` property where ``|`` was recognized as part of the link by mistake. (#139_)
 
 v0.56.1
 -------
@@ -107,19 +107,19 @@ v0.56.0
 
 v0.55.14
 --------
-* Fixed a bug in detecting the text of an external link. (#137)
+* Fixed a bug in detecting the text of an external link. (#137_)
 
 v0.55.13
 --------
-*  Fixed a bug in ``Section.level`` resulting in malformed section titles when multiple levels are added (#135)
+*  Fixed a bug in ``Section.level`` resulting in malformed section titles when multiple levels are added (#135_)
 
 v0.55.12
 --------
-* Performance improvements in extracting bold and italic nodes. (#133)
+* Performance improvements in extracting bold and italic nodes. (#133_)
 
 v0.55.11
 --------
-* Performance improvements in ``__setitem__``/``__delitem__`` and ``pformat``/``plain_text`` methods. (#131)
+* Performance improvements in ``__setitem__``/``__delitem__`` and ``pformat``/``plain_text`` methods. (#131_)
 
 v0.55.10
 --------
@@ -127,20 +127,20 @@ v0.55.10
 
 v0.55.9
 -------
-- Fixed a bug in ``plain_text`` not detecting images with multiple dots correctly. (#129)
+- Fixed a bug in ``plain_text`` not detecting images with multiple dots correctly. (#129_)
 
 v0.55.8
 -------
-- Fixed: Equal signs in extension tag attributes are no longer confused with name-value separator in arguments. (#128)
+- Fixed: Equal signs in extension tag attributes are no longer confused with name-value separator in arguments. (#128_)
 
 v0.55.7
 -------
-- Fixed a bug in ``plain_text``. (#126)
-- Fixed another bug in parsing tables that end without a ``|}`` mark. (#125)
+- Fixed a bug in ``plain_text``. (#126_)
+- Fixed another bug in parsing tables that end without a ``|}`` mark. (#125_)
 
 v0.55.6
 -------
-- Fixed bug in parsing tables that end without a ``|}`` mark. (#124)
+- Fixed bug in parsing tables that end without a ``|}`` mark. (#124_)
 
 v0.55.5
 -------
@@ -152,7 +152,7 @@ v0.55.4
 
 v0.55.3
 -------
-- Fixed and improved handling of tables and images in ``plain_text`` (#122)
+- Fixed and improved handling of tables and images in ``plain_text`` (#122_)
 
 v0.55.0
 -------
@@ -162,11 +162,11 @@ v0.55.0
 v0.54.1
 -------
 - Fixed some bugs in ``plain_text`` method. (#119, #120)
-- Fixed bug in ``get_tags``. (#121)
+- Fixed bug in ``get_tags``. (#121_)
 
 v0.54.0
 -------
-- Fixed a bug in ``WikiText.external_links`` not detecting external links inserted via overwriting a template string. (#74)
+- Fixed a bug in ``WikiText.external_links`` not detecting external links inserted via overwriting a template string. (#74_)
 - The following already deprecated functions/parameters are removed:
 
   - Setting ``Parameter.default`` to ``None`` is not possible anymore. Use ``del Parameter.default`` instead.
@@ -176,7 +176,7 @@ v0.54.0
 
 v0.53.0
 -------
-- Fixed a bug in ``plain_text()``/``remove_markup``, not being able to handle table with row/colspan. (#116)
+- Fixed a bug in ``plain_text()``/``remove_markup``, not being able to handle table with row/colspan. (#116_)
 - ``plain_text()`` will now include table captions.
 
 v0.52.1
@@ -186,11 +186,11 @@ v0.52.1
 v0.52.0
 -------
 - BREAKING CHANGE: dropping Python 3.6 support.
-- Fixed error in getting ``plain_text()`` of emptied-out wikitext (#113)
+- Fixed error in getting ``plain_text()`` of emptied-out wikitext (#113_)
 - Deprecated: Calling ``Template.set_arg()`` without specifying a value  for ``preserve_spacing`` parameter is deprecated.
-  This is a temporary warning in preparation for changing the default value of this parameter from ``True`` to ``False``. (#111)
+  This is a temporary warning in preparation for changing the default value of this parameter from ``True`` to ``False``. (#111_)
 - Fixed the ``stacklevel`` of warnings.
-- New feature: ``plain_text()`` replaces wiki-tables with a TSV string. (#115)
+- New feature: ``plain_text()`` replaces wiki-tables with a TSV string. (#115_)
 
 v0.51.2
 -------
@@ -198,11 +198,11 @@ v0.51.2
 
 v0.51.1
 -------
-- Fixed a bug in ``WikiText.external_links`` causing external links within extension tags (e.g. ref tag) not to be detected when tag is inside a template/parser function/parameter. (#110)
+- Fixed a bug in ``WikiText.external_links`` causing external links within extension tags (e.g. ref tag) not to be detected when tag is inside a template/parser function/parameter. (#110_)
 
 v0.51.0
 -------
-- ``WikiText.get_lists`` now correctly detects lists with a missing level (#70)
+- ``WikiText.get_lists`` now correctly detects lists with a missing level (#70_)
 - ``WikiList.sublists`` are now returned in sorted order.
 
 v0.50.2
@@ -216,16 +216,16 @@ v0.50.0
 
 v0.49.4
 -------
-- Fixed: Handle empty tables instead of raising IndexError. (#107)
+- Fixed: Handle empty tables instead of raising IndexError. (#107_)
 
 v0.49.3
 -------
-- Fixed an issue in handling of / in tags. (#108)
-- Fixed a false-positive detection of invalid external links. (#109)
+- Fixed an issue in handling of / in tags. (#108_)
+- Fixed a false-positive detection of invalid external links. (#109_)
 
 v0.49.2
 -------
-- Fixed an issue in ``Template.normal_name()`` causing IndexError on empty/invalid template names, e.g. ``{{Template:}}``. (#105)
+- Fixed an issue in ``Template.normal_name()`` causing IndexError on empty/invalid template names, e.g. ``{{Template:}}``. (#105_)
 
 v0.49.1
 -------
@@ -233,41 +233,41 @@ v0.49.1
 
 v0.49.0
 -------
-- Feature: ``replace_templates`` and ``replace_parser_functions`` parameters of ``plain_text``/``remove_markup`` now accept a function mapping ``Template`` or ``ParserFuction`` objects to desired replacement string. (#103)
+- Feature: ``replace_templates`` and ``replace_parser_functions`` parameters of ``plain_text``/``remove_markup`` now accept a function mapping ``Template`` or ``ParserFuction`` objects to desired replacement string. (#103_)
 
 v0.48.3
 -------
-- Fixed a bug in ``Tag.parsed_contents`` method. (#102)
+- Fixed a bug in ``Tag.parsed_contents`` method. (#102_)
 
 v0.48.2
 -------
-- Fixed a bug in ``plain_text`` method. (#101)
+- Fixed a bug in ``plain_text`` method. (#101_)
 
 v0.48.1
 -------
-- Fixed a bug in ``pformat`` and ``plain_text`` methods. (#100)
+- Fixed a bug in ``pformat`` and ``plain_text`` methods. (#100_)
 
 v0.48.0
 -------
 - BREAKING: dropped support for Python 3.5
-- Fixed: bug in handling of external links with uppercase scheme. (#99)
+- Fixed: bug in handling of external links with uppercase scheme. (#99_)
 
 v0.47.9
 -------
-- Fix missing tables rows after comments (#98)
+- Fix missing tables rows after comments (#98_)
 
 v0.47.8
 -------
 - Fixed: Templates titles cannot include wikilinks
-- Fixed: Detection of tags withing WikiLinks (#96)
+- Fixed: Detection of tags withing WikiLinks (#96_)
 
 v0.47.7
 -------
-- Fixed a bug in ``Template.set_arg`` causing duplicate values. (#97)
+- Fixed a bug in ``Template.set_arg`` causing duplicate values. (#97_)
 
 v0.47.6
 -------
-- Fixed problem in detecting extension tags with uppercase letters in their names (#95)
+- Fixed problem in detecting extension tags with uppercase letters in their names (#95_)
 
 v0.47.5
 -------
@@ -275,7 +275,7 @@ v0.47.5
 
 v0.47.4
 -------
-- Fixed handling of external links within definition lists. (#91)
+- Fixed handling of external links within definition lists. (#91_)
 
 v0.47.3
 -------
@@ -287,20 +287,20 @@ v0.47.2
 
 v0.47.1
 -------
-- Fixed the order of items in ``WikiList.fullitems``. (#72)
+- Fixed the order of items in ``WikiList.fullitems``. (#72_)
 - Fixed and improved a few edge cases in ``Table.caption``. (pr #81)
 - Fixed handling of external links within definition lists. (pr #83)
-- Fixed a bug in parsing extension tags. (#90)
+- Fixed a bug in parsing extension tags. (#90_)
 
 v0.47.0
 -------
-- MW variables are now recognized recognized as parser functions, not templates. (#69)
-- Fixed a bug in mutation of root element when a child was mutated. (#66)
+- MW variables are now recognized recognized as parser functions, not templates. (#69_)
+- Fixed a bug in mutation of root element when a child was mutated. (#66_)
 - Fixed a bug that was causing templates like ``{{NAMESPACE|2}}`` to be detected as a parser function. It is a template if the first argument starts with a ``:``.
 - Fixed bugs in detecting attributes of table cells. (#71, #73)
-- Fixed a bug in detecting header cells in tables. (#77)
-- Fixed a bug in ``get_tags`` where extension tags without attributes were not returned. (#84)
-- Fixed a bug in ``get_tables`` method where tables within tag extensions were not recognized (#85)
+- Fixed a bug in detecting header cells in tables. (#77_)
+- Fixed a bug in ``get_tags`` where extension tags without attributes were not returned. (#84_)
+- Fixed a bug in ``get_tables`` method where tables within tag extensions were not recognized (#85_)
 
 v0.46.0
 -------
@@ -308,8 +308,8 @@ v0.46.0
 
 v0.45.3
 -------
-- Fix a bug in detecting external links within extension tags. (#65)
-- Fix a few bugs ``plain_text``/``remove_markup``. (#65)
+- Fix a bug in detecting external links within extension tags. (#65_)
+- Fix a few bugs ``plain_text``/``remove_markup``. (#65_)
 
 v0.45.2
 -------
@@ -318,22 +318,22 @@ v0.45.2
 
 v0.45.1
 -------
-- Fixed a catastrophic backtracking issue in parsing nested extension tags. (#60)
-- Fixed a bug in ``Bold.text`` and ``Italic.text``, failing to parse objects containing ``\n``. (#61)
+- Fixed a catastrophic backtracking issue in parsing nested extension tags. (#60_)
+- Fixed a bug in ``Bold.text`` and ``Italic.text``, failing to parse objects containing ``\n``. (#61_)
 
 v0.45.0
 -------
-- Fixed a bug in parsing tags containing the ``<`` character. (#58)
+- Fixed a bug in parsing tags containing the ``<`` character. (#58_)
 - Updated the list of known extension tags.
 - Improved detection of nested tag extensions, e.g. a ``<ref>`` tag within ``<references>``.
 
 v0.44.1
 -------
-- Fixed a bug in ``get_bolds_and_italics`` causing it to return duplicate items in some situations. This was also causing an error in ``plain_text`` method. (#57)
+- Fixed a bug in ``get_bolds_and_italics`` causing it to return duplicate items in some situations. This was also causing an error in ``plain_text`` method. (#57_)
 
 v0.44.0
 -------
-- Fixed bug in matching header cells in ``Table.cells``. (#53)
+- Fixed bug in matching header cells in ``Table.cells``. (#53_)
 - Add ``Cell.is_header`` property.
 
 v0.43.2
@@ -352,11 +352,11 @@ v0.43.0
 
 v0.42.3
 -------
-- Fix a bug in handling of comments in template names. (#54)
+- Fix a bug in handling of comments in template names. (#54_)
 
 v0.42.2
 -------
-- Improve the handling of weird ``colspan`` and ``rowspan`` values in tables. (#53)
+- Improve the handling of weird ``colspan`` and ``rowspan`` values in tables. (#53_)
 
 v0.42.1
 -------
@@ -368,7 +368,7 @@ v0.42.0
     Remove ``replace_bolds``/``replace_italics`` params from ``remove_markup``/``plain_text`` methods.
     Users can use the new ``replace_bolds_and_italics`` parameter. Removing only bolds or only italics is no longer possible.
 - Add ``get_bolds_and_italics`` as a new method.
-- Fixed bugs and rewrote the algorithm for finding ``Bold`` and ``Italic`` objects. (#51)
+- Fixed bugs and rewrote the algorithm for finding ``Bold`` and ``Italic`` objects. (#51_)
 
 v0.41.0
 -------
@@ -380,7 +380,7 @@ v0.38.2
 
 v0.38.1
 -------
-- Fix a bug in detection of external links in parsable tag extensions. (#50)
+- Fix a bug in detection of external links in parsable tag extensions. (#50_)
 
 v0.38.0
 -------
@@ -392,26 +392,26 @@ v0.37.13
 
 v0.37.12
 --------
-- Improve handling of extension tags inside external links. (#49)
-- Ignore invalid attributes that do not start with space characters. (#48)
+- Improve handling of extension tags inside external links. (#49_)
+- Ignore invalid attributes that do not start with space characters. (#48_)
 
 v0.37.11
 --------
-- Improved how invalid attributes (in html tags, tables, etc.) are handled. (#47)
+- Improved how invalid attributes (in html tags, tables, etc.) are handled. (#47_)
 
 v0.37.10
 --------
-- Fixed a bug in handling ``<pre>`` tags. (#46)
+- Fixed a bug in handling ``<pre>`` tags. (#46_)
 
 v0.37.9
 -------
-- Fixed a bug in parsing tag attributes. (#44)
+- Fixed a bug in parsing tag attributes. (#44_)
 
 v0.37.8
 -------
 - Fixed handling of tags having different casings in start and end name, e.g. ``<s></S>``.
 - Fix handling of extension tags.
-- Fixed a bug in ``get_bolds``/``get_italics`` resulting in duplicate items in returned values. It also was causing a subtle issue in ``plain_text``/``remove_markup``, too. (#42)
+- Fixed a bug in ``get_bolds``/``get_italics`` resulting in duplicate items in returned values. It also was causing a subtle issue in ``plain_text``/``remove_markup``, too. (#42_)
 - Fixed detection of parameters containing single braces.
 
 v0.37.7
@@ -420,7 +420,7 @@ v0.37.7
 
 v0.37.6
 -------
-- Fixed a bug in ``plain_text``/``remove_markup`` causing unexpectedly empty objects. (#40)
+- Fixed a bug in ``plain_text``/``remove_markup`` causing unexpectedly empty objects. (#40_)
 
 v0.37.5
 -------
@@ -435,7 +435,7 @@ v0.37.5
 v0.37.4
 -------
 - Fixed a bug in Tag objects causing strange behaviour upon mutating a tag.
-- Fixed a bug in ``plain_text``/``remove_markup`` functions, causing some objects that are expected to be removed, remain in the result. (#39)
+- Fixed a bug in ``plain_text``/``remove_markup`` functions, causing some objects that are expected to be removed, remain in the result. (#39_)
 
 v0.37.3
 -------
@@ -447,7 +447,7 @@ v0.37.2
 
 v0.37.1
 -------
-- Fix a catastrophic backtracking issue for wikitexts containing html tags. (#37)
+- Fix a catastrophic backtracking issue for wikitexts containing html tags. (#37_)
 
 v0.37.0
 -------
@@ -476,26 +476,26 @@ v0.34.0
 
 v0.33.0
 -------
-- Add a deleter for ``Section.title`` property. (#32)
+- Add a deleter for ``Section.title`` property. (#32_)
 
 v0.32.0
 -------
-- Fixed a bug in ``WikiText.get_lists()`` which was causing it to sometimes return items in an unordered fashion. (#31)
+- Fixed a bug in ``WikiText.get_lists()`` which was causing it to sometimes return items in an unordered fashion. (#31_)
 
 v0.31.0
 -------
 - Rename ``WikiText.lists()`` method to ``WikiText.get_lists()`` and deprecate the old name.
-- Add ``get_sections()`` method with ``include_subsections`` parameter which allows getting section without including subsections. (#23)
+- Add ``get_sections()`` method with ``include_subsections`` parameter which allows getting section without including subsections. (#23_)
 
 v0.30.0
 -------
-- Fixed a bug in parsing wikilinks contianing ``[.*]`` (#29)
+- Fixed a bug in parsing wikilinks contianing ``[.*]`` (#29_)
 - Fixed: wikilinks are not allowed to be preceded by ``[`` anymore.
 - Rename ``WikiText.tags()`` method to ``WikiText.get_tags()`` and deprecate the old name.
 
 v0.29.2
 -------
-- Fix a bug in detecting the end-tag of two consecutive same-name tags. (#27)
+- Fix a bug in detecting the end-tag of two consecutive same-name tags. (#27_)
 
 v0.29.1
 -------
@@ -503,14 +503,14 @@ v0.29.1
 
 v0.29.0
 -------
-- Fix a regression in parsing some corner cases of nested templates. (#26)
+- Fix a regression in parsing some corner cases of nested templates. (#26_)
 - The previously deprecated ``WikiText.__getitem__`` now raises NotImplementedError.
 - WikiText.__call__: Remove the deprecated support for start is None.
 - Optimize a little and use more robust algorithms.
 
 v0.28.1
 -------
-- Implemented a workaround for a catastrophic backtracking condition when parsing tables. (#22)
+- Implemented a workaround for a catastrophic backtracking condition when parsing tables. (#22_)
 
 v0.28.0
 -------
@@ -519,7 +519,7 @@ v0.28.0
 
 v0.27.0
 -------
-- Fix a bug in detecting nested tables. (#21)
+- Fix a bug in detecting nested tables. (#21_)
 - Fix a few bug in detecting tables and template arguments.
 - Changed the ``comments`` property of ``Comment`` objects to return an empty list.
 - Changed the ``external_links`` property of ``ExternalLink`` objects to return an empty list.
@@ -539,7 +539,7 @@ v0.25.1
 
 v0.25.0
 -------
-- Added fragment property to ``WikiLink`` class (#18)
+- Added fragment property to ``WikiLink`` class (#18_)
 - Added deleter method for ``WikiLink.text`` property.
 - Deprecated: Setting ``WikiLink.text`` to ``None``. Use ``del WikiLink.text`` instead.
 - Added deleter method for ``WikiLink.target`` property.
@@ -551,7 +551,7 @@ v0.25.0
 
 v0.24.4
 -------
-- Fixed a bug in ``Tag.parsed_contents``. (#19)
+- Fixed a bug in ``Tag.parsed_contents``. (#19_)
 
 v0.24.3
 -------
@@ -563,20 +563,20 @@ v0.24.2
 
 v0.24.1
 -------
-- Fixed a bug in detecting table header cells that start with +, -, or }. (#17)
+- Fixed a bug in detecting table header cells that start with +, -, or }. (#17_)
 
 v0.24.0
 -------
-- Define deleter method for ``WikiText.string`` property and add ``Template.del_arg`` method. (#14)
-- Improve the ``lists`` method of ``Template`` and ``ParserFunction`` classes. (#15)
-- Fixed a bug in detection of multiline arguments. (#13)
+- Define deleter method for ``WikiText.string`` property and add ``Template.del_arg`` method. (#14_)
+- Improve the ``lists`` method of ``Template`` and ``ParserFunction`` classes. (#15_)
+- Fixed a bug in detection of multiline arguments. (#13_)
 - Deprecated ``capital_links`` parameter of ``Template.normal_name``. Use
   ``capitalize`` instead (keyword-only argument).
 - Deprecated the ``code`` parameter of ``Template.normal_name`` as a positional argument deprecate. It's now a keyword-only argument.
 
 v0.23.0
 -------
-- Fixed a bug in ``Section`` objects that was causing them to return the properties of the whole page (#15).
+- Fixed a bug in ``Section`` objects that was causing them to return the properties of the whole page (#15_).
 - Removed the deprecated attribute access methods.
   The following deprecated methods accessible on ``Table`` and ``Tag`` objects, have been removed: ``.has``, ``.get``, ``.set`` .
   Use ``.has_attr``, ``.get_attr``, ``.set_attr`` instead.
@@ -641,3 +641,90 @@ v0.18.0
 - Fixed: A minor bug in Template.set_arg
 - Changed: ExternalLink.text: Return None if the link is not within brackets
 - Fixed: Handling of comments and templates in external links
+
+
+.. _13: https://github.com/5j9/wikitextparser/issues/13
+.. _14: https://github.com/5j9/wikitextparser/issues/14
+.. _15: https://github.com/5j9/wikitextparser/issues/15
+.. _17: https://github.com/5j9/wikitextparser/issues/17
+.. _18: https://github.com/5j9/wikitextparser/issues/18
+.. _19: https://github.com/5j9/wikitextparser/issues/19
+.. _21: https://github.com/5j9/wikitextparser/issues/21
+.. _22: https://github.com/5j9/wikitextparser/issues/22
+.. _23: https://github.com/5j9/wikitextparser/issues/23
+.. _26: https://github.com/5j9/wikitextparser/issues/26
+.. _27: https://github.com/5j9/wikitextparser/issues/27
+.. _29: https://github.com/5j9/wikitextparser/issues/29
+.. _31: https://github.com/5j9/wikitextparser/issues/31
+.. _32: https://github.com/5j9/wikitextparser/issues/32
+.. _37: https://github.com/5j9/wikitextparser/issues/37
+.. _39: https://github.com/5j9/wikitextparser/issues/39
+.. _40: https://github.com/5j9/wikitextparser/issues/40
+.. _42: https://github.com/5j9/wikitextparser/issues/42
+.. _44: https://github.com/5j9/wikitextparser/issues/44
+.. _46: https://github.com/5j9/wikitextparser/issues/46
+.. _47: https://github.com/5j9/wikitextparser/issues/47
+.. _48: https://github.com/5j9/wikitextparser/issues/48
+.. _49: https://github.com/5j9/wikitextparser/issues/49
+.. _50: https://github.com/5j9/wikitextparser/issues/50
+.. _51: https://github.com/5j9/wikitextparser/issues/51
+.. _53: https://github.com/5j9/wikitextparser/issues/53
+.. _54: https://github.com/5j9/wikitextparser/issues/54
+.. _57: https://github.com/5j9/wikitextparser/issues/57
+.. _58: https://github.com/5j9/wikitextparser/issues/58
+.. _60: https://github.com/5j9/wikitextparser/issues/60
+.. _61: https://github.com/5j9/wikitextparser/issues/61
+.. _65: https://github.com/5j9/wikitextparser/issues/65
+.. _66: https://github.com/5j9/wikitextparser/issues/66
+.. _69: https://github.com/5j9/wikitextparser/issues/69
+.. _70: https://github.com/5j9/wikitextparser/issues/70
+.. _72: https://github.com/5j9/wikitextparser/issues/72
+.. _74: https://github.com/5j9/wikitextparser/issues/74
+.. _77: https://github.com/5j9/wikitextparser/issues/77
+.. _84: https://github.com/5j9/wikitextparser/issues/84
+.. _85: https://github.com/5j9/wikitextparser/issues/85
+.. _90: https://github.com/5j9/wikitextparser/issues/90
+.. _91: https://github.com/5j9/wikitextparser/issues/91
+.. _95: https://github.com/5j9/wikitextparser/issues/95
+.. _96: https://github.com/5j9/wikitextparser/issues/96
+.. _97: https://github.com/5j9/wikitextparser/issues/97
+.. _98: https://github.com/5j9/wikitextparser/issues/98
+.. _99: https://github.com/5j9/wikitextparser/issues/99
+.. _100: https://github.com/5j9/wikitextparser/issues/100
+.. _101: https://github.com/5j9/wikitextparser/issues/101
+.. _102: https://github.com/5j9/wikitextparser/issues/102
+.. _103: https://github.com/5j9/wikitextparser/issues/103
+.. _105: https://github.com/5j9/wikitextparser/issues/105
+.. _107: https://github.com/5j9/wikitextparser/issues/107
+.. _108: https://github.com/5j9/wikitextparser/issues/108
+.. _109: https://github.com/5j9/wikitextparser/issues/109
+.. _110: https://github.com/5j9/wikitextparser/issues/110
+.. _111: https://github.com/5j9/wikitextparser/issues/111
+.. _113: https://github.com/5j9/wikitextparser/issues/113
+.. _115: https://github.com/5j9/wikitextparser/issues/115
+.. _116: https://github.com/5j9/wikitextparser/issues/116
+.. _121: https://github.com/5j9/wikitextparser/issues/121
+.. _122: https://github.com/5j9/wikitextparser/issues/122
+.. _124: https://github.com/5j9/wikitextparser/issues/124
+.. _125: https://github.com/5j9/wikitextparser/issues/125
+.. _126: https://github.com/5j9/wikitextparser/issues/126
+.. _128: https://github.com/5j9/wikitextparser/issues/128
+.. _129: https://github.com/5j9/wikitextparser/issues/129
+.. _131: https://github.com/5j9/wikitextparser/issues/131
+.. _133: https://github.com/5j9/wikitextparser/issues/133
+.. _135: https://github.com/5j9/wikitextparser/issues/135
+.. _137: https://github.com/5j9/wikitextparser/issues/137
+.. _139: https://github.com/5j9/wikitextparser/issues/139
+.. _140: https://github.com/5j9/wikitextparser/issues/140
+.. _141: https://github.com/5j9/wikitextparser/issues/141
+.. _144: https://github.com/5j9/wikitextparser/issues/144
+.. _145: https://github.com/5j9/wikitextparser/issues/145
+.. _146: https://github.com/5j9/wikitextparser/issues/146
+.. _147: https://github.com/5j9/wikitextparser/issues/147
+.. _149: https://github.com/5j9/wikitextparser/issues/149
+.. _151: https://github.com/5j9/wikitextparser/issues/151
+.. _152: https://github.com/5j9/wikitextparser/issues/152
+.. _156: https://github.com/5j9/wikitextparser/issues/156
+.. _162: https://github.com/5j9/wikitextparser/issues/162
+.. _168: https://github.com/5j9/wikitextparser/issues/168
+.. _171: https://github.com/5j9/wikitextparser/issues/171
