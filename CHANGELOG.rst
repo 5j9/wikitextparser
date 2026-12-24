@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.3 (2026-12-24)
 -------------------
 * Fixed the ``Section.level`` setter leaving extra ``=`` signs and removing text
