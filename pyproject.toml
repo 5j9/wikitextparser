@@ -86,6 +86,8 @@ infer-with-first-use = false
 min-severity = "info"
 [tool.pyrefly.errors]
 incompatible-comparison = "warn"
+unused-type-ignore = "warn"
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",

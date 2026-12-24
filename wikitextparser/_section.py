@@ -27,12 +27,14 @@ class Section(SubWikiText):
         ) = None, None
 
     @property
-    def _header_match(self) -> Match[bytes] | None:
+    def _header_match(self) -> Match[bytes]:
         cached_match, cached_shadow = self._header_match_cache
         shadow = self._shadow
         if cached_shadow == shadow:
+            # pyrefly: ignore[bad-return]
             return cached_match
-        m = HEADER_MATCH(shadow)
+        # pyrefly: ignore[bad-assignment]
+        m: Match[bytes] = HEADER_MATCH(shadow)
         # pyrefly: ignore[bad-assignment]
         self._header_match_cache = m, shadow
         return m
@@ -52,7 +54,7 @@ class Section(SubWikiText):
 
     @level.setter
     def level(self, value: int) -> None:
-        m: Match[bytes] = self._header_match  # type: ignore
+        m = self._header_match
         level_diff = len(m[1]) - value
         if level_diff == 0:
             return
