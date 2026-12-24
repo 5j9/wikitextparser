@@ -99,6 +99,8 @@ def test_contents() -> None:
     t.contents = 'n'
     assert t.string == '<t>n</t>'
 
+
+def test_contents_self_closing() -> None:
     t = Tag('<t/>')
     assert t.contents == ''
     t.contents = 'n'
