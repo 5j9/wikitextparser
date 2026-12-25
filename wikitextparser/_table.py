@@ -44,7 +44,7 @@ CAPTION_MATCH = rc(
     DOTALL | VERBOSE,
 ).match
 T = TypeVar('T')
-FIND_ROWS = rc(rb'\|-(.*)').finditer
+FIND_ROWS = rc(rb'\R[\t \0]*+\|-(.*)').finditer
 
 
 HEAD_DIGITS = rc(rb'\s*+\d+').match

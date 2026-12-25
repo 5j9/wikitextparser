@@ -1,6 +1,7 @@
 Unreleased
 ----------
-* 
+* Fixed ``Table.row_attrs`` treating a cell like ``||-5`` as a row. Setting the
+  property removed the cell's text.
 
 v4.0.3 (2026-12-24)
 -------------------

@@ -698,6 +698,28 @@ def test_row_attrs_setter() -> None:
     )
 
 
+def test_row_attrs_with_cells_starting_with_minus() -> None:
+    table = Table(
+        '{| class="wikitable"\n'
+        '|- class="a"\n'
+        '| Oslo ||-5||-7\n'
+        ' |- class="b"\n'
+        '| Rome || 9 ||-1\n'
+        '|}'
+    )
+    assert table.data() == [['Oslo', '-5', '-7'], ['Rome', '9', '-1']]
+    assert table.row_attrs == [{'class': 'a'}, {'class': 'b'}]
+    table.row_attrs = [{'class': 'c'}, {'class': 'd'}]
+    assert table.string == (
+        '{| class="wikitable"\n'
+        '|- class="c"\n'
+        '| Oslo ||-5||-7\n'
+        ' |- class="d"\n'
+        '| Rome || 9 ||-1\n'
+        '|}'
+    )
+
+
 def test_cells_may_be_none() -> None:
     t = Table('{|\n|-\n| 1 || 2 \n|-\n| 3\n|}')
     assert t.cells()[1][1] is None
