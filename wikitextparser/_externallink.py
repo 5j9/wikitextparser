@@ -54,6 +54,8 @@ class ExternalLink(SubWikiText):
         if string[0] == '[':
             text = self.text
             if text:
+                if string[-len(text) - 2] != ' ':
+                    newtext = ' ' + newtext
                 self[-len(text) - 1 : -1] = newtext
                 return
             self.insert(-1, ' ' + newtext)

@@ -96,3 +96,11 @@ def test_ending_with_less_than_sign() -> None:
 
 def test_external_link_case() -> None:  # 99
     assert ExternalLink('[Https://a b]').text == 'b'
+
+
+def test_external_link_text_setter_without_separator() -> None:
+    el = ExternalLink('[http://example.com<b>x</b>]')
+    assert el.text == '<b>x</b>'
+    el.text = 'T'
+    assert el.string == '[http://example.com T]'
+    assert el.text == 'T'

@@ -4,7 +4,9 @@ Unreleased
   property removed the cell's text.
 * Fixed ``del ExternalLink.text`` removing the last character of the URL when
   there is no space between the URL and the text.
-
+* Fix ``ExternalLink.text`` setter not inserting a space when replacing
+  text in a link without an existing separator.
+  
 v4.0.3 (2026-12-24)
 -------------------
 * Fixed the ``Section.level`` setter leaving extra ``=`` signs and removing text
