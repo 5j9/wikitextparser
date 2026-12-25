@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.4 (2026-12-25)
 -------------------
 * Fixed ``Table.row_attrs`` treating a cell like ``||-5`` as a row. Setting the
