@@ -66,6 +66,13 @@ def test_text_delter() -> None:
     del el.text
     assert 'ftp://mediawiki.org' == el.string
 
+    # no space between the URL and the text
+    el = ExternalLink('[http://example.com<b>x</b>]')
+    assert el.text == '<b>x</b>'
+    del el.text
+    assert '[http://example.com]' == el.string
+    assert el.url == 'http://example.com'
+
 
 def test_url_setter() -> None:
     el = ExternalLink('[ftp://mediawiki.org mw]')

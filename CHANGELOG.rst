@@ -2,6 +2,8 @@ Unreleased
 ----------
 * Fixed ``Table.row_attrs`` treating a cell like ``||-5`` as a row. Setting the
   property removed the cell's text.
+* Fixed ``del ExternalLink.text`` removing the last character of the URL when
+  there is no space between the URL and the text.
 
 v4.0.3 (2026-12-24)
 -------------------

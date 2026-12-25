@@ -68,7 +68,11 @@ class ExternalLink(SubWikiText):
             return
         text = self.text
         if text:
-            del self[-len(text) - 2 : -1]
+            start = -len(text) - 1
+            # the space between the URL and the text is optional
+            if string[start - 1] == ' ':
+                start -= 1
+            del self[start:-1]
 
     @property
     def in_brackets(self) -> bool:
