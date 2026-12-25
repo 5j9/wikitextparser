@@ -96,9 +96,16 @@ TABLE_FINDITER = rc(
     rb"""
     # Table-start
     # Always starts on a new line with optional leading spaces or indentation.
-    # Inclusion control tags are removed by the preprocessor, so they may also
-    # precede the table on its line.
-    (?<=(?:\R|\A)(?:[ :\0]|(?i:</?(?:noinclude|includeonly|onlyinclude)\ */?>))*)
+    (?<=
+        (?>\R|\A)
+        (?>
+            [ :\0]++
+            |<(?>
+                # Unclosed inclusion-control tags aren't represented in _extension_tags.
+                (?i:noinclude|includeonly|onlyinclude)
+            )\b[^>]*?>
+        )*+
+    )
     {\| # Table contents
     (?:
         # Any character, as long as it is not indicating another table-start
@@ -1401,9 +1408,10 @@ class WikiText:
         span_tuple_to_span_get = {(s.start, s.end): s for s in spans}.get
         return_spans = []
         return_spans_append = return_spans.append
-        shadow_copy_copy = shadow_copy[:]
 
-        def extract_tables_from_shadow() -> None:
+        def extract_tables_from_shadow(
+            ss: int, shadow_copy: bytearray, shadow_copy_copy: bytearray
+        ) -> None:
             m = True
             while m:
                 m = False
@@ -1420,15 +1428,19 @@ class WikiText:
                         return_spans_append(old_span)
                     shadow_copy[ms:me] = b'_' * (me - ms)
 
-        extract_tables_from_shadow()
-
         for tag in self._extension_tags:
-            if tag.name in _parsable_tag_extensions:
-                shadow_copy = tag._shadow[:]
-                shadow_copy_copy = shadow_copy[:]
-                # noinspection PyProtectedMember
-                ss = tag._span_data.start
-                extract_tables_from_shadow()
+            name = tag.name.lower()
+            if name in _parsable_tag_extensions:
+                tag_shadow = tag._shadow[:]
+                extract_tables_from_shadow(
+                    tag._span_data.start, tag_shadow, tag_shadow[:]
+                )
+            if name in {'includeonly', 'onlyinclude', 'noinclude'}:
+                s, e = tag.span
+                if not tag.contents:
+                    shadow_copy[s:e] = b'\0' * (e - s)
+
+        extract_tables_from_shadow(ss, shadow_copy, shadow_copy[:])
 
         return_spans.sort()
         spans.sort()

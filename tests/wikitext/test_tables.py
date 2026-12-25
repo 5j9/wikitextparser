@@ -255,3 +255,39 @@ def test_table_with_no_end_mark_with_carriage_return() -> None:
     assert parse('{| class=wikitable\r! a !! b\r|-\r').tables[0].data() == [
         ['a', 'b']
     ]
+
+
+TABLE = '{| class="wikitable"\n|-\n!0 !! 1\n|}'
+
+
+@mark.parametrize(
+    'prefix',
+    (
+        '<noinclude></noinclude>',
+        'a\n<noinclude>x</noinclude>\n <includeonly></includeonly>',
+        '<OnlyInclude >',
+        '<OnlyInclude foo="bar">',
+    ),
+)
+def test_table_after_inclusion_control_tags(prefix: str) -> None:
+    # https://github.com/5j9/wikitextparser/issues/170
+    assert [t.string for t in parse(prefix + TABLE).get_tables()] == [TABLE]
+
+
+@mark.parametrize(
+    'prefix',
+    (
+        '<span></span>',
+        '<noinclude>x</noinclude>',
+        'x<noinclude/>',
+        '<includeonlynot>',
+    ),
+)
+def test_no_table_after_other_tags_or_text(prefix: str) -> None:
+    assert parse(prefix + TABLE).get_tables() == []
+
+
+@mark.parametrize('tag', ('noinclude', 'includeonly', 'onlyinclude'))
+def test_no_table_after_multiline_inclusion_tag(tag: str) -> None:
+    text = f'x<{tag}>\nx\n</{tag}>{TABLE}'
+    assert not parse(text).tables
