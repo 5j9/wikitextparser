@@ -15,7 +15,7 @@ NEWLINE_CELL_MATCH = rc(
     rb"""
     # only for matching, not search
     # \0 stands for a comment, which may precede the separator on its line
-    \s*+[\t\ \0]*+
+    [\s\0]*+
     (?P<sep>\|(?![+}-])|!)
     (?>
         # catch the matching pipe (attrs limiter)
@@ -51,7 +51,7 @@ NEWLINE_CELL_MATCH = rc(
         (?P=sep){2}|
         \|!!|
         # start of the next newline-cell
-        \R\s*+[\t\ \0]*+[!|]|
+        \R[\s\0]*+[!|]|
         # end of cell-string
         \Z
     )
@@ -99,7 +99,7 @@ INLINE_HAEDER_CELL_MATCH = rc(
     (?P<data>.*?)
     (?=
         # start of the next newline-cell
-        \R\s*+[\t\ \0]*+[!|]|
+        \R[\s\0]*+[!|]|
         # start of the next inline-cell
         \|\||
         !!|
@@ -135,7 +135,7 @@ INLINE_NONHAEDER_CELL_MATCH = rc(
         [^|]*?
         (?=
             \|\|| # start of the next inline-cell
-            \R\s*+[\t\ \0]*+[!|]| # start of the next newline-cell
+            \R[\s\0]*+[!|]| # start of the next newline-cell
             \Z # end of cell-string
         )
     )
