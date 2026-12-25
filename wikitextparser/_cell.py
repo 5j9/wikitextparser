@@ -14,7 +14,8 @@ from ._wikitext import rc
 NEWLINE_CELL_MATCH = rc(
     rb"""
     # only for matching, not search
-    \s*+
+    # \0 stands for a comment, which may precede the separator on its line
+    \s*+[\t\ \0]*+
     (?P<sep>\|(?![+}-])|!)
     (?>
         # catch the matching pipe (attrs limiter)
@@ -50,7 +51,7 @@ NEWLINE_CELL_MATCH = rc(
         (?P=sep){2}|
         \|!!|
         # start of the next newline-cell
-        \R\s*+[!|]|
+        \R\s*+[\t\ \0]*+[!|]|
         # end of cell-string
         \Z
     )
@@ -98,7 +99,7 @@ INLINE_HAEDER_CELL_MATCH = rc(
     (?P<data>.*?)
     (?=
         # start of the next newline-cell
-        \R\s*+[!|]|
+        \R\s*+[\t\ \0]*+[!|]|
         # start of the next inline-cell
         \|\||
         !!|
@@ -134,7 +135,7 @@ INLINE_NONHAEDER_CELL_MATCH = rc(
         [^|]*?
         (?=
             \|\|| # start of the next inline-cell
-            \R\s*+[!|]| # start of the next newline-cell
+            \R\s*+[\t\ \0]*+[!|]| # start of the next newline-cell
             \Z # end of cell-string
         )
     )
@@ -248,6 +249,8 @@ class Cell(SubWikiTextWithAttrs):
         # this method. Also ATTRS_MATCH does not have any 'start' group.
         cell_match = self._match
         shadow = cell_match.string
+        # The match may be over the shadow of the table, not of this cell.
+        offset = cell_match.start()
         attrs_start, attrs_end = cell_match.span('attrs')
         if attrs_start != -1:
             encoded_attr_name = attr_name.encode()
@@ -257,18 +260,19 @@ class Cell(SubWikiTextWithAttrs):
                 if n == encoded_attr_name:
                     vs, ve = attrs_m.spans('attr_value')[-i - 1]
                     q = 1 if attrs_m.string[ve] in b'"\'' else 0
-                    self[vs - q : ve + q] = f'"{attr_value}"'
+                    self[vs - q - offset : ve + q - offset] = f'"{attr_value}"'
                     return
             # We have some attributes, but none of them is attr_name
             attr_end = cell_match.end('attrs')
             fmt = '{}="{}" ' if shadow[attr_end - 1] == 32 else ' {}="{}"'
-            self.insert(attr_end, fmt.format(attr_name, attr_value))
+            self.insert(attr_end - offset, fmt.format(attr_name, attr_value))
             return
         # There is no attributes span in this cell. Create one.
         fmt = ' {}="{}" |' if attr_value else ' {} |'
-        if shadow[0] in b'\n\r':
+        if shadow[offset] in b'\n\r':
             self.insert(
-                cell_match.start('sep') + 1, fmt.format(attr_name, attr_value)
+                cell_match.start('sep') - offset + 1,
+                fmt.format(attr_name, attr_value),
             )
             return
         # An inline cell

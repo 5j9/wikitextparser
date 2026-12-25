@@ -6,6 +6,10 @@ Unreleased
   there is no space between the URL and the text.
 * Fix ``ExternalLink.text`` setter not inserting a space when replacing
   text in a link without an existing separator.
+* Fixed ``Table.data()`` and ``Table.cells()`` merging rows or losing cells when
+  an HTML comment comes right before ``|-``, ``|``, or ``!`` on its line.
+* Fixed ``Cell.set_attr()`` writing to the wrong position, sometimes over the
+  cell's text, for cells returned by ``Table.cells()``.
   
 v4.0.3 (2026-12-24)
 -------------------

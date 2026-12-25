@@ -607,6 +607,51 @@ def test_comment_line() -> None:  # 98
     ]
 
 
+@mark.parametrize('newline', ['\n', '\r\n', '\n\n'])
+@mark.parametrize('comment', ['<!--c-->', ' <!--|-\n|--> \t<!--d--> '])
+def test_comment_before_row_or_cell(newline: str, comment: str) -> None:
+    table = Table(
+        '{|\n|-\n! a !! b\n|- class="x"\n| 1 || 2\n|-\n| 3\n| 4\n|}'.replace(
+            '\n', newline + comment
+        )
+    )
+    assert table.data() == [['a', 'b'], ['1', '2'], ['3', '4']]
+    assert table.row_attrs == [{}, {'class': 'x'}, {}]
+
+
+def test_set_cell_after_comment() -> None:
+    table = Table('{|\n| 1\n<!--c-->| 2\n<!--d-->|-\n<!--e-->! 3\n|}')
+    c = table.cells(row=0, column=1)
+    assert c is not None
+    assert not c.is_header
+    c.value = ' 5'
+    c = table.cells(row=1, column=0)
+    assert c is not None
+    assert c.is_header
+    c.set_attr('id', 'n')
+    assert table.string == (
+        '{|\n| 1\n<!--c-->| 5\n<!--d-->|-\n<!--e-->! id="n" | 3\n|}'
+    )
+
+
+@mark.parametrize('sep', ['\n', '\r\n', '\n  ', '\n<!--c-->'])
+@mark.parametrize(
+    ('old', 'new'),
+    [
+        ('| 1', '| id="n" | 1'),
+        ('|| 1', '| id="n"| 1'),
+        ('| a="b" | 1', '| a="b" id="n" | 1'),
+        ('| id="o" | 1', '| id="n" | 1'),
+    ],
+)
+def test_set_attr_of_table_cell(sep: str, old: str, new: str) -> None:
+    table = Table(f'{{|{sep}| 0{sep}{old}{sep}|}}')
+    c = table.cells(row=0, column=1)
+    assert c is not None
+    c.set_attr('id', 'n')
+    assert table.string == f'{{|{sep}| 0{sep}{new}{sep}|}}'
+
+
 def test_partially_invalid_table() -> None:  # 107
     assert Table('{|\n}\n').data() == [[]]
 
