@@ -1,5 +1,5 @@
 # Scheme: [N!]N(.N)*[{a|b|rc}N][.postN][.devN]
-__version__ = '4.0.4.dev1'
+__version__ = '4.0.4'
 
 from . import _wikitext
 from ._argument import Argument  # noqa: F401

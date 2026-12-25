@@ -1,5 +1,5 @@
-Unreleased
-----------
+v4.0.4 (2026-12-25)
+-------------------
 * Fixed ``Table.row_attrs`` treating a cell like ``||-5`` as a row. Setting the
   property removed the cell's text.
 * Fixed ``del ExternalLink.text`` removing the last character of the URL when
@@ -15,7 +15,7 @@ v4.0.3 (2026-12-24)
 -------------------
 * Fixed the ``Section.level`` setter leaving extra ``=`` signs and removing text
   after the heading, for example when changing the level from 3 to 1.
-* Tables preceded on the same line by ``<noinclude>``, ``<includeonly>``, or ``<onlyinclude>`` tags are now detected. (#170)
+* Tables preceded on the same line by ``<noinclude>``, ``<includeonly>``, or ``<onlyinclude>`` tags are now detected. (`#170`_)
 
 v4.0.2 (2026-12-23)
 -------------------
@@ -747,3 +747,6 @@ v0.18.0
 .. _`#162`: https://github.com/5j9/wikitextparser/issues/162
 .. _`#168`: https://github.com/5j9/wikitextparser/issues/168
 .. _`#171`: https://github.com/5j9/wikitextparser/issues/171
+
+
+.. _`#170`: https://github.com/5j9/wikitextparser/issues/170
