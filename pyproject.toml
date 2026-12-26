@@ -24,7 +24,7 @@ dependencies = [
     "regex >= 2022.9.11",
     "wcwidth",
 ]
-version = "4.0.5"
+version = "4.0.6.dev1"
 
 [project.license]
 text = "GNU General Public License v3 (GPLv3)"

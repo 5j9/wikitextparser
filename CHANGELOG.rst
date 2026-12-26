@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.5 (2026-12-26)
 -------------------
 * Fixed the ``Table.caption`` setter removing the ``|`` after the caption
