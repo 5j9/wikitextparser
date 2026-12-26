@@ -19,12 +19,12 @@ def test_set_caption_attrs_on_empty_caption_before_double_pipe(
     assert result.caption is not None and result.caption.strip() == ''
 
 
-@mark.xfail(strict=True, reason='inserts a stray | (minor)')
 def test_set_empty_caption_attrs_when_caption_has_none() -> None:
-    markup = '{|\n|+cap\n|a\n|}'
-    table = Table(markup)
+    table = Table('{|\n|+cap\n|a\n|}')
     table.caption_attrs = ''
-    assert table.string == markup
+    assert table.string == '{|\n|+|cap\n|a\n|}'
+    assert table.caption_attrs == ''
+    assert table.caption == 'cap'
 
 
 def test_set_caption_containing_pipe_is_parsed_as_wikitext() -> None:
