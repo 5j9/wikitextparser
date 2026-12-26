@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.6 (2026-12-26)
 -------------------
 * Fixed ``WikiText.insert`` and ``Template.set_arg`` leaving the inserted
