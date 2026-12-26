@@ -4,6 +4,8 @@ Unreleased
   attributes, which turned the attributes into caption text.
 * Fixed the ``Table.caption_attrs`` setter doing nothing when the caption has no
   attributes.
+* Fixed the ``Table.caption`` getter and setter treating indented cells and rows
+  after the caption as part of it, which made the setter delete them.
 
 v4.0.4 (2026-12-25)
 -------------------
