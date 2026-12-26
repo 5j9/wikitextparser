@@ -88,6 +88,41 @@ def test_insert() -> None:
     assert w.string == 'zabcd'
 
 
+def test_insert_wikilink() -> None:
+    w = WikiText('a')
+    w.insert(1, ' [[b|c]]')
+    (link,) = w.wikilinks
+    assert link.title == 'b'
+    assert link.text == 'c'
+    assert w.plain_text() == 'a c'
+
+
+def test_insert_parameter() -> None:
+    w = WikiText('a')
+    w.insert(1, ' {{{b|c}}}')
+    (param,) = w.parameters
+    assert param.name == 'b'
+    assert param.default == 'c'
+
+
+def test_insert_extension_tag() -> None:
+    w = WikiText('a')
+    w.insert(1, ' <ref name="b">c</ref>')
+    (tag,) = w.get_tags('ref')
+    assert tag.contents == 'c'
+    assert tag.get_attr('name') == 'b'
+
+
+def test_set_arg_to_value_with_objects() -> None:
+    w = WikiText('{{a}}')
+    w.templates[0].set_arg('b', '[[c|d]] {{e|f}}')
+    assert w.string == '{{a|b=[[c|d]] {{e|f}}}}'
+    assert w.wikilinks[0].text == 'd'
+    e = w.templates[1]
+    assert e.name == 'e'
+    assert [a.value for a in e.arguments] == ['f']
+
+
 def test_overwriting_template_args() -> None:
     t = Template('{{t|a|b|c}}')
     c = t.arguments[-1]

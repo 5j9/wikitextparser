@@ -448,8 +448,8 @@ class WikiText:
                     SpanData(
                         index + span_data.start,
                         index + span_data.end,
-                        None,
-                        byte_array,
+                        span_data.match,
+                        span_data.byte_array,
                     ),
                 )
 
