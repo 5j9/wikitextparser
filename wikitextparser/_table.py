@@ -423,11 +423,14 @@ class Table(SubWikiTextWithAttrs):
             flb = FIRST_LINEBREAK(shadow)
             self.insert(flb.end(), '|+' + attrs + '|' + flb[0].decode())
         else:  # Caption and attrs or Caption but no attrs
-            end = m.end('attrs')
-            if end != -1:
-                self[m.end('preattrs') : end] = attrs
+            end = m.end
+            e = end('attrs')
+            if e != -1:
+                self[end('preattrs') : e] = attrs
             else:
-                self.insert(m.end('preattrs'), attrs + '|')
+                i = end('preattrs')
+                sep = '| ' if shadow[i : i + 1] == b'|' else '|'
+                self.insert(i, attrs + sep)
 
     @property
     def row_attrs(self) -> list[dict[str, str]]:
