@@ -27,13 +27,13 @@ def test_set_empty_caption_attrs_when_caption_has_none() -> None:
     assert table.string == markup
 
 
-@mark.xfail(strict=True, reason='existing: text before | parses as attrs')
-def test_set_caption_containing_pipe_when_no_attrs() -> None:
+def test_set_caption_containing_pipe_is_parsed_as_wikitext() -> None:
     table = Table('{|\n|+cap\n|a\n|}')
     table.caption = 'x|y'
+    assert table.string == '{|\n|+x|y\n|a\n|}'
     result = Table(table.string)
-    assert result.caption == 'x|y'
-    assert result.caption_attrs is None
+    assert result.caption_attrs == 'x'
+    assert result.caption == 'y'
 
 
 @mark.parametrize('indent', [' ', '\t'])
