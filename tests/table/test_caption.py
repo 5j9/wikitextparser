@@ -36,7 +36,6 @@ def test_set_caption_containing_pipe_when_no_attrs() -> None:
     assert result.caption_attrs is None
 
 
-@mark.xfail(strict=True, reason='existing: indented cell is read as caption')
 @mark.parametrize('indent', [' ', '\t'])
 def test_set_caption_keeps_indented_cell(indent: str) -> None:
     table = Table(f'{{|\n|+cap\n{indent}|a\n|}}')

@@ -39,7 +39,7 @@ CAPTION_MATCH = rc(
         \|(?!\|)
     )?
     (?P<caption>.*?)
-    (?:\R[\|\!]|\|\|)
+    (?:\R[\t \0]*+[\|\!]|\|\|)
     """,
     DOTALL | VERBOSE,
 ).match
