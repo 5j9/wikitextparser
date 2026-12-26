@@ -392,6 +392,29 @@ def test_attrs_and_caption() -> None:
     )
 
 
+def test_set_caption_keeps_caption_attrs() -> None:
+    table = Table('{|\n|+style=""|old\n|a\n|}')
+    table.caption = 'new'
+    assert table.string == '{|\n|+style=""|new\n|a\n|}'
+    assert table.caption == 'new'
+    assert table.caption_attrs == 'style=""'
+
+
+def test_set_caption_after_caption_attrs() -> None:
+    table = Table('{|\n|a\n|}')
+    table.caption_attrs = 'style=""'
+    table.caption = 'cap'
+    assert table.string == '{|\n|+style=""|cap\n|a\n|}'
+
+
+@mark.parametrize('caption', ['', 'cap', 'cap|| ignored', 'a\nb|c'])
+def test_set_caption_attrs_when_caption_has_none(caption: str) -> None:
+    table = Table(f'{{|\n|+{caption}\n|a\n|}}')
+    table.caption_attrs = 'style=""'
+    assert table.string == f'{{|\n|+style=""|{caption}\n|a\n|}}'
+    assert table.caption_attrs == 'style=""'
+
+
 def test_header_cell_starts_with_dash() -> None:
     assert Table("""{| class="wikitable"\n!-a\n!-b\n|}""").data() == [
         ['-a', '-b']

@@ -384,10 +384,7 @@ class Table(SubWikiTextWithAttrs):
         shadow = self._shadow
         m = CAPTION_MATCH(shadow)
         if m:
-            s = m.end('attrs')
-            self[s if s != -1 else m.end('preattrs') : m.end('caption')] = (
-                newcaption
-            )
+            self[m.start('caption') : m.end('caption')] = newcaption
             return
         # There is no caption. Create one.
         m = FIRST_LINEBREAK(shadow)
@@ -429,6 +426,8 @@ class Table(SubWikiTextWithAttrs):
             end = m.end('attrs')
             if end != -1:
                 self[m.end('preattrs') : end] = attrs
+            else:
+                self.insert(m.end('preattrs'), attrs + '|')
 
     @property
     def row_attrs(self) -> list[dict[str, str]]:

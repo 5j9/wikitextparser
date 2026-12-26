@@ -1,6 +1,9 @@
 Unreleased
 ----------
-* 
+* Fixed the ``Table.caption`` setter removing the ``|`` after the caption
+  attributes, which turned the attributes into caption text.
+* Fixed the ``Table.caption_attrs`` setter doing nothing when the caption has no
+  attributes.
 
 v4.0.4 (2026-12-25)
 -------------------
