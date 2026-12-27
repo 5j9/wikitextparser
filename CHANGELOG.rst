@@ -1,5 +1,5 @@
-Unreleased
-----------
+v4.0.7 (2026-12-27)
+-------------------
 * Fixed ``WikiText.get_tables`` and ``WikiText.tables`` missing tables that
   follow ``<includeonly>``, ``<noinclude>``, or ``<onlyinclude>`` tags on the
   same line, when only markup that is not displayed on the page precedes them.
