@@ -382,10 +382,6 @@ situations that I needed it for. See mwparserfromhell's issues
 related issues. In many of those situation `wikitextparser` may be able
 to give you more acceptable results.
 
-Also note that `wikitextparser` is still using 0.x.y version
-[meaning](https://semver.org/) that the API is not stable and may change
-in the future versions.
-
 The tokenizer in `mwparserfromhell` is written in C. Tokenization in
 `wikitextparser` is mostly done using the `regex` library which is also
 in C. I have not rigorously compared the two libraries in terms of
