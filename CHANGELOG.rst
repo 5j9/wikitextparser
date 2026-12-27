@@ -1,3 +1,7 @@
+Unreleased
+----------
+* 
+
 v4.0.7 (2026-12-27)
 -------------------
 * Fixed ``WikiText.get_tables`` and ``WikiText.tables`` missing tables that
