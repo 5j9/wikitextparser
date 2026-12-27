@@ -45,18 +45,18 @@
   1.
 - Tables preceded on the same line by `<noinclude>`, `<includeonly>`, or
   `<onlyinclude>` tags are now detected.
-  ([#170](https://github.com/5j9/example-project/issues/170))
+  ([#170](https://github.com/5j9/wikitextparser/issues/170))
 
 # v4.0.2 (2026-12-23)
 
 - Fix comment handling in HTML tag attributes
-  ([#162](https://github.com/5j9/example-project/issues/162))
+  ([#162](https://github.com/5j9/wikitextparser/issues/162))
 
 # v4.0.1 (2026-12-23)
 
 - Fixed `plain_text()` incorrectly removing wikilinks to pages whose
   titles match known file extensions but do not contain a file extension
-  ([#171](https://github.com/5j9/example-project/issues/171)).
+  ([#171](https://github.com/5j9/wikitextparser/issues/171)).
 
 # v4.0.0 (2026-12-22)
 
@@ -67,7 +67,7 @@
 - Improved typehints.
 - Fixed regression in `rm_dup_args_safe` rasing `DeadIndexError` on
   repeated numbered keyword arguments
-  ([#168](https://github.com/5j9/example-project/issues/168))
+  ([#168](https://github.com/5j9/wikitextparser/issues/168))
 - Fixed parsing being very slow on text with many unclosed HTML start
   tags, like `'<b ' * 4000`.
 
@@ -75,16 +75,16 @@
 
 - Fixed `Template.rm_dup_args_safe` not removing multiple duplicates
   when an empty argument is present.
-  ([#151](https://github.com/5j9/example-project/issues/151))
+  ([#151](https://github.com/5j9/wikitextparser/issues/151))
 - Fixed `Template.rm_dup_args_safe` and `Template.rm_first_of_dup_args`
   removing positional arguments in a way that could shift later
   positional arguments and change the rendered result. Positional
   arguments are now only removed when doing so is safe.
-  ([#152](https://github.com/5j9/example-project/issues/152))
+  ([#152](https://github.com/5j9/wikitextparser/issues/152))
 - Fixed `Template.rm_dup_args_safe` appending its `tag` to an argument
   that already ended with the tag, which made repeated calls
   non-idempotent.
-  ([#156](https://github.com/5j9/example-project/issues/156))
+  ([#156](https://github.com/5j9/wikitextparser/issues/156))
 - Fixed `Template.set_arg(None, value)` raising `AttributeError`; it now
   appends a positional argument.
 - Fixed `Template.has_arg` ignoring whitespace differences in positional
@@ -123,49 +123,49 @@
 
 - Minimum required Python version is now 3.9.
 - Added support for `\r` as a line ending.
-  ([#149](https://github.com/5j9/example-project/issues/149))
+  ([#149](https://github.com/5j9/wikitextparser/issues/149))
 
 # v1.0.3 (2026-07-31)
 
 - Improved detection of section titles containing comments.
-  ([#147](https://github.com/5j9/example-project/issues/147))
+  ([#147](https://github.com/5j9/wikitextparser/issues/147))
 - Improved detection nested wikilinks.
-  ([#147](https://github.com/5j9/example-project/issues/147))
+  ([#147](https://github.com/5j9/wikitextparser/issues/147))
 
 # v1.0.2 (2026-06-25)
 
 - Fixed: Attribute matching regex for tags.
-  ([#146](https://github.com/5j9/example-project/issues/146))
+  ([#146](https://github.com/5j9/wikitextparser/issues/146))
 
 # v1.0.1 (2026-06-19)
 
 - Fixed: Attribute values are now stripped.
 - Fixed: Handling of half-quoted attribute values is improved. For
   example `<ref name="hola/>` is now parsed the same way MediaWiki
-  parses it. ([#144](https://github.com/5j9/example-project/issues/144))
+  parses it. ([#144](https://github.com/5j9/wikitextparser/issues/144))
 
 # v1.0.0 (2026-06-12)
 
 - Fixed handling of CRLF line endings in `get_sections` method.
-  ([#145](https://github.com/5j9/example-project/issues/145))
+  ([#145](https://github.com/5j9/wikitextparser/issues/145))
 
 # v0.56.4 (2025-05-14)
 
 - Fixed a bug in detection of images in `plain_text` method.
-  ([#141](https://github.com/5j9/example-project/issues/141))
+  ([#141](https://github.com/5j9/wikitextparser/issues/141))
 - Improved typehints.
 
 # v0.56.3 (2024-10-18)
 
 - Fixed a bug in detecting HTML tags nested in wiki markup.
-  ([#140](https://github.com/5j9/example-project/issues/140))
+  ([#140](https://github.com/5j9/wikitextparser/issues/140))
 - Improved type hints.
 
 # v0.56.2
 
 - Fixed a bug in `external_links` property where `|` was recognized as
   part of the link by mistake.
-  ([#139](https://github.com/5j9/example-project/issues/139))
+  ([#139](https://github.com/5j9/wikitextparser/issues/139))
 
 # v0.56.1
 
@@ -178,24 +178,24 @@
 # v0.55.14
 
 - Fixed a bug in detecting the text of an external link.
-  ([#137](https://github.com/5j9/example-project/issues/137))
+  ([#137](https://github.com/5j9/wikitextparser/issues/137))
 
 # v0.55.13
 
 - Fixed a bug in `Section.level` resulting in malformed section titles
   when multiple levels are added
-  ([#135](https://github.com/5j9/example-project/issues/135))
+  ([#135](https://github.com/5j9/wikitextparser/issues/135))
 
 # v0.55.12
 
 - Performance improvements in extracting bold and italic nodes.
-  ([#133](https://github.com/5j9/example-project/issues/133))
+  ([#133](https://github.com/5j9/wikitextparser/issues/133))
 
 # v0.55.11
 
 - Performance improvements in `__setitem__`/`__delitem__` and
   `pformat`/`plain_text` methods.
-  ([#131](https://github.com/5j9/example-project/issues/131))
+  ([#131](https://github.com/5j9/wikitextparser/issues/131))
 
 # v0.55.10
 
@@ -205,25 +205,25 @@
 # v0.55.9
 
 - Fixed a bug in `plain_text` not detecting images with multiple dots
-  correctly. ([#129](https://github.com/5j9/example-project/issues/129))
+  correctly. ([#129](https://github.com/5j9/wikitextparser/issues/129))
 
 # v0.55.8
 
 - Fixed: Equal signs in extension tag attributes are no longer confused
   with name-value separator in arguments.
-  ([#128](https://github.com/5j9/example-project/issues/128))
+  ([#128](https://github.com/5j9/wikitextparser/issues/128))
 
 # v0.55.7
 
 - Fixed a bug in `plain_text`.
-  ([#126](https://github.com/5j9/example-project/issues/126))
+  ([#126](https://github.com/5j9/wikitextparser/issues/126))
 - Fixed another bug in parsing tables that end without a `|}` mark.
-  ([#125](https://github.com/5j9/example-project/issues/125))
+  ([#125](https://github.com/5j9/wikitextparser/issues/125))
 
 # v0.55.6
 
 - Fixed bug in parsing tables that end without a `|}` mark.
-  ([#124](https://github.com/5j9/example-project/issues/124))
+  ([#124](https://github.com/5j9/wikitextparser/issues/124))
 
 # v0.55.5
 
@@ -238,7 +238,7 @@
 # v0.55.3
 
 - Fixed and improved handling of tables and images in `plain_text`
-  ([#122](https://github.com/5j9/example-project/issues/122))
+  ([#122](https://github.com/5j9/wikitextparser/issues/122))
 
 # v0.55.0
 
@@ -250,13 +250,13 @@
 
 - Fixed some bugs in `plain_text` method. (#119)(#120)
 - Fixed bug in `get_tags`.
-  ([#121](https://github.com/5j9/example-project/issues/121))
+  ([#121](https://github.com/5j9/wikitextparser/issues/121))
 
 # v0.54.0
 
 - Fixed a bug in `WikiText.external_links` not detecting external links
   inserted via overwriting a template string.
-  ([#74](https://github.com/5j9/example-project/issues/74))
+  ([#74](https://github.com/5j9/wikitextparser/issues/74))
 - The following already deprecated functions/parameters are removed:
   - Setting `Parameter.default` to `None` is not possible anymore. Use
     `del Parameter.default` instead.
@@ -273,7 +273,7 @@
 
 - Fixed a bug in `plain_text()`/`remove_markup`, not being able to
   handle table with row/colspan.
-  ([#116](https://github.com/5j9/example-project/issues/116))
+  ([#116](https://github.com/5j9/wikitextparser/issues/116))
 - `plain_text()` will now include table captions.
 
 # v0.52.1
@@ -284,15 +284,15 @@
 
 - BREAKING CHANGE: dropping Python 3.6 support.
 - Fixed error in getting `plain_text()` of emptied-out wikitext
-  ([#113](https://github.com/5j9/example-project/issues/113))
+  ([#113](https://github.com/5j9/wikitextparser/issues/113))
 - Deprecated: Calling `Template.set_arg()` without specifying a value
   for `preserve_spacing` parameter is deprecated. This is a temporary
   warning in preparation for changing the default value of this
   parameter from `True` to `False`.
-  ([#111](https://github.com/5j9/example-project/issues/111))
+  ([#111](https://github.com/5j9/wikitextparser/issues/111))
 - Fixed the `stacklevel` of warnings.
 - New feature: `plain_text()` replaces wiki-tables with a TSV string.
-  ([#115](https://github.com/5j9/example-project/issues/115))
+  ([#115](https://github.com/5j9/wikitextparser/issues/115))
 
 # v0.51.2
 
@@ -305,12 +305,12 @@
 - Fixed a bug in `WikiText.external_links` causing external links within
   extension tags (e.g. ref tag) not to be detected when tag is inside a
   template/parser function/parameter.
-  ([#110](https://github.com/5j9/example-project/issues/110))
+  ([#110](https://github.com/5j9/wikitextparser/issues/110))
 
 # v0.51.0
 
 - `WikiText.get_lists` now correctly detects lists with a missing level
-  ([#70](https://github.com/5j9/example-project/issues/70))
+  ([#70](https://github.com/5j9/wikitextparser/issues/70))
 - `WikiList.sublists` are now returned in sorted order.
 
 # v0.50.2
@@ -327,20 +327,20 @@
 # v0.49.4
 
 - Fixed: Handle empty tables instead of raising IndexError.
-  ([#107](https://github.com/5j9/example-project/issues/107))
+  ([#107](https://github.com/5j9/wikitextparser/issues/107))
 
 # v0.49.3
 
 - Fixed an issue in handling of / in tags.
-  ([#108](https://github.com/5j9/example-project/issues/108))
+  ([#108](https://github.com/5j9/wikitextparser/issues/108))
 - Fixed a false-positive detection of invalid external links.
-  ([#109](https://github.com/5j9/example-project/issues/109))
+  ([#109](https://github.com/5j9/wikitextparser/issues/109))
 
 # v0.49.2
 
 - Fixed an issue in `Template.normal_name()` causing IndexError on
   empty/invalid template names, e.g. `{{Template:}}`.
-  ([#105](https://github.com/5j9/example-project/issues/105))
+  ([#105](https://github.com/5j9/wikitextparser/issues/105))
 
 # v0.49.1
 
@@ -352,49 +352,49 @@
 - Feature: `replace_templates` and `replace_parser_functions` parameters
   of `plain_text`/`remove_markup` now accept a function mapping
   `Template` or `ParserFuction` objects to desired replacement string.
-  ([#103](https://github.com/5j9/example-project/issues/103))
+  ([#103](https://github.com/5j9/wikitextparser/issues/103))
 
 # v0.48.3
 
 - Fixed a bug in `Tag.parsed_contents` method.
-  ([#102](https://github.com/5j9/example-project/issues/102))
+  ([#102](https://github.com/5j9/wikitextparser/issues/102))
 
 # v0.48.2
 
 - Fixed a bug in `plain_text` method.
-  ([#101](https://github.com/5j9/example-project/issues/101))
+  ([#101](https://github.com/5j9/wikitextparser/issues/101))
 
 # v0.48.1
 
 - Fixed a bug in `pformat` and `plain_text` methods.
-  ([#100](https://github.com/5j9/example-project/issues/100))
+  ([#100](https://github.com/5j9/wikitextparser/issues/100))
 
 # v0.48.0
 
 - BREAKING: dropped support for Python 3.5
 - Fixed: bug in handling of external links with uppercase scheme.
-  ([#99](https://github.com/5j9/example-project/issues/99))
+  ([#99](https://github.com/5j9/wikitextparser/issues/99))
 
 # v0.47.9
 
 - Fix missing tables rows after comments
-  ([#98](https://github.com/5j9/example-project/issues/98))
+  ([#98](https://github.com/5j9/wikitextparser/issues/98))
 
 # v0.47.8
 
 - Fixed: Templates titles cannot include wikilinks
 - Fixed: Detection of tags withing WikiLinks
-  ([#96](https://github.com/5j9/example-project/issues/96))
+  ([#96](https://github.com/5j9/wikitextparser/issues/96))
 
 # v0.47.7
 
 - Fixed a bug in `Template.set_arg` causing duplicate values.
-  ([#97](https://github.com/5j9/example-project/issues/97))
+  ([#97](https://github.com/5j9/wikitextparser/issues/97))
 
 # v0.47.6
 
 - Fixed problem in detecting extension tags with uppercase letters in
-  their names ([#95](https://github.com/5j9/example-project/issues/95))
+  their names ([#95](https://github.com/5j9/wikitextparser/issues/95))
 
 # v0.47.5
 
@@ -403,7 +403,7 @@
 # v0.47.4
 
 - Fixed handling of external links within definition lists.
-  ([#91](https://github.com/5j9/example-project/issues/91))
+  ([#91](https://github.com/5j9/wikitextparser/issues/91))
 
 # v0.47.3
 
@@ -418,18 +418,18 @@
 # v0.47.1
 
 - Fixed the order of items in `WikiList.fullitems`.
-  ([#72](https://github.com/5j9/example-project/issues/72))
+  ([#72](https://github.com/5j9/wikitextparser/issues/72))
 - Fixed and improved a few edge cases in `Table.caption`. (#81)
 - Fixed handling of external links within definition lists. (#83)
 - Fixed a bug in parsing extension tags.
-  ([#90](https://github.com/5j9/example-project/issues/90))
+  ([#90](https://github.com/5j9/wikitextparser/issues/90))
 
 # v0.47.0
 
 - MW variables are now recognized recognized as parser functions, not
-  templates. ([#69](https://github.com/5j9/example-project/issues/69))
+  templates. ([#69](https://github.com/5j9/wikitextparser/issues/69))
 - Fixed a bug in mutation of root element when a child was mutated.
-  ([#66](https://github.com/5j9/example-project/issues/66))
+  ([#66](https://github.com/5j9/wikitextparser/issues/66))
 - Fixed a bug that was causing templates like `{{NAMESPACE|2}}` to be
   detected as a parser function. It is a template if the first argument
   starts with a `:`.
@@ -453,9 +453,9 @@
 # v0.45.3
 
 - Fix a bug in detecting external links within extension tags.
-  ([#65](https://github.com/5j9/example-project/issues/65))
+  ([#65](https://github.com/5j9/wikitextparser/issues/65))
 - Fix a few bugs `plain_text`/`remove_markup`.
-  ([#65](https://github.com/5j9/example-project/issues/65))
+  ([#65](https://github.com/5j9/wikitextparser/issues/65))
 
 # v0.45.2
 
@@ -467,15 +467,15 @@
 # v0.45.1
 
 - Fixed a catastrophic backtracking issue in parsing nested extension
-  tags. ([#60](https://github.com/5j9/example-project/issues/60))
+  tags. ([#60](https://github.com/5j9/wikitextparser/issues/60))
 - Fixed a bug in `Bold.text` and `Italic.text`, failing to parse objects
   containing `\n`.
-  ([#61](https://github.com/5j9/example-project/issues/61))
+  ([#61](https://github.com/5j9/wikitextparser/issues/61))
 
 # v0.45.0
 
 - Fixed a bug in parsing tags containing the `<` character.
-  ([#58](https://github.com/5j9/example-project/issues/58))
+  ([#58](https://github.com/5j9/wikitextparser/issues/58))
 - Updated the list of known extension tags.
 - Improved detection of nested tag extensions, e.g. a `<ref>` tag within
   `<references>`.
@@ -485,12 +485,12 @@
 - Fixed a bug in `get_bolds_and_italics` causing it to return duplicate
   items in some situations. This was also causing an error in
   `plain_text` method.
-  ([#57](https://github.com/5j9/example-project/issues/57))
+  ([#57](https://github.com/5j9/wikitextparser/issues/57))
 
 # v0.44.0
 
 - Fixed bug in matching header cells in `Table.cells`.
-  ([#53](https://github.com/5j9/example-project/issues/53))
+  ([#53](https://github.com/5j9/wikitextparser/issues/53))
 - Add `Cell.is_header` property.
 
 # v0.43.2
@@ -513,12 +513,12 @@
 # v0.42.3
 
 - Fix a bug in handling of comments in template names.
-  ([#54](https://github.com/5j9/example-project/issues/54))
+  ([#54](https://github.com/5j9/wikitextparser/issues/54))
 
 # v0.42.2
 
 - Improve the handling of weird `colspan` and `rowspan` values in
-  tables. ([#53](https://github.com/5j9/example-project/issues/53))
+  tables. ([#53](https://github.com/5j9/wikitextparser/issues/53))
 
 # v0.42.1
 
@@ -535,7 +535,7 @@
 - Add `get_bolds_and_italics` as a new method.
 
 - Fixed bugs and rewrote the algorithm for finding `Bold` and `Italic`
-  objects. ([#51](https://github.com/5j9/example-project/issues/51))
+  objects. ([#51](https://github.com/5j9/wikitextparser/issues/51))
 
 # v0.41.0
 
@@ -550,7 +550,7 @@
 # v0.38.1
 
 - Fix a bug in detection of external links in parsable tag extensions.
-  ([#50](https://github.com/5j9/example-project/issues/50))
+  ([#50](https://github.com/5j9/wikitextparser/issues/50))
 
 # v0.38.0
 
@@ -564,24 +564,24 @@
 # v0.37.12
 
 - Improve handling of extension tags inside external links.
-  ([#49](https://github.com/5j9/example-project/issues/49))
+  ([#49](https://github.com/5j9/wikitextparser/issues/49))
 - Ignore invalid attributes that do not start with space characters.
-  ([#48](https://github.com/5j9/example-project/issues/48))
+  ([#48](https://github.com/5j9/wikitextparser/issues/48))
 
 # v0.37.11
 
 - Improved how invalid attributes (in html tags, tables, etc.) are
-  handled. ([#47](https://github.com/5j9/example-project/issues/47))
+  handled. ([#47](https://github.com/5j9/wikitextparser/issues/47))
 
 # v0.37.10
 
 - Fixed a bug in handling `<pre>` tags.
-  ([#46](https://github.com/5j9/example-project/issues/46))
+  ([#46](https://github.com/5j9/wikitextparser/issues/46))
 
 # v0.37.9
 
 - Fixed a bug in parsing tag attributes.
-  ([#44](https://github.com/5j9/example-project/issues/44))
+  ([#44](https://github.com/5j9/wikitextparser/issues/44))
 
 # v0.37.8
 
@@ -591,7 +591,7 @@
 - Fixed a bug in `get_bolds`/`get_italics` resulting in duplicate items
   in returned values. It also was causing a subtle issue in
   `plain_text`/`remove_markup`, too.
-  ([#42](https://github.com/5j9/example-project/issues/42))
+  ([#42](https://github.com/5j9/wikitextparser/issues/42))
 - Fixed detection of parameters containing single braces.
 
 # v0.37.7
@@ -601,7 +601,7 @@
 # v0.37.6
 
 - Fixed a bug in `plain_text`/`remove_markup` causing unexpectedly empty
-  objects. ([#40](https://github.com/5j9/example-project/issues/40))
+  objects. ([#40](https://github.com/5j9/wikitextparser/issues/40))
 
 # v0.37.5
 
@@ -619,7 +619,7 @@
   tag.
 - Fixed a bug in `plain_text`/`remove_markup` functions, causing some
   objects that are expected to be removed, remain in the result.
-  ([#39](https://github.com/5j9/example-project/issues/39))
+  ([#39](https://github.com/5j9/wikitextparser/issues/39))
 
 # v0.37.3
 
@@ -632,7 +632,7 @@
 # v0.37.1
 
 - Fix a catastrophic backtracking issue for wikitexts containing html
-  tags. ([#37](https://github.com/5j9/example-project/issues/37))
+  tags. ([#37](https://github.com/5j9/wikitextparser/issues/37))
 
 # v0.37.0
 
@@ -672,13 +672,13 @@
 # v0.33.0
 
 - Add a deleter for `Section.title` property.
-  ([#32](https://github.com/5j9/example-project/issues/32))
+  ([#32](https://github.com/5j9/wikitextparser/issues/32))
 
 # v0.32.0
 
 - Fixed a bug in `WikiText.get_lists()` which was causing it to
   sometimes return items in an unordered fashion.
-  ([#31](https://github.com/5j9/example-project/issues/31))
+  ([#31](https://github.com/5j9/wikitextparser/issues/31))
 
 # v0.31.0
 
@@ -686,12 +686,12 @@
   deprecate the old name.
 - Add `get_sections()` method with `include_subsections` parameter which
   allows getting section without including subsections.
-  ([#23](https://github.com/5j9/example-project/issues/23))
+  ([#23](https://github.com/5j9/wikitextparser/issues/23))
 
 # v0.30.0
 
 - Fixed a bug in parsing wikilinks contianing `[.*]`
-  ([#29](https://github.com/5j9/example-project/issues/29))
+  ([#29](https://github.com/5j9/wikitextparser/issues/29))
 - Fixed: wikilinks are not allowed to be preceded by `[` anymore.
 - Rename `WikiText.tags()` method to `WikiText.get_tags()` and deprecate
   the old name.
@@ -699,7 +699,7 @@
 # v0.29.2
 
 - Fix a bug in detecting the end-tag of two consecutive same-name tags.
-  ([#27](https://github.com/5j9/example-project/issues/27))
+  ([#27](https://github.com/5j9/wikitextparser/issues/27))
 
 # v0.29.1
 
@@ -708,7 +708,7 @@
 # v0.29.0
 
 - Fix a regression in parsing some corner cases of nested templates.
-  ([#26](https://github.com/5j9/example-project/issues/26))
+  ([#26](https://github.com/5j9/wikitextparser/issues/26))
 - The previously deprecated `WikiText.__getitem__` now raises
   NotImplementedError.
 - WikiText.\_\_call\_\_: Remove the deprecated support for start is
@@ -719,7 +719,7 @@
 
 - Implemented a workaround for a catastrophic backtracking condition
   when parsing tables.
-  ([#22](https://github.com/5j9/example-project/issues/22))
+  ([#22](https://github.com/5j9/wikitextparser/issues/22))
 
 # v0.28.0
 
@@ -731,7 +731,7 @@
 # v0.27.0
 
 - Fix a bug in detecting nested tables.
-  ([#21](https://github.com/5j9/example-project/issues/21))
+  ([#21](https://github.com/5j9/wikitextparser/issues/21))
 - Fix a few bug in detecting tables and template arguments.
 - Changed the `comments` property of `Comment` objects to return an
   empty list.
@@ -756,7 +756,7 @@
 # v0.25.0
 
 - Added fragment property to `WikiLink` class
-  ([#18](https://github.com/5j9/example-project/issues/18))
+  ([#18](https://github.com/5j9/wikitextparser/issues/18))
 - Added deleter method for `WikiLink.text` property.
 - Deprecated: Setting `WikiLink.text` to `None`. Use `del WikiLink.text`
   instead.
@@ -772,7 +772,7 @@
 # v0.24.4
 
 - Fixed a bug in `Tag.parsed_contents`.
-  ([#19](https://github.com/5j9/example-project/issues/19))
+  ([#19](https://github.com/5j9/wikitextparser/issues/19))
 
 # v0.24.3
 
@@ -786,17 +786,17 @@
 # v0.24.1
 
 - Fixed a bug in detecting table header cells that start with +, -, or
-  }. ([#17](https://github.com/5j9/example-project/issues/17))
+  }. ([#17](https://github.com/5j9/wikitextparser/issues/17))
 
 # v0.24.0
 
 - Define deleter method for `WikiText.string` property and add
   `Template.del_arg` method.
-  ([#14](https://github.com/5j9/example-project/issues/14))
+  ([#14](https://github.com/5j9/wikitextparser/issues/14))
 - Improve the `lists` method of `Template` and `ParserFunction` classes.
-  ([#15](https://github.com/5j9/example-project/issues/15))
+  ([#15](https://github.com/5j9/wikitextparser/issues/15))
 - Fixed a bug in detection of multiline arguments.
-  ([#13](https://github.com/5j9/example-project/issues/13))
+  ([#13](https://github.com/5j9/wikitextparser/issues/13))
 - Deprecated `capital_links` parameter of `Template.normal_name`. Use
   `capitalize` instead (keyword-only argument).
 - Deprecated the `code` parameter of `Template.normal_name` as a
@@ -806,7 +806,7 @@
 
 - Fixed a bug in `Section` objects that was causing them to return the
   properties of the whole page
-  ([#15](https://github.com/5j9/example-project/issues/15)).
+  ([#15](https://github.com/5j9/wikitextparser/issues/15)).
 - Removed the deprecated attribute access methods. The following
   deprecated methods accessible on `Table` and `Tag` objects, have been
   removed: `.has`, `.get`, `.set` . Use `.has_attr`, `.get_attr`,
