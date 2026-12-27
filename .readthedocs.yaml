@@ -20,6 +20,8 @@ formats: all
 
 # Optionally declare the Python requirements required to build your docs
 python:
-   install:
-    - method: pip
-      path: .
+  install:
+    - method: uv
+      command: sync
+      groups:
+        - docs
