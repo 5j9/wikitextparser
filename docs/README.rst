@@ -1,5 +1,3 @@
-=================
-Quick Start Guide
-=================
-.. include:: ../README.rst
-    :start-after: Quick Start Guid
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: <!-- Quick Start Guide -->
