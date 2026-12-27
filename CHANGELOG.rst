@@ -1,6 +1,8 @@
 Unreleased
 ----------
-* 
+* Fixed ``WikiText.get_tables`` and ``WikiText.tables`` missing tables that
+  follow ``<includeonly>``, ``<noinclude>``, or ``<onlyinclude>`` tags on the
+  same line, when only markup that is not displayed on the page precedes them.
 
 v4.0.6 (2026-12-26)
 -------------------
@@ -23,7 +25,7 @@ v4.0.4 (2026-12-25)
   property removed the cell's text.
 * Fixed ``del ExternalLink.text`` removing the last character of the URL when
   there is no space between the URL and the text.
-* Fix ``ExternalLink.text`` setter not inserting a space when replacing
+* Fixed ``ExternalLink.text`` setter not inserting a space when replacing
   text in a link without an existing separator.
 * Fixed ``Table.data()`` and ``Table.cells()`` merging rows or losing cells when
   an HTML comment comes right before ``|-``, ``|``, or ``!`` on its line.

@@ -287,7 +287,12 @@ def test_no_table_after_other_tags_or_text(prefix: str) -> None:
     assert parse(prefix + TABLE).get_tables() == []
 
 
-@mark.parametrize('tag', ('noinclude', 'includeonly', 'onlyinclude'))
-def test_no_table_after_multiline_inclusion_tag(tag: str) -> None:
+@mark.parametrize('tag', ('noinclude', 'onlyinclude'))
+def test_table_after_multiline_inclusion_tag(tag: str) -> None:
     text = f'x<{tag}>\nx\n</{tag}>{TABLE}'
+    assert [t.string for t in parse(text).tables] == [TABLE]
+
+
+def test_no_table_after_multiline_includeonly() -> None:
+    text = f'x<includeonly>\nx\n</includeonly>{TABLE}'
     assert not parse(text).tables

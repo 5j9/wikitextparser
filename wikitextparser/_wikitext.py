@@ -1437,8 +1437,12 @@ class WikiText:
                 )
             if name in {'includeonly', 'onlyinclude', 'noinclude'}:
                 s, e = tag.span
-                if not tag.contents:
+                cs, ce = tag._match.span('contents')
+                if name == 'includeonly' or cs == -1:  # nothing to keep
                     shadow_copy[s:e] = b'\0' * (e - s)
+                else:  # drop only the start and end tags
+                    shadow_copy[s : s + cs] = b'\0' * cs
+                    shadow_copy[s + ce : e] = b'\0' * (e - s - ce)
 
         extract_tables_from_shadow(ss, shadow_copy, shadow_copy[:])
 
