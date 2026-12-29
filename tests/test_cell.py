@@ -108,3 +108,14 @@ def test_newline_cell_with_sep_not_at_position_0() -> None:
     c = Cell('\r ! 00', True)
     c.set_attr('n', 'v')
     assert c.string == '\r ! n="v" | 00'
+
+
+def test_set_attr_without_value_or_closing_quote() -> None:
+    c = Cell('\n| n a=1 | c')
+    c.set_attr('n', 'v')
+    assert c.string == '\n| n="v" a=1 | c'
+    assert c.get_attr('n') == 'v'
+    c = Cell('\n| n="1| c')
+    c.set_attr('n', 'v')
+    assert c.string == '\n| n="v"| c'
+    assert c.get_attr('n') == 'v'

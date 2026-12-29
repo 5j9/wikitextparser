@@ -49,6 +49,19 @@ TAG_FULLMATCH = rc(
 ).fullmatch
 
 
+def attr_value_edit(match: Match[bytes], i: int, value: str) -> Any:
+    """Return the (start, stop, text) that sets the value of the ith attr."""
+    name_end = match.spans('attr_name')[i][1]
+    start = match.spans('attr_value')[i][0]
+    # The attr span includes the quotes of the value.
+    stop = match.spans('attr')[i][1]
+    if start == name_end:  # empty attribute syntax
+        return start, stop, f'="{value}"'
+    if match.string[start - 1] in b'"\'':
+        start -= 1
+    return start, stop, f'"{value}"'
+
+
 class SubWikiTextWithAttrs(SubWikiText):
     """Define a class for SubWikiText objects that have attributes.
 
@@ -104,15 +117,22 @@ class SubWikiTextWithAttrs(SubWikiText):
         """
         match = self._attrs_match
         string = self.string
-        for i, (s, e) in enumerate(reversed(match.spans('attr_name'))):
+        names = match.spans('attr_name')
+        for i in reversed(range(len(names))):
+            s, e = names[i]
             if string[s:e] == attr_name:
-                vs, ve = match.spans('attr_value')[-i - 1]
-                q = 1 if match.string[ve] in b'"\'' else 0
-                self[vs - q : ve + q] = f'"{attr_value}"'
+                start, stop, text = attr_value_edit(match, i, attr_value)
+                self[start:stop] = text
                 return
         # The attr_name is new, add a new attribute.
+        end = match.end('attr_insert')
+        if match.string[end : end + 1] == b'>':
+            # Keep the slash of a self-closing tag after the attributes.
+            before = match.string[:end].rstrip(b' \t\n\f\r\0')
+            if before[-1:] == b'/':
+                end = len(before[:-1].rstrip(b' \t\n\f\r\0'))
         self.insert(
-            match.end('attr_insert'),
+            end,
             f' {attr_name}="{attr_value}"' if attr_value else f' {attr_name}',
         )
         return
@@ -126,9 +146,11 @@ class SubWikiTextWithAttrs(SubWikiText):
         string = self.string
         # Must be done in reversed order because the spans
         # change after each deletion.
-        for i, (s, e) in enumerate(reversed(match.spans('attr_name'))):
+        # The slash of a self-closing tag may be an extra, last attr span.
+        for (s, e), (start, stop) in reversed(
+            [*zip(match.spans('attr_name'), match.spans('attr'))]
+        ):
             if string[s:e] == attr_name:
-                start, stop = match.spans('attr')[-i - 1]
                 del self[start:stop]
 
 

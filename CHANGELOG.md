@@ -1,6 +1,11 @@
 # Unreleased
 
-- 
+- Fixed `set_attr` writing `<b n"v">` for an attribute that has no value,
+  and leaving an extra quote when the old value has no closing quote.
+- Fixed `Tag.set_attr` adding new attributes after the slash of
+  self-closing tags.
+- Fixed `Tag.del_attr` removing the slash of self-closing tags instead of
+  the attribute.
 
 # v4.0.7 (2026-12-27)
 

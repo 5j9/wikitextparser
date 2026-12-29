@@ -128,6 +128,45 @@ def test_set_attr_value() -> None:
     assert t.string == '<t n>c</t>'
 
 
+@mark.parametrize(
+    'old, new',
+    [
+        ('<t n>c</t>', '<t n="v">c</t>'),
+        ('<t n a=1>c</t>', '<t n="v" a=1>c</t>'),
+        ('<t n />', '<t n="v" />'),
+        ('<t n=1 />', '<t n="v" />'),
+        # no closing quote
+        ('<t n="1/>', '<t n="v"/>'),
+        ("<t n='1 />", '<t n="v"/>'),
+        # new attribute in a self-closing tag
+        ('<br/>', '<br n="v"/>'),
+        ('<br />', '<br n="v" />'),
+        ('<br  />', '<br n="v"  />'),
+        ('<t a="1" />', '<t a="1" n="v" />'),
+        ('<t a=1/>', '<t a=1 n="v"/>'),
+    ],
+)
+def test_set_attr_is_readable(old: str, new: str) -> None:
+    t = Tag(old)
+    t.set_attr('n', 'v')
+    assert t.string == new
+    assert Tag(new).get_attr('n') == 'v'
+
+
+@mark.parametrize(
+    'old, new',
+    [
+        ('<t n=1 />', '<t />'),
+        ('<t n=1 a=2 />', '<t a=2 />'),
+        ('<t a=2 n=1/>', '<t a=2/>'),
+    ],
+)
+def test_attr_deletion_from_self_closing_tag(old: str, new: str) -> None:
+    t = Tag(old)
+    t.del_attr('n')
+    assert t.string == new
+
+
 def test_attr_deletion() -> None:
     t = Tag('<t n1=v1 n1=v333 n2=v22>c</t>')
     t.del_attr('n1')
