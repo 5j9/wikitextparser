@@ -211,6 +211,17 @@ def test_colspan_and_rowspan_and_span_false() -> None:
     ]
 
 
+def test_mixed_case_span_attributes() -> None:
+    table = Table('{|\n|RowSpan="2"|東京\n|COLSPAN=2|A\n|-\n|B||C\n|}')
+    assert table.data(span=False) == [['東京', 'A'], ['B', 'C']]
+    assert table.data() == [['東京', 'A', 'A'], ['東京', 'B', 'C']]
+    cells = table.cells()
+    assert cells[0][0] is cells[1][0]
+    assert cells[0][1] is cells[0][2]
+    assert cells[0][0] is not None
+    assert cells[0][0].attrs == {'RowSpan': '2'}
+
+
 def test_colspan_and_rowspan_and_span_true() -> None:
     assert Table(
         '{| class="wikitable"\n!colspan= 6 |11\n|-\n'
