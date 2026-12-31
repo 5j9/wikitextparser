@@ -13,6 +13,7 @@
   ([#181](https://github.com/5j9/wikitextparser/pull/181)).
 - Fixed `Table.data` ignoring a `rowspan` or `colspan` value preceded by a
   comment, unlike `Table.cells`.
+- Templates and parser functions nested more than 100 levels deep are no longer parsed, to avoid very slow parsing ([#182](https://github.com/5j9/wikitextparser/issues/182)). MediaWiki has similar depth limits, so typical wikitext should not be affected.
 
 # v4.0.7 (2026-12-27)
 

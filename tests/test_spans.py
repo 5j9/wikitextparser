@@ -7,6 +7,7 @@ from wikitextparser import WikiText, parse
 # noinspection PyProtectedMember
 from wikitextparser._spans import (
     ATTRS_MATCH,
+    MAX_NESTING_DEPTH,
     PF_TL_FINDITER,
     parse_to_spans,
 )
@@ -655,3 +656,23 @@ def test_extension_tag_attributes_with_less_than_in_name() -> None:
 
     assert match is not None
     assert match.end() == len(attrs)
+
+
+def nested(depth: int) -> str:
+    return '{{a|' * depth + 'x' + '}}' * depth
+
+
+def test_templates_up_to_max_depth_are_parsed() -> None:
+    assert len(parse(nested(MAX_NESTING_DEPTH)).templates) == MAX_NESTING_DEPTH
+
+
+def test_templates_beyond_max_depth_are_ignored() -> None:
+    text = nested(MAX_NESTING_DEPTH + 1)
+    parsed = parse(text)
+    templates = parsed.templates
+    assert len(templates) == MAX_NESTING_DEPTH
+    # the outermost template is the one that is skipped
+    assert max(len(t.string) for t in templates) == len(
+        nested(MAX_NESTING_DEPTH)
+    )
+    assert str(parsed) == text

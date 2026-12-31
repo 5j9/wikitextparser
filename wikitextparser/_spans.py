@@ -17,6 +17,12 @@ from ._config import (
     regex_pattern,
 )
 
+# Deeper templates are left unparsed to avoid quadratic run time.
+# MediaWiki has a similar limit, see:
+# https://www.mediawiki.org/wiki/Manual:$wgMaxPPExpandDepth
+# https://www.mediawiki.org/wiki/Manual:$wgMaxTemplateDepth
+MAX_NESTING_DEPTH = 100
+
 
 @dataclass
 class SpanData:
@@ -372,7 +378,7 @@ def _parse_sub_spans(
     for match in start_and_end_tags:
         ms, me = match.span()
         byte_array[ms:me] = byte_array[ms:me].translate(BRACKETS)
-    while True:
+    for _ in range(MAX_NESTING_DEPTH):
         while True:
             match: Match | None = None
             for match in WIKILINK_PARAM_FINDITER(byte_array, start, end):
