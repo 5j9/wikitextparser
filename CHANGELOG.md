@@ -1,6 +1,7 @@
 # Unreleased
 
--  
+- Trailing punctuation is no longer part of the URL of a bare external link,
+  matching MediaWiki (`See http://a.com.` links to `http://a.com`).
 
 # v4.0.8 (2026-12-31)
 

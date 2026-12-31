@@ -1,4 +1,4 @@
-from wikitextparser import ExternalLink
+from wikitextparser import ExternalLink, WikiText
 
 
 def test_externallinks() -> None:
@@ -104,3 +104,19 @@ def test_external_link_text_setter_without_separator() -> None:
     el.text = 'T'
     assert el.string == '[http://example.com T]'
     assert el.text == 'T'
+
+
+def test_bare_link_trailing_punctuation() -> None:
+    def urls(s: str) -> list[str]:
+        return [el.url for el in WikiText(s).external_links]
+
+    assert urls('See http://a.com/x. Or (http://b.com), then http://c.com!') == [
+        'http://a.com/x',
+        'http://b.com',
+        'http://c.com',
+    ]
+    assert urls('http://a.com/x_(y). http://a.com/?q=&amp; http://.') == [
+        'http://a.com/x_(y)',
+        'http://a.com/?q=&amp;',
+    ]
+    assert urls('[http://a.com.]') == ['http://a.com.']
