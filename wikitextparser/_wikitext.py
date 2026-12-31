@@ -379,6 +379,7 @@ class WikiText:
         # Update the other spans according to the new length.
         val_ba = bytearray(value, 'ascii', 'replace')
         len_change = len(value) + abs_start - abs_stop
+        type_to_spans = self._type_to_spans
         if len_change > 0:
             self._insert_update(abs_start, len_change)
         elif len_change < 0:
@@ -386,6 +387,13 @@ class WikiText:
                 rmstart=abs_stop + len_change,
                 rmstop=abs_stop,  # new stop
             )  # old stop
+        else:
+            # Same length: offsets are unchanged, but caches that
+            # overlap the edited range are stale.
+            for spans in type_to_spans.values():
+                for span in spans:
+                    if span.start < abs_stop and abs_start < span.end:
+                        span.byte_array = span.match = None
         # Add the newly added spans contained in the value.
         type_to_spans = self._type_to_spans
         for type_, value_spans in parse_to_spans(val_ba).items():

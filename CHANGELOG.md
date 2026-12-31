@@ -6,6 +6,8 @@
   self-closing tags.
 - Fixed `Tag.del_attr` removing the slash of self-closing tags instead of
   the attribute.
+- Fixed stale values being read after an edit that doesn't change the text
+  length, such as `set_attr` changing `n=abc` to `n="x"`.
 
 # v4.0.7 (2026-12-27)
 

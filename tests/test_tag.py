@@ -269,3 +269,26 @@ def test_gt_lt_not_allowed_in_attr_val() -> None:
     tag = Tag('<b style=">" >B</b>')
     assert tag.contents == '" >B'
     assert tag.attrs == {'style': ''}
+
+
+def test_shadow_is_updated_after_same_length_edit() -> None:
+    t = Tag('<t n=abc>')
+    t.set_attr('n', 'x')
+    assert t.string == '<t n="x">'
+    assert t.get_attr('n') == 'x'
+
+
+def test_parent_shadow_after_same_length_edit() -> None:
+    wt = parse('<t n=abc>c</t>')
+    wt._shadow  # cache it  # noqa: B018
+    (t,) = wt.get_tags('t')
+    t.set_attr('n', 'x')
+    assert wt._shadow == b'<t n="x">c</t>'
+
+
+def test_child_shadow_after_same_length_edit() -> None:
+    wt = parse('{{a|bc}}')
+    a = wt.templates[0].arguments[0]
+    a._shadow  # cache it  # noqa: B018
+    wt[4:6] = 'de'
+    assert a._shadow == b'|de'
