@@ -32,14 +32,6 @@ text = "GNU General Public License v3 (GPLv3)"
 [project.urls]
 Homepage = "https://github.com/5j9/wikitextparser"
 
-[project.optional-dependencies]
-dev = [
-    "coverage",
-]
-tests = [
-    "pytest",
-]
-
 [tool.ruff]
 line-length = 79
 format.quote-style = 'single'
