@@ -85,6 +85,15 @@ def test_update_match_from_shadow() -> None:
     assert c.value == '{{text|t}}'
 
 
+def test_header_after_value_change() -> None:
+    cell = Table('{|\n! Year\n|}').cells(0, 0)
+    assert cell is not None
+    assert cell.is_header
+    cell.value = ' Date'
+    assert cell.value == ' Date'
+    assert cell.is_header
+
+
 def test_cached_attrs_expiry() -> None:
     """_cached_attrs should expire when _match_cache is updated."""
     c = Cell('\n!v', True)

@@ -194,7 +194,7 @@ class Cell(SubWikiTextWithAttrs):
         if shadow[0] in b'\n\r':
             # pyrefly: ignore[bad-assignment]
             m: Match[bytes] = NEWLINE_CELL_MATCH(shadow)
-            self._header = m['sep'] == 33  # ord('!')
+            self._header = m['sep'] == b'!'
         elif self._header:
             # pyrefly: ignore[bad-assignment]
             m = INLINE_HAEDER_CELL_MATCH(shadow)
