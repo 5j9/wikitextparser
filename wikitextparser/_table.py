@@ -64,6 +64,17 @@ def head_int(value: bytes | None) -> int:
     return 1 if match is None else int(match[0])
 
 
+def _span_attrs(match: Match[bytes] | None) -> dict[bytes, bytes]:
+    # ATTRS_MATCH also matches an empty attribute string.
+    assert match is not None
+    return dict(
+        zip(
+            map(bytes.lower, match.captures('attr_name')),
+            match.captures('attr_value'),
+        )
+    )
+
+
 class Table(SubWikiTextWithAttrs):
     __slots__ = ('_attrs_match_cache',)
 
@@ -236,6 +247,7 @@ class Table(SubWikiTextWithAttrs):
                     s, e = m.span('data')
                     row_data.append(string[s:e])
         if table_data and span:
+            shadow = self._shadow
             table_attrs: list[list[dict[bytes, bytes]]] = []
             for match_row in match_table:
                 row_attrs: list[dict[bytes, bytes]] = []
@@ -243,18 +255,7 @@ class Table(SubWikiTextWithAttrs):
                 row_attrs_append = row_attrs.append
                 for m in match_row:
                     s, e = m.span('attrs')
-                    # pyrefly: ignore[missing-attribute]
-                    captures = ATTRS_MATCH(
-                        string.encode('ascii', 'replace'), s, e
-                    ).captures
-                    row_attrs_append(
-                        dict(
-                            zip(
-                                captures('attr_name'),
-                                captures('attr_value'),
-                            )
-                        )
-                    )
+                    row_attrs_append(_span_attrs(ATTRS_MATCH(shadow, s, e)))
             table_data = _apply_attr_spans(table_attrs, table_data)
         if row is None:
             if column is None:
@@ -337,14 +338,8 @@ class Table(SubWikiTextWithAttrs):
                     # Also ATTRS_MATCH should match against the cell string
                     # so that it can be used easily as cache later in Cells.
                     attrs_match = ATTRS_MATCH(shadow[ms:me], s - ms, e - ms)
-                    # pyrefly: ignore[missing-attribute]
-                    captures = attrs_match.captures
                     # pyrefly: ignore[unbound-name]
-                    row_attrs_append(
-                        dict(
-                            zip(captures('attr_name'), captures('attr_value'))
-                        )
-                    )
+                    row_attrs_append(_span_attrs(attrs_match))
                 old_span = next((s for s in spans if s == cell_span), None)
                 if old_span is None:
                     insort_right(spans, cell_span)
