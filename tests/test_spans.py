@@ -640,7 +640,6 @@ def test_valid_title_chars_cr() -> None:
     assert not bpts(b'[[\ra]]')['WikiLink']
 
 
-@mark.performance
 def test_many_unclosed_start_tags() -> None:
     assert parse('<b ' * 10_000).get_tags() == []
 
