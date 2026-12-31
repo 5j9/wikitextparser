@@ -30,7 +30,7 @@ version = "4.0.8.dev1"
 text = "GNU General Public License v3 (GPLv3)"
 
 [project.urls]
-Homepage = "https://github.com/5j9/wikitextparser"
+github = "https://github.com/5j9/wikitextparser"
 
 [tool.ruff]
 line-length = 79
