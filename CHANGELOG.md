@@ -11,6 +11,8 @@
 - Fixed `Table.data` and `Table.cells` ignoring `rowspan` and `colspan`
   attribute names that are not all lowercase
   ([#181](https://github.com/5j9/wikitextparser/pull/181)).
+- Fixed `Table.data` ignoring a `rowspan` or `colspan` value preceded by a
+  comment, unlike `Table.cells`.
 
 # v4.0.7 (2026-12-27)
 

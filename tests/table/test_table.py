@@ -711,3 +711,10 @@ def test_multiline_with_carriage_return() -> None:
         ['Bread', 'Pie'],
         ['Butter', 'Ice cream'],
     ]
+
+
+def test_comment_in_span_attribute_value() -> None:
+    table = Table('{|\n|colspan=<!--x-->2|a\n|-\n|b||c\n|}')
+    assert table.data() == [['a', 'a'], ['b', 'c']]
+    cells = table.cells()
+    assert cells[0][0] is cells[0][1]

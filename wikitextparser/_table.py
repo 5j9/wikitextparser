@@ -247,7 +247,7 @@ class Table(SubWikiTextWithAttrs):
                     s, e = m.span('data')
                     row_data.append(string[s:e])
         if table_data and span:
-            encoded = string.encode('ascii', 'replace')
+            shadow = self._shadow
             table_attrs: list[list[dict[bytes, bytes]]] = []
             for match_row in match_table:
                 row_attrs: list[dict[bytes, bytes]] = []
@@ -255,7 +255,7 @@ class Table(SubWikiTextWithAttrs):
                 row_attrs_append = row_attrs.append
                 for m in match_row:
                     s, e = m.span('attrs')
-                    row_attrs_append(_span_attrs(ATTRS_MATCH(encoded, s, e)))
+                    row_attrs_append(_span_attrs(ATTRS_MATCH(shadow, s, e)))
             table_data = _apply_attr_spans(table_attrs, table_data)
         if row is None:
             if column is None:
