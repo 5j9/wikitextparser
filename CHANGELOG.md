@@ -8,6 +8,9 @@
   the attribute.
 - Fixed stale values being read after an edit that doesn't change the text
   length, such as `set_attr` changing `n=abc` to `n="x"`.
+- Fixed `Table.data` and `Table.cells` ignoring `rowspan` and `colspan`
+  attribute names that are not all lowercase
+  ([#181](https://github.com/5j9/wikitextparser/pull/181)).
 
 # v4.0.7 (2026-12-27)
 
