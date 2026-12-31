@@ -187,6 +187,21 @@ class DeadIndex(int):
 DEAD_INDEX = DeadIndex()  # == int() == 0
 
 
+ENDS_WITH_ENTITY = rc(rb'&(?>[a-z]++|#x[\da-f]++|#\d++);\Z', IGNORECASE).search
+
+
+def _trim_bare_url(url: bytearray) -> bytearray:
+    """Drop trailing punctuation from a bare URL, the way MediaWiki does."""
+    punctuation = b',;.:!?' if b'(' in url else b',;.:!?)'
+    trimmed = url.rstrip(punctuation)
+    # the semicolon of a trailing HTML entity is part of the URL
+    if url[len(trimmed) :].startswith(b';') and ENDS_WITH_ENTITY(
+        url[: len(trimmed) + 1]
+    ):
+        return url[: len(trimmed) + 1]
+    return trimmed
+
+
 def _table_to_text(t: Table) -> str:
     data = [
         [(cell if cell is not None else '') for cell in row]
@@ -1305,6 +1320,11 @@ class WikiText:
         def _extract(start: int | None, end: int | None) -> None:
             for m in EXTERNAL_LINK_FINDITER(el_shadow, start, end):
                 ms, me = m.span()
+                if el_shadow[ms] != 91:  # [ ; this is a bare link
+                    me = ms + len(_trim_bare_url(el_shadow[ms:me]))
+                    url = el_shadow[ms:me]
+                    if url.endswith(b'//') or b':' not in url:
+                        continue  # nothing is left after the scheme
                 s, e = ss + ms, ss + me
                 span = SpanData(s, e, None, el_shadow[ms:me])
                 old_span = span_tuple_to_span_get((s, e))
