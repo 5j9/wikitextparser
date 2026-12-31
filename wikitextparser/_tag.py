@@ -49,12 +49,15 @@ TAG_FULLMATCH = rc(
 ).fullmatch
 
 
-def attr_value_edit(match: Match[bytes], i: int, value: str) -> Any:
+def attr_value_edit(
+    match: Match[bytes], i: int, value: str
+) -> tuple[int, int, str]:
     """Return the (start, stop, text) that sets the value of the ith attr."""
-    name_end = match.spans('attr_name')[i][1]
-    start = match.spans('attr_value')[i][0]
+    ends = match.ends
+    name_end = ends('attr_name')[i]
+    start = match.starts('attr_value')[i]
     # The attr span includes the quotes of the value.
-    stop = match.spans('attr')[i][1]
+    stop = ends('attr')[i]
     if start == name_end:  # empty attribute syntax
         return start, stop, f'="{value}"'
     if match.string[start - 1] in b'"\'':
@@ -71,7 +74,7 @@ class SubWikiTextWithAttrs(SubWikiText):
     """
 
     __slots__ = ('_attrs_match',)
-    _attrs_match: Match
+    _attrs_match: Match[bytes]
 
     @property
     def attrs(self) -> dict[str, str]:
@@ -117,9 +120,7 @@ class SubWikiTextWithAttrs(SubWikiText):
         """
         match = self._attrs_match
         string = self.string
-        names = match.spans('attr_name')
-        for i in reversed(range(len(names))):
-            s, e = names[i]
+        for i, (s, e) in reversed([*enumerate(match.spans('attr_name'))]):
             if string[s:e] == attr_name:
                 start, stop, text = attr_value_edit(match, i, attr_value)
                 self[start:stop] = text
