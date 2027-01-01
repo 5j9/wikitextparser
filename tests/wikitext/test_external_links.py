@@ -237,3 +237,21 @@ def test_ext_links_inside_ref_containing_pipe() -> None:  # 139
 
 def test_external_link_invalid_url_chars_cr() -> None:
     assert parse('[https://a\rb c]').external_links[0].string == 'https://a'
+
+
+def test_bare_link_trailing_punctuation() -> None:
+    def urls(s: str) -> list[str]:
+        return [el.url for el in WikiText(s).external_links]
+
+    assert urls(
+        'See http://a.com/x. Or (http://b.com), then http://c.com!'
+    ) == [
+        'http://a.com/x',
+        'http://b.com',
+        'http://c.com',
+    ]
+    assert urls('http://a.com/x_(y). http://a.com/?q=&amp; http://.') == [
+        'http://a.com/x_(y)',
+        'http://a.com/?q=&amp;',
+    ]
+    assert urls('[http://a.com.]') == ['http://a.com.']
