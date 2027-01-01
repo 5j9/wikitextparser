@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 
-from regex import DOTALL, IGNORECASE, REVERSE, Match, compile as rc
+from regex import DOTALL, IGNORECASE, REVERSE, VERBOSE, Match, compile as rc
 
 from ._config import (
     _HTML_TAG_NAME,
@@ -82,7 +82,29 @@ BARE_EXTERNAL_LINK_SCHEMES = rb'\b' + regex_pattern(
 EXTERNAL_LINK_URL_TAIL = (
     rb'(?>' + LITERAL_IPV6_AND_TAIL + rb'|' + VALID_URL_CHARS + rb')'
 )
-BARE_EXTERNAL_LINK = BARE_EXTERNAL_LINK_SCHEMES + EXTERNAL_LINK_URL_TAIL
+# Like MediaWiki, a bare URL cannot end in punctuation, except for the
+# semicolon of an HTML entity. `)` is punctuation only if there is no `(`.
+URL_END = rb'(?>(?<![,;.:!?%s])|(?<=&(?>[a-z]++|#x[\da-f]++|#\d++);))'
+BARE_URL_CHAR = rb'[^' + INVALID_URL_CHARS + rb']'
+
+
+def _bare_url_tail(end: bytes) -> bytes:
+    return (
+        rb'(?>\[[0-9a-fA-F:.]++\](?>' + BARE_URL_CHAR + rb'*' + end + rb')?+'
+        rb'|' + BARE_URL_CHAR + rb'+' + end + rb')'
+    )
+
+
+BARE_EXTERNAL_LINK_URL_TAIL = (
+    rb'(?(?=[^('
+    + INVALID_URL_CHARS
+    + rb']*+\()'
+    + _bare_url_tail(URL_END % b'')
+    + rb'|'
+    + _bare_url_tail(URL_END % b')')
+    + rb')'
+)
+BARE_EXTERNAL_LINK = BARE_EXTERNAL_LINK_SCHEMES + BARE_EXTERNAL_LINK_URL_TAIL
 # Wikilinks
 # https://www.mediawiki.org/wiki/Help:Links#Internal_links
 WIKILINK_PARAM_FINDITER = rc(
