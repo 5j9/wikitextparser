@@ -1,6 +1,7 @@
 # Unreleased
 
-- 
+- Fixed setting `Tag.contents` leaving the slash of a self-closing tag, which
+  wrote `<t/>n</t>` instead of `<t>n</t>`.
 
 # v4.0.9 (2027-01-01)
 

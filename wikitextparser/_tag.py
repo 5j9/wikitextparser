@@ -222,8 +222,13 @@ class Tag(SubWikiTextWithAttrs):
         if start != -1:
             self[start:end] = contents
         else:
-            # This is a self-closing tag.
-            self[-1:] = f'>{contents}</{match["name"].decode()}>'
+            # This is a self-closing tag. Remove the slash, if there is one.
+            start_tag = match.string[:-1].rstrip(b' \t\n\f\r')
+            if start_tag[-1:] == b'/':
+                end = len(start_tag[:-1].rstrip(b' \t\n\f\r'))
+            else:
+                end = -1
+            self[end:] = f'>{contents}</{match["name"].decode()}>'
 
     @property
     def parsed_contents(self) -> SubWikiText:
