@@ -1,4 +1,4 @@
-from wikitextparser import ExternalLink, WikiText
+from wikitextparser import ExternalLink
 
 
 def test_externallinks() -> None:
