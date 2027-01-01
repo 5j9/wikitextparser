@@ -1,6 +1,8 @@
 # Unreleased
 
--  
+- Fixed `Cell.is_header` becoming `False` for header cells after editing
+  their value
+  ([#184](https://github.com/5j9/wikitextparser/pull/184)).
 
 # v4.0.8 (2026-12-31)
 
