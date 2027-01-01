@@ -1,4 +1,4 @@
-# Unreleased
+# v4.0.9 (2027-01-01)
 
 - Fixed `Cell.is_header` becoming `False` for header cells after editing
   their value
@@ -270,7 +270,7 @@
 
 # v0.54.1
 
-- Fixed some bugs in `plain_text` method. (#119)(#120)
+- Fixed some bugs in `plain_text` method. ([#119](https://github.com/5j9/wikitextparser/issues/119))([#120](https://github.com/5j9/wikitextparser/issues/120))
 - Fixed bug in `get_tags`.
   ([#121](https://github.com/5j9/wikitextparser/issues/121))
 
@@ -441,8 +441,8 @@
 
 - Fixed the order of items in `WikiList.fullitems`.
   ([#72](https://github.com/5j9/wikitextparser/issues/72))
-- Fixed and improved a few edge cases in `Table.caption`. (#81)
-- Fixed handling of external links within definition lists. (#83)
+- Fixed and improved a few edge cases in `Table.caption`. ([#81](https://github.com/5j9/wikitextparser/issues/81))
+- Fixed handling of external links within definition lists. ([#83](https://github.com/5j9/wikitextparser/issues/83))
 - Fixed a bug in parsing extension tags.
   ([#90](https://github.com/5j9/wikitextparser/issues/90))
 
@@ -845,7 +845,7 @@
 
 # v0.22.1
 
-- Fixed MemoryError caused by very long or unclosed comment tags (#12)
+- Fixed MemoryError caused by very long or unclosed comment tags ([#12](https://github.com/5j9/wikitextparser/issues/12))
 
 # v0.22.0
 
@@ -864,7 +864,7 @@
 
 # v0.21.4
 
-- Fixed a bug in Table.data (#9)
+- Fixed a bug in Table.data ([#9](https://github.com/5j9/wikitextparser/issues/9))
 
 # v0.21.3
 
