@@ -1,3 +1,7 @@
+# Unreleased
+
+- 
+
 # v4.0.9 (2027-01-01)
 
 - Fixed `Cell.is_header` becoming `False` for header cells after editing
