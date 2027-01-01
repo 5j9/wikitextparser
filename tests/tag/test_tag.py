@@ -104,7 +104,7 @@ def test_contents_self_closing() -> None:
     t = Tag('<t/>')
     assert t.contents == ''
     t.contents = 'n'
-    assert t.string == '<t/>n</t>'
+    assert t.string == '<t>n</t>'
 
 
 def test_get_attr_value() -> None:
@@ -292,3 +292,28 @@ def test_child_shadow_after_same_length_edit() -> None:
     a._shadow  # cache it  # noqa: B018
     wt[4:6] = 'de'
     assert a._shadow == b'|de'
+
+
+@mark.parametrize(
+    'string, expected',
+    [
+        ('<ref name=a />', '<ref name=a>n</ref>'),
+        ('<ref name="a/"\n/ >', '<ref name="a/">n</ref>'),
+        ('<br>', '<br>n</br>'),
+    ],
+)
+def test_set_contents_of_self_closing_tag(string: str, expected: str) -> None:
+    tag = Tag(string)
+    tag.contents = 'n'
+    assert tag.string == expected
+    assert tag.contents == 'n'
+    # The tag can be edited again.
+    tag.contents = ''
+    assert tag.string == expected.replace('>n<', '><')
+
+
+def test_set_contents_of_self_closing_tag_in_text() -> None:
+    parsed = parse('a<ref name=x />b<ref name=x>c</ref>d')
+    parsed.get_tags('ref')[0].contents = '{{t}}'
+    assert parsed.string == 'a<ref name=x>{{t}}</ref>b<ref name=x>c</ref>d'
+    assert [t.name for t in parsed.templates] == ['t']
