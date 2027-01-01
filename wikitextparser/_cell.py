@@ -282,4 +282,7 @@ class Cell(SubWikiTextWithAttrs):
     @property
     def is_header(self) -> bool:
         """Return True if this is a header cell."""
+        if not len(self):
+            return False
+        self._match  # refresh _header if the string has changed  # noqa: B018
         return self._header

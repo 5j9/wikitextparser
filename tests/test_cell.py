@@ -128,3 +128,18 @@ def test_set_attr_without_value_or_closing_quote() -> None:
     c.set_attr('n', 'v')
     assert c.string == '\n| n="v"| c'
     assert c.get_attr('n') == 'v'
+
+
+def test_is_header_after_string_change() -> None:
+    cell = Cell('\n!a', True)
+    cell.string = '\n|a'
+    assert not cell.is_header
+    cell.string = '\n!a'
+    assert cell.is_header
+
+
+def test_is_header_of_emptied_cell() -> None:
+    cell = Cell('\n!a', True)
+    cell.string = ''
+    assert not cell.is_header
+    assert not Cell('').is_header
