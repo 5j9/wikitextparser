@@ -272,3 +272,10 @@ def test_external_starting_with_comment() -> None:
 
 def test_image_with_capital_case_extension() -> None:  # 141
     assert parse('[[file:a.JPG]]').plain_text() == ''
+
+
+def test_apostrophes_in_math() -> None:
+    assert (
+        parse("<math>f''(x) + g''(x)</math> is ''not'' 0").plain_text()
+        == "f''(x) + g''(x) is not 0"
+    )

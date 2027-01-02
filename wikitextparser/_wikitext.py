@@ -1135,6 +1135,8 @@ class WikiText:
             return result
         result_spans = {((sd := i._span_data).start, sd.end) for i in result}
         for e in extension_tags:
+            if e.name.lower() not in _parsable_tag_extensions:
+                continue  # apostrophes are literal, e.g. in <math> or <nowiki>
             for i in e.get_bolds_and_italics(
                 filter_cls=filter_cls, recursive=False
             ):

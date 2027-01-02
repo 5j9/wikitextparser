@@ -46,7 +46,7 @@ def test_get_bolds() -> None:
         == """[Bold("'''b<ref>r'''c</ref>a")]"""
     )
     assert_bold("'''b{{{p|'''}}}", "'''b{{{p|'''}}}")  # ?
-    assert_bold("<nowiki>'''a</nowiki>'''b", "'''a")
+    assert_bold("<nowiki>'''a</nowiki>'''b", "'''b")
     assert_no_bold("' ' ' a ' ' '")
     assert_bold("x''' '''y", "''' '''")
     assert_bold("x''''''y", "'''y")
@@ -205,3 +205,10 @@ def test_comment_at_end_of_four() -> None:
 
 def test_cr_as_italic_end() -> None:
     assert parse("''i\rx").get_italics()[0].string == "''i"
+
+
+def test_apostrophes_in_unparsable_tags() -> None:
+    assert_no_bold("<syntaxhighlight>'''a'''</syntaxhighlight>")
+    assert not parse("<Math>f''(x) + g''(x)</Math>").get_italics()
+    ai("<nowiki>''a''</nowiki> ''b''", "''b''")
+    ai("<ref>''a'' <math>f'' + g''</math></ref>", "''a''")

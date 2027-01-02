@@ -373,7 +373,6 @@ def extract_tag_extensions(
 
         s, e = span('p')  # parsable
         s -= 1  # <
-        ets_append(SpanData(s, e, match, byte_array[s:e]))
         cs, ce = span('c')  # content
         extract_tag_extensions(
             byte_array,
@@ -386,6 +385,7 @@ def extract_tag_extensions(
             tls_append,
             wls_append,
         )
+        ets_append(SpanData(s, e, match, byte_array[s:e]))
         _parse_sub_spans(
             byte_array,
             s,

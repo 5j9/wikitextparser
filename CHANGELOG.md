@@ -1,6 +1,8 @@
 # Unreleased
 
-- 
+- Fixed `get_bolds`, `get_italics`, `get_bolds_and_italics` and `plain_text`
+  treating apostrophes inside tags like `<math>`, `<nowiki>`, and
+  `<syntaxhighlight>` as bold or italic markup.
 
 # v4.0.9 (2027-01-01)
 
